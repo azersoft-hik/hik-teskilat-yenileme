@@ -1,5 +1,5 @@
 "use strict";
-const UI_VER=78; /* ekran hissəsinin versiyası — hər yeniləmədə artırılır */
+const UI_VER=79; /* ekran hissəsinin versiyası — hər yeniləmədə artırılır */
 /* ================= MİHİ RK-idarəetmə — Həmkarlar İttifaqı rayon komitəsinin təşkilati işi ================= */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1647,7 +1647,7 @@ function settingsHTML(){const bi=HAS_API?window.api.backupInfo():null;
     <p class="hint">Açar almaq üçün kompüter kodunu AzerSoft LLC-yə göndərin. Açar yalnız bu kompüterdə və yalnız MİHİ RK-idarəetməda işləyir.</p>
     <div class="fld"><label for="lic-key">Lisenziya açarı</label><textarea id="lic-key" rows="3" class="mono" placeholder="HTS1.…"></textarea></div>
     <div class="form-actions" style="margin-top:8px"><button class="btn primary" id="licSave">Aktivləşdir</button><span class="form-msg" id="licMsg"></span></div></section>
-  <p class="mut" style="text-align:center">MİHİ RK-idarəetmə 1.2.0 · yeniləmə ${UI_VER}${HAS_API&&window.api.uiInfo&&window.api.uiInfo().fromUpdate?" (yeniləmədən)":""} · AzerSoft LLC</p></div>`}
+  <p class="mut" style="text-align:center">MİHİ RK-idarəetmə ${(()=>{try{return(HAS_API&&window.api.uiInfo&&window.api.uiInfo().app)||"1.2.0"}catch(e){return"1.2.0"}})()} · yeniləmə ${UI_VER}${HAS_API&&window.api.uiInfo&&window.api.uiInfo().fromUpdate?" (yeniləmədən)":""} · AzerSoft LLC</p></div>`}
 function bindSettings(){
   $("#sForm").onsubmit=e=>{e.preventDefault();if(!guard())return;DB.org=normName($("#s-org").value)||DEF_ORG;DB.chair=normName($("#s-chair").value);commit("Yadda saxlandı")};
   $("#allExp").onclick=()=>exportSheets([...DB.bodies.map(bodySheet),vetSheet(),memSheet(),regSheet("orgs"),chairSheet(),regSheet("events"),regSheet("prots"),regSheet("plens"),regSheet("acts"),regSheet("contracts"),letSheet()],"Komissiyalar-Protokol");
