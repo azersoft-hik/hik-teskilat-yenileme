@@ -1,5 +1,5 @@
 "use strict";
-const UI_VER=75; /* ekran hissəsinin versiyası — hər yeniləmədə artırılır */
+const UI_VER=78; /* ekran hissəsinin versiyası — hər yeniləmədə artırılır */
 /* ================= MİHİ RK-idarəetmə — Həmkarlar İttifaqı rayon komitəsinin təşkilati işi ================= */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -142,7 +142,7 @@ function bindArc(){$("#arcExit")?.addEventListener("click",arcClose);$("#arcDo")
   $("#arcLater")?.addEventListener("click",()=>{if(!guard())return;const d=new Date();d.setDate(d.getDate()+7);DB.arcSnooze=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;commit("7 gündən sonra yenə xatırladılacaq")});
   $$("[data-arcv]").forEach(b=>b.onclick=()=>arcOpen(b.dataset.arcv));$$("[data-arcu]").forEach(b=>b.onclick=()=>arcUndo(b.dataset.arcu))}
 /* Hesabata: maddi yardımla bağlı ərizələrin RB statusu («göndərildi» orada özü işarələnir) */
-function letBridgeOut(){try{localStorage.setItem("ht_gf",JSON.stringify(gfCfg()))}catch(e){}try{const F=DB.gfForms||{},o={};for(const k of["aid","sd"])if(F[k]&&F[k].id)o[k]={id:F[k].id,map:F[k].map};localStorage.setItem("ht_gfforms",JSON.stringify(o))}catch(e){}try{localStorage.setItem("ht_letrb",JSON.stringify((DB.letters||[]).filter(x=>x.aidKey).map(x=>({aidKey:x.aidKey,gfSent:x.gfSent||""}))))}catch(e){}try{localStorage.setItem("ht_letn",JSON.stringify({let:(DB.letters||[]).filter(x=>!x.gfSent).length,rb:(DB.bodies||[]).reduce((a,b)=>a+(b.people||[]).filter(p=>!p.rbSent).length,0)}))}catch(e){}}
+function letBridgeOut(){try{localStorage.setItem("ht_gf",JSON.stringify(gfCfg()))}catch(e){}try{const F=DB.gfForms||{},o={};for(const k of["aid","sd"])if(F[k]&&F[k].id)o[k]={id:F[k].id,map:F[k].map};localStorage.setItem("ht_gfforms",JSON.stringify(o))}catch(e){}try{localStorage.setItem("ht_letrb",JSON.stringify((DB.letters||[]).filter(x=>x.aidKey).map(x=>({aidKey:x.aidKey,gfSent:x.gfSent||""}))))}catch(e){}try{localStorage.setItem("ht_mem",JSON.stringify({t:Date.now(),list:(DB.mem||[]).filter(m=>m&&m.name).map(m=>({id:m.id||("n:"+m.name),name:m.name||"",unit:m.unit||"",pos:m.pos||"",fin:m.fin||"",birth:m.birth||"",hired:m.hired||"",edu:m.edu||"",st:m.status||"",out:!!m.out,od:m.outDate||""}))}))}catch(e){} /* yeniləmə 78: Hesabat üzvləri buradan götürür */try{localStorage.setItem("ht_letn",JSON.stringify({let:(DB.letters||[]).filter(x=>!x.gfSent).length,rb:(DB.bodies||[]).reduce((a,b)=>a+(b.people||[]).filter(p=>!p.rbSent).length,0)}))}catch(e){}}
 
 /* ---------- lisenziya ---------- */
 /* Telefon / brauzer versiyası (WEB): lisenziya açarı brauzerdə yoxlanılır, cihaz kodu brauzerdə saxlanılır */
@@ -807,6 +807,9 @@ function letAidSync(){if(!HAS_API)return 0;let R=null;try{R=window.api.maliyyeAi
   /* EXE-də «maliyyeAid» yoxdursa: Hesabatın yazdığı siyahı (ümumi localStorage, «hm_aid») */
   if(!Array.isArray(R)){try{const s=JSON.parse(localStorage.getItem("hm_aid")||"null");R=s&&Array.isArray(s.list)?s.list:null}catch(e){}}
   if(!Array.isArray(R))return 0;const A=letAll(),keys=new Set(R.map(r=>r.key)),used=new Set();let n=0,back=0,upd=0;
+  /* yeniləmə 78: Hesabat üzvləri əsas proqrama keçəndə maddi yardım sətirlərinin üzv kodu dəyişir — ərizələrin bağlantısı köhnə koddan yenisinə köçürülür */
+  try{const MM=JSON.parse(localStorage.getItem("hm_midmap")||"null");if(MM&&typeof MM==="object")for(const x of A){if(!x.aidKey)continue;const i=x.aidKey.indexOf("|");if(i<0)continue;
+    const nv=MM[x.aidKey.slice(i+1)];if(nv&&!keys.has(x.aidKey)){const nk=x.aidKey.slice(0,i+1)+nv;if(keys.has(nk)){x.aidKey=nk;upd++}}}}catch(e){}
   for(const x of A){if(!x.aidKey)continue;
     if(keys.has(x.aidKey)){used.add(x.aidKey);const r=R.find(z=>z.key===x.aidKey);if(r&&(x.aidAmt!==r.amount||x.aidDate!==r.date)){x.aidAmt=r.amount;x.aidDate=r.date;upd++}
       /* icra (cavab) tarixi həmişə Hesabatdakı maddi yardımın tarixidir */
@@ -1772,6 +1775,39 @@ document.addEventListener("click",e=>{const d=e.target.closest("[data-docview]")
 try{const row=document.querySelector("header.top .top-row")||document.querySelector("header .top-row")||document.querySelector("header .wrap")||document.querySelector("header");if(row&&!document.getElementById("rlBtn")){const b=document.createElement("button");b.id="rlBtn";b.type="button";b.className="btn noprint";
   b.title="Yenilə (Ctrl+R) — ekranı yenidən yükləyir, məlumatlar itmir";b.setAttribute("aria-label","Yenilə");b.textContent="⟳";b.style.cssText="margin-left:auto;font-size:19px;line-height:1;padding:7px 12px;flex:none";
   b.onclick=()=>{if(HAS_API&&window.api.uiReload)window.api.uiReload();else location.reload()};row.append(b)}}catch(e){}
+/* yeniləmə 76: «↶ Geri / İrəli ↷» — bölmələr və açılan qeydlər arasında keçid tarixçəsi (brauzer kimi).
+   Düymələr başlıqda (⟳-un yanında), Alt+← / Alt+→, siçanın yan düymələri. Yalnız ekran vəziyyəti dəyişir, məlumat dəyişmir. */
+const NAVH={h:[],i:-1,lock:false,max:60};
+const NAV_REGS=["orgs","events","prots","plens","acts","contracts"];
+function navSnap(){const r={};NAV_REGS.forEach(k=>{r[k]=UI[k]?UI[k].sel||null:null});
+  return{tab:UI.tab,mv:UI.mem?UI.mem.view:"in",mo:UI.mem?UI.mem.org||"":"",ms:UI.mem?UI.mem.sel||null:null,
+    bs:UI.body?UI.body.sel||null:null,bp:UI.body?UI.body.person||null:null,le:LS.edit||null,r}}
+const navKey=s=>JSON.stringify(s);
+function navBtns(){const b=document.getElementById("navBack"),f=document.getElementById("navFwd");
+  if(b)b.disabled=NAVH.i<=0;if(f)f.disabled=NAVH.i>=NAVH.h.length-1}
+function navRecord(){if(NAVH.lock)return;try{const s=navSnap(),k=navKey(s),cur=NAVH.h[NAVH.i];
+  if(cur&&cur.k===k)return;if(cur)cur.y=window.scrollY;
+  NAVH.h=NAVH.h.slice(0,NAVH.i+1);NAVH.h.push({k,s,y:0});if(NAVH.h.length>NAVH.max)NAVH.h.shift();NAVH.i=NAVH.h.length-1;navBtns()}catch(e){}}
+const navHas=(arr,id)=>!id||(Array.isArray(arr)&&arr.some(x=>x&&x.id===id));
+function navGo(d){const j=NAVH.i+d;if(j<0||j>=NAVH.h.length)return;if(document.querySelector(".lic-modal"))return;
+  if(XQ&&XQ.on||RQ&&RQ.on){toast("RB növbəsi gedir — əvvəlcə onu dayandırın");return}
+  const cur=NAVH.h[NAVH.i];if(cur)cur.y=window.scrollY;const e=NAVH.h[j],s=e.s;
+  UI.tab=s.tab;if(UI.mem){UI.mem.view=s.mv;UI.mem.org=s.mo;UI.mem.sel=navHas(DB.mem,s.ms)?s.ms:null}
+  if(UI.body){UI.body.sel=navHas(DB.bodies,s.bs)?s.bs:null;UI.body.person=s.bp}
+  NAV_REGS.forEach(k=>{if(UI[k])UI[k].sel=navHas(DB[k],s.r[k])?s.r[k]:null});
+  LS.edit=navHas(DB.letters,s.le)?s.le:null;LS.confirm=null;LS.pend=false;
+  NAVH.i=j;NAVH.lock=true;try{render()}finally{NAVH.lock=false}
+  const y=e.y||0;requestAnimationFrame(()=>window.scrollTo(0,y));navBtns()}
+{const _r=render;render=function(){const out=_r.apply(this,arguments);navRecord();return out}}
+const NAV_IC_U='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="display:block"><path fill="currentColor" d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/></svg>',NAV_IC_R='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="display:block"><path fill="currentColor" d="M18.4 10.6C16.55 8.99 14.15 8 11.5 8c-4.65 0-8.58 3.03-9.96 7.22L3.9 16c1.05-3.19 4.05-5.5 7.6-5.5 1.95 0 3.73.72 5.12 1.88L13 16h9V7l-3.6 3.6z"/></svg>';
+try{const rl=document.getElementById("rlBtn");if(rl&&!document.getElementById("navBack")){
+  const mk=(id,txt,tip,d)=>{const b=document.createElement("button");b.id=id;b.type="button";b.className="btn noprint";b.title=tip;b.setAttribute("aria-label",tip);
+    b.innerHTML=txt;b.style.cssText="font-size:19px;line-height:1;padding:7px 12px;flex:none;margin-right:6px";b.onclick=()=>navGo(d);return b};
+  const bk=mk("navBack",NAV_IC_U,"Geri (Alt+←)",-1),fw=mk("navFwd",NAV_IC_R,"İrəli (Alt+→)",1);
+  bk.style.marginLeft="auto";rl.style.marginLeft="0";rl.before(bk,fw)}}catch(e){}
+document.addEventListener("keydown",e=>{if(e.altKey&&!e.ctrlKey&&!e.shiftKey&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();navGo(e.key==="ArrowLeft"?-1:1)}});
+document.addEventListener("mouseup",e=>{if(e.button===3||e.button===4){e.preventDefault();navGo(e.button===3?-1:1)}});
+navRecord();
 document.addEventListener("click",e=>{const t=e.target.closest(".tab,.subtab");if(t&&t.dataset.open==="hesabat"){window.api.openHesabat();return}if(t){UI.tab=t.dataset.tab;render();window.scrollTo(0,0)}});
 /* ================= Tədbirlər planı: fayldan yükləmə və xatırlatma (yeniləmə 38) =================
    Word (.docx) və ya Excel faylındakı cədvəl oxunur; «ay» kimi yazılmış vaxt istehsalat təqviminə görə tarixə çevrilir. */
