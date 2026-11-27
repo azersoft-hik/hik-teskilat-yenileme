@@ -1,9 +1,11 @@
 "use strict";
-const UI_VER=38; /* ekran hissəsinin versiyası — hər yeniləmədə artırılır */
-/* ================= HİK-təşkilat — Həmkarlar İttifaqı rayon komitəsinin təşkilati işi ================= */
+const UI_VER=75; /* ekran hissəsinin versiyası — hər yeniləmədə artırılır */
+/* ================= MİHİ RK-idarəetmə — Həmkarlar İttifaqı rayon komitəsinin təşkilati işi ================= */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=v=>{const n=Number(v);return isFinite(n)?n:0};
+/* Ümumi siyahıda (ÜMUMİ SİYAHI-PT) qırmızı ilə işarələnmiş — işdən azad olunanlar */
+const PT_RED=[{"name":"Musayev Turan Bulud","fin":"1FD4DLW","birth":"1986-09-20","gender":"kişi","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Məmmədov Rüfət Qabil","fin":"4PMSSUS","birth":"1963-10-12","gender":"kişi","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Mustafayev Aqil Ədalət","fin":"5EC9X5H","birth":"1992-09-01","gender":"kişi","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Quliyeva Ruhanə Məhərrəm","fin":"2BEJYAK","birth":"1979-07-10","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Bəkirov Cəlal Fərman","fin":"5391A8G","birth":"1990-11-29","gender":"kişi","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Tağıyeva Südabə Məhəmməd","fin":"24J95J4","birth":"1961-11-08","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2006-10-15","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Alırzayeva Sədaqət Qədim","fin":"294NHZ2","birth":"1960-08-01","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Mürsəlova Rəfiqə Niyaz","fin":"15P960J","birth":"1960-08-15","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"1983-12-13","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Əliyev Süliddin Kamil","fin":"4GZZUR2","birth":"1960-03-31","gender":"kişi","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Vəliyeva Məleykə Həsən","fin":"49UPS10","birth":"","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Bəli"},{"name":"Nəbiyeva Gülnarə Mustafa","fin":"3F68Q7G","birth":"1965-12-01","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"1988-12-01","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Məsdanov Çapay Məsdan","fin":"1C2FNWJ","birth":"1971-07-20","gender":"kişi","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Rəhimova Məhluqə Tapdıq","fin":"3QJMZ13","birth":"1974-05-10","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Rzayeva Mayaxanım Mikayıl","fin":"41Q5XYR","birth":"1959-06-10","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Yahyayeva Naibə Zahid","fin":"41MS33K","birth":"1966-05-04","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Cəfərova Gülü Yəhya","fin":"47QLMX4","birth":"1976-05-05","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2005-01-13","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Yusifov Tofiq Yusif","fin":"76NKLYQ","birth":"2001-11-10","gender":"kişi","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2018-11-11","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Verdiyeva Sevda Bayram","fin":"3PEKKXG","birth":"1961-04-30","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"1996-04-01","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Qasımova Bəsti İbrahim","fin":"3CU4RU2","birth":"1961-05-28","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"1994-01-25","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Alıyeva Gilas İsrafil","fin":"3DQCTJK","birth":"1960-02-10","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Bəli"},{"name":"İsgəndərova Sədaqət Yunis","fin":"2CL859P","birth":"1974-01-02","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Namazov Tural Mobil","fin":"24SXKWG","birth":"1986-03-29","gender":"kişi","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2010-03-01","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Baydaxçıyeva Vəsilə Abdurazaq","fin":"4KJ848K","birth":"1977-03-31","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2007-07-01","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"İsmayılova Nazəni Əhməd","fin":"5R67PV8","birth":"1960-12-10","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Babayeva Nərmin Akif","fin":"5HPDQQW","birth":"1990-11-18","gender":"qadın","unit":"Qazax-Tovuz RGİİ","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Məmmədov Orxan Rizvan","fin":"5MHV8NL","birth":"1993-07-13","gender":"kişi","unit":"Qazax-Tovuz RGİİ","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Piriyev İlqar Aslan","fin":"1CKGNRC","birth":"1961-09-19","gender":"kişi","unit":"Qazax-Tovuz RGİİ","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Rzayev Nəsir Musa","fin":"19AYE34","birth":"1965-03-12","gender":"kişi","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Bəli","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Musayeva Lətifə İsmayıl","fin":"5DVAF46","birth":"1960-02-07","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Bəli","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Əmiraslanov Gəncəli Muxtar","fin":"4G988A7","birth":"1961-07-05","gender":"kişi","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2018-07-31","dis":"Bəli","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Sadıqova Sevda Vəli","fin":"42E6JCN","birth":"1960-06-17","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Bəli"},{"name":"Hüseynova Məhbubə Məhəmməd","fin":"306DK5M","birth":"1961-01-11","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2008-09-30","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Abdullayeva Şəbnəm Şamo","fin":"5PFJTC6","birth":"1992-08-25","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2015-10-01","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Məhəmmədli Leyla Məhəmməd","fin":"60EMAH5","birth":"1995-12-15","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2015-10-01","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Həsənova Sevinc Bəxtiyar","fin":"61QEAEM","birth":"1994-03-23","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Əliyeva Kəmalə Hidayət","fin":"223P4XL","birth":"1978-01-18","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2014-08-01","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Məmmədova Rahilə Mürsəl","fin":"38UD15X","birth":"1960-10-25","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Bəli"},{"name":"Ələsgərova Təranə Məmməd","fin":"1BF5WLS","birth":"1981-07-01","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2015-10-01","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Məmmədova Sahibə Əliqara","fin":"3TK10WE","birth":"1960-10-25","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Bəli"},{"name":"Sadıqova Rahilə İnqilab","fin":"3TDCLZR","birth":"1961-09-28","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2011-02-01","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Hüseynova Tahirə Yunis","fin":"3Y52D4K","birth":"1961-09-08","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2011-02-01","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Məmmədov Elnur Malik","fin":"23QFMLR","birth":"1986-05-29","gender":"kişi","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2022-01-27","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Abdullayeva Rita İman","fin":"3D9UJ7F","birth":"1961-06-01","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"1992-05-30","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Sadıqova Ulduz Səfxan","fin":"2X9Q1HZ","birth":"1979-07-28","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2004-07-01","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Alıyeva Nailə Yunis","fin":"3BZTBV1","birth":"1977-08-02","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2006-02-01","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Əliyeva Türkan Məhəmməd","fin":"39TBAGA","birth":"1989-09-17","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2019-10-01","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Əliyeva Türanə İntiqam","fin":"4Q768LF","birth":"1989-02-25","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2013-09-02","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Məmmədova Mehmanə Şəmşir","fin":"53WKQL1","birth":"1990-05-10","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Bədəlova Aidə Sərvəz","fin":"532CLDE","birth":"1967-07-15","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2022-03-15","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Mustafayeva Elmira Qiyas","fin":"2NTWAU3","birth":"1979-02-05","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2002-10-31","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Yusibova Yazgül Yusib","fin":"3F69KXC","birth":"1960-10-08","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Bəli"},{"name":"Alıyeva Sənubər Məcid","fin":"3DGD7M4","birth":"1960-09-10","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Bəli"},{"name":"Salmanova Gülnarə Ələddin","fin":"3R8KX70","birth":"1975-11-15","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Əhmədova Nüşabə Murad","fin":"4TDLGWW","birth":"1966-12-25","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2005-08-01","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Rüstəmov Aslan Xanoğlan","fin":"4TUTQTC","birth":"1989-01-08","gender":"kişi","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2007-12-01","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Qarayeva Müşgünaz Mehman","fin":"39TDGCG","birth":"1961-02-17","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"1995-04-03","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Hacıyeva İrina Davud","fin":"2A18CCB","birth":"1960-05-11","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Hüseynova Şəfa Qənbər","fin":"58T36JF","birth":"1960-06-26","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Abbasova Ziyafət Həsən","fin":"28E8RBH","birth":"1961-08-19","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"1980-08-26","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Nağıyeva Nurlana Rafiq","fin":"2CWZA77","birth":"1988-12-27","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2011-02-01","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Məjlumova Ləman Yavər","fin":"21U7HEB","birth":"1986-07-28","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2011-09-15","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Şükürova Zəhra Səxavət","fin":"6E683TM","birth":"1995-12-21","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"İsmayılova Zümrüd Elman","fin":"5QLJNVZ","birth":"1994-11-27","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2015-11-06","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Namazov Nürəddin Asdan","fin":"1LUCB4G","birth":"1961-01-07","gender":"kişi","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"1980-02-01","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Abdullayeva Məlahət Əli","fin":"317W16S","birth":"1970-05-21","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"1993-09-01","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Ələkbərova Aytac Xaliq","fin":"615XAMM","birth":"1997-07-08","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2017-09-25","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Qasımova Xanım Mehman","fin":"2WQ9CBV","birth":"1988-08-24","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2010-09-15","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Əliyev Elməddin Sədrəddin","fin":"2PVVFUY","birth":"1984-07-18","gender":"kişi","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2014-09-15","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Mustafayev Nizami Həsən","fin":"4CG3C1H","birth":"1960-08-22","gender":"kişi","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Məlikova Zeynəb Şahin","fin":"29AQLNZ","birth":"1988-08-20","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2015-01-06","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Vəliyeva Hicran Ziyad","fin":"3B6VWNV","birth":"1960-01-01","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Quliyev Şəhriyar Asif","fin":"7D9AW1B","birth":"2001-04-23","gender":"kişi","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"},{"name":"Heydərova Rəqsanə Mübariz","fin":"6K23WT2","birth":"1998-10-17","gender":"qadın","unit":"Qazax-Tovuz Regional Mədəniyyət İdarəsi","hired":"2021-02-01","dis":"Xeyr","shehid":"Xeyr","vet":"Xeyr","war":"Xeyr","aid":"Xeyr","pens":"Xeyr"}];
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const todayISO=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 const dmy=s=>{if(!s)return"";const m=String(s).match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[3]}.${m[2]}.${m[1]}`:String(s)};
@@ -47,9 +49,9 @@ const ORG_ST=["Fəaliyyətdədir","Qoşulacaq","Rayon komitəsi"];
 const isRK=o=>o.state==="Rayon komitəsi";
 const orgActive=o=>!isRK(o)&&(o.state||"Fəaliyyətdədir")!=="Qoşulacaq";
 const BODY_ORDER=["Rayon komitəsinin üzvləri","Rəyasət Heyəti (İcrayə komitəsi)","Təftiş komissiyası","Maddi yardım üzrə komissiya","Gender bərabərliyi komissiyası","Əməyin mühafizəsi komissiyası","Gənclərlə iş üzrə komissiya","Fərdi əmək mübahisələri üzrə komissiya","Mədəni-kütləvi işlər üzrə komissiya","Hüquq məsələləri üzrə komissiya"];
-let DB={v:1,org:DEF_ORG,chair:"",mem:[],bodies:[],orgs:[],events:[],evPlans:[],prots:[],plens:[],contracts:[],letters:[]};
+let DB={v:1,org:DEF_ORG,chair:"",mem:[],bodies:[],orgs:[],events:[],evPlans:[],prots:[],plens:[],acts:[],contracts:[],letters:[]};
 const UI={tab:"home",mem:{view:"in",org:"",st:"",g:"",q:"",sel:null,draft:null},body:{sel:null,person:null},vet:{},
-  orgs:{sel:null,q:""},events:{sel:null,q:"",y:""},prots:{sel:null,q:"",y:""},plens:{sel:null,q:"",y:""},contracts:{sel:null,q:"",y:""}};
+  orgs:{sel:null,q:""},events:{sel:null,q:"",y:""},prots:{sel:null,q:"",y:""},plens:{sel:null,q:"",y:""},acts:{sel:null,q:"",y:""},contracts:{sel:null,q:"",y:""}};
 const HAS_API=!!window.api;
 const okYear=v=>!v||(v>="1900-01-01"&&v<="2100-12-31");
 function load(){let d=null;try{d=HAS_API?window.api.load():JSON.parse(localStorage.getItem("hik-teskilat")||"null")}catch(e){}
@@ -60,13 +62,87 @@ function load(){let d=null;try{d=HAS_API?window.api.load():JSON.parse(localStora
   if(mix){mix.keys="mihi, rayon komitəsi";mix.state="Rayon komitəsi";mix.name="MİHİ Şəmkir Rayon Komitəsi";if(/UGİİ/.test(mix.note||""))mix.note="";
     if(!DB.orgs.some(o=>/ugii/.test(o.keys||""))){const[n,k]=ORG_SEED[2];DB.orgs.splice(DB.orgs.indexOf(mix),0,{id:newId(),name:n,keys:k,state:"Fəaliyyətdədir",chair:"",phone:"",founded:"",note:"",files:[]})}}
   if(!DB.contracts)DB.contracts=[];
+  if(!DB.acts)DB.acts=[]; /* yeniləmə 61: Aktlar */
   /* Şəmkir RK-nın istəyi ilə bir dəfəlik: Excel vərəqindən gəlmiş köhnə xaric siyahısı silinir (əvvəl ehtiyat nüsxə). Başqa təşkilatlara toxunmur */
   if(!DB.outCut1&&/şəmkir/.test(lc(DB.org))){const keep=DB.mem.filter(m=>!(m.out&&/^Excel:/.test(m.outNote||"")));
     if(keep.length<DB.mem.length){if(HAS_API)window.api.snapshot("xaric-excel-silinmeden-once");DB.mem=keep}DB.outCut1=1;persist()}
+  /* bir dəfəlik: ümumi siyahıda qırmızı olanlar (işdən azad) «xaric olunanlar» siyahısına */
+  if(!DB.ptFired2&&/şəmkir/.test(lc(DB.org))&&DB.mem.length){if(HAS_API)window.api.snapshot("isden-azad-oncesi");const R=applyFired(PT_RED);DB.ptFired2=todayISO();persist();
+    setTimeout(()=>toast(`İşdən azad olunanlar qeyd edildi: ${R.add} nəfər əlavə olundu, ${R.upd} nəfər xaric edildi`),1200)}
   DB.mem.forEach(memDerive);
   /* il yazılarkən səhvən yadda qalmış tarixləri təmizləmək (məs. 0002-09-01) */
   for(const b of DB.bodies)if(b.elected&&!okYear(b.elected))b.elected=""}
-function persist(){const j=JSON.stringify(DB);if(HAS_API){if(!window.api.save(j)){toast("Yadda saxlanmadı!");return false}}else{try{localStorage.setItem("hik-teskilat",j)}catch(e){}}return true}
+const PT_NOTE="Ümumi siyahı: işdən azad olunub";
+function applyFired(L,onlyAdd){const byFin=new Map(DB.mem.filter(m=>m.fin).map(m=>[normFin(m.fin),m])),byName=new Map(DB.mem.map(m=>[nkey(m.name),m]));let add=0,upd=0,same=0;
+  for(const r0 of L){const r={...r0,name:normName(r0.name),fin:normFin(r0.fin)};const ex=(r.fin&&byFin.get(r.fin))||byName.get(nkey(r.name));
+    if(ex){if(ex.out||onlyAdd){same++;continue}ex.out=true;ex.outDate=ex.outDate||"";ex.outNote=ex.outNote||PT_NOTE;ex.ptRed=1;for(const k of["fin","birth","gender"])if(!ex[k]&&r[k])ex[k]=r[k];upd++}
+    else{const m=memDerive({name:r.name,fin:r.fin,gender:r.gender||"",birth:r.birth||"",hired:r.hired||"",unit:r.unit||"",pos:"",edu:"",status:"",dis:r.dis||"",shehid:r.shehid||"",vet:r.vet||"",war:r.war||"",aid:r.aid||"",pens:r.pens||"",
+      out:true,outDate:"",outBasis:"",outNote:PT_NOTE,ptRed:1,id:newId(),no:""});DB.mem.push(m);byName.set(nkey(m.name),m);if(m.fin)byFin.set(m.fin,m);add++}}
+  memVer++;return{add,upd,same}}
+/* «ÜMUMİ SİYAHI-PT» formatlı Excel: Ad / Soyad / Ata adı ayrı sütunlarda, qırmızı rəngli sətirlər — işdən azad olunanlar */
+function parsePT(wb){const out=[];const yn=v=>/^b/i.test(String(v||"").trim())?"Bəli":(String(v||"").trim()?"Xeyr":"");
+  for(const sn of wb.SheetNames){const ws=wb.Sheets[sn];if(!ws||!ws["!ref"])continue;const rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:"",blankrows:true});
+    const hi=rows.findIndex(r=>r&&r.some(c=>lc(c)==="ad")&&r.some(c=>lc(c)==="soyad"));if(hi<0)continue;const H=rows[hi].map(c=>lc(c));const col=re=>H.findIndex(h=>re.test(h));
+    const C={ad:H.indexOf("ad"),soy:H.indexOf("soyad"),ata:col(/^ata/),fin:col(/fin/),birth:col(/doğum/),g:col(/cins/),unit:col(/işəgötürənin adı/),hired:col(/müqavilə/),dis:col(/^əlillik/),shehid:col(/şəhid/),vet:col(/veteran/),war:col(/müharibə/),aid:col(/ünvanlı/),pens:col(/pensiya/)};
+    const R0=XLSX.utils.decode_range(ws["!ref"]).s.r;
+    for(let i=hi+1;i<rows.length;i++){const r=rows[i];if(!r)continue;const g=k=>C[k]>=0?r[C[k]]:"";if(!String(g("soy")).trim()||!String(g("ad")).trim())continue;
+      let red=false;for(let c=0;c<4&&!red;c++){const st=(ws[XLSX.utils.encode_cell({r:i+R0,c})]||{}).s;red=!!(st&&st.patternType==="solid"&&st.fgColor&&/^(FF)?FF0000$/i.test(st.fgColor.rgb||""))}
+      out.push({red,name:normName(`${g("soy")} ${g("ad")} ${g("ata")}`),fin:normFin(g("fin")),birth:xlDate(g("birth")),gender:lc(g("g")),unit:normName(g("unit")),hired:xlDate(g("hired")),
+        dis:yn(g("dis")),shehid:yn(g("shehid")),vet:yn(g("vet")),war:yn(g("war")),aid:yn(g("aid")),pens:yn(g("pens"))})}
+    if(out.length)break}
+  return out}
+function persist(){if(ARCV){toast("Arxivə yalnız baxılır — dəyişiklik yadda saxlanmır");return false}const j=JSON.stringify(DB);if(HAS_API){if(!window.api.save(j)){toast("Yadda saxlanmadı!");return false}}else{try{localStorage.setItem("hik-teskilat",j)}catch(e){}}letBridgeOut();return true}
+/* ===== yeniləmə 72: İL ARXİVİ — yeni ildə köhnə illərin BİTMİŞ qeydləri DB.arch[il]-ə köçür (eyni məlumat faylında, silinmir).
+   Arxivə gedən: baxılıb qurtarmış ərizələr, icra olunmuş/ləğv edilmiş tədbirlər, protokollar, plenumlar, aktlar, müddəti bitmiş müqavilələr, köhnə plan faylları.
+   Həmişə qalan: üzvlər, ilk təşkilatlar, komitələr, ayarlar, «Maaş və 2%», baxılan ərizələr, icra olunmamış tədbirlər, qüvvədə olan müqavilələr.
+   Arxivə baxış: DB müvəqqəti surətlə əvəz olunur, persist()/guard() bağlıdır — heç nə yazılmır, fayl silinmir. */
+const ARC_KEYS=["letters","events","evPlans","prots","plens","acts","contracts"];
+const ARC_LBL={letters:"ərizə/məktub",events:"tədbir",evPlans:"plan faylı",prots:"protokol",plens:"plenum",acts:"akt",contracts:"müqavilə"};
+let ARCV=null,ARC_REAL=null;
+const arcCut=()=>`${new Date().getFullYear()}-01-01`;
+function arcPick(cut){const out={},put=(d,k,x)=>{const y=String(d).slice(0,4);if(!/^\d{4}$/.test(y))return;const Y=out[y]||(out[y]={});(Y[k]||(Y[k]=[])).push(x)};
+  for(const x of DB.letters||[])if(x.date&&x.date<cut&&x.status!=="Baxılır")put(x.date,"letters",x);
+  for(const x of DB.events||[]){const e=x.dateTo||x.date;if(!x.ongoing&&e&&e<cut&&(x.status==="İcra olunub"||x.status==="Ləğv edilib"))put(e,"events",x)}
+  for(const k of["prots","plens","acts"])for(const x of DB[k]||[])if(x.date&&x.date<cut)put(x.date,k,x);
+  for(const x of DB.contracts||[])if(x.dateTo&&x.dateTo<cut)put(x.dateTo,"contracts",x);
+  const goEv=new Set(Object.values(out).flatMap(Y=>(Y.events||[]).map(e=>e.id)));
+  for(const p of DB.evPlans||[]){const y=+p.year||0;if(!y||String(y)>=cut.slice(0,4))continue;if((DB.events||[]).some(e=>e.planId===p.id&&!goEv.has(e.id)))continue;put(`${y}-12-31`,"evPlans",p)}
+  return out}
+const arcCount=Y=>ARC_KEYS.reduce((a,k)=>a+((Y&&Y[k])||[]).length,0);
+const arcList=Y=>ARC_KEYS.filter(k=>Y&&(Y[k]||[]).length).map(k=>`${Y[k].length} ${ARC_LBL[k]}`).join(", ");
+function arcRun(){if(ARCV||!guard())return;const P=arcPick(arcCut()),ys=Object.keys(P).sort();if(!ys.length){toast("Arxivə köçürüləsi bitmiş köhnə qeyd yoxdur");return}
+  if(HAS_API)try{window.api.snapshot("il-arxivinden-once")}catch(e){}
+  const A=DB.arch||(DB.arch={});let n=0;
+  for(const y of ys){const T=A[y]||(A[y]={});for(const k of ARC_KEYS){const L=P[y][k]||[];if(!L.length)continue;const ids=new Set(L.map(x=>x.id));T[k]=[...(T[k]||[]),...L];DB[k]=(DB[k]||[]).filter(x=>!ids.has(x.id));n+=L.length}T.at=todayISO()}
+  for(const k of["events","prots","plens","acts","contracts"])if(UI[k]){UI[k].sel=null;UI[k].y=""}LS.edit=null;
+  DB.arcSnooze="";commit(`${n} qeyd arxivə köçürüldü (${ys.join(", ")}). Baxmaq: Parametrlər → İl arxivi`)}
+function arcUndo(y){if(ARCV||!guard())return;const T=(DB.arch||{})[y];if(!T)return;
+  if(!confirm(`${y}-ci ilin arxivi (${arcList(T)}) yenidən cari siyahılara qaytarılsın?`))return;
+  if(HAS_API)try{window.api.snapshot("arxiv-qaytarmadan-once")}catch(e){}
+  for(const k of ARC_KEYS){const L=T[k]||[];if(!L.length)continue;const have=new Set((DB[k]||[]).map(x=>x.id));DB[k]=[...(DB[k]||[]),...L.filter(x=>!have.has(x.id))]}
+  delete DB.arch[y];DB.arcSnooze=todayISO();commit(`${y}-ci ilin qeydləri cari siyahılara qaytarıldı`)}
+function arcOpen(y){const T=(DB.arch||{})[y];if(!T||ARCV)return;ARC_REAL=DB;const V=JSON.parse(JSON.stringify(DB));delete V.arch;
+  for(const k of ARC_KEYS)V[k]=JSON.parse(JSON.stringify(T[k]||[]));DB=V;ARCV=y;memVer++;
+  for(const k of["events","prots","plens","acts","contracts"])if(UI[k]){UI[k].sel=null;UI[k].draft=null;UI[k].y=""}LS.edit=null;LS.draft=null;
+  UI.tab=(T.letters||[]).length?"letters":"prots";render();window.scrollTo(0,0)}
+function arcClose(){if(!ARCV)return;DB=ARC_REAL;ARC_REAL=null;ARCV=null;memVer++;
+  for(const k of["events","prots","plens","acts","contracts"])if(UI[k]){UI[k].sel=null;UI[k].draft=null;UI[k].y=""}LS.edit=null;LS.draft=null;UI.tab="settings";render()}
+function arcBarHTML(){if(ARCV)return`<div class="notice" style="background:#fff4d6;border:2px solid #d99a00;margin-bottom:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><b style="font-size:1.05em">📁 ARXİV: ${esc(ARCV)}-ci il</b><span>Yalnız baxış — burada dəyişiklik yadda saxlanmır. Çap və Excel-ə çıxarmaq olar.</span><span style="flex:1"></span><button class="btn primary" type="button" id="arcExit">← Cari ilə qayıt</button></div>`;
+  if(UI.tab!=="home"||!licOk())return"";const now=todayISO();if(DB.arcSnooze&&DB.arcSnooze>now)return"";
+  const P=arcPick(arcCut()),ys=Object.keys(P).sort();if(!ys.length)return"";
+  return`<section class="card" style="border:2px solid #d99a00;background:#fffaf0"><h2>📁 Yeni il: ${new Date().getFullYear()}</h2>
+    <p>Köhnə ilin (${ys.join(", ")}) bitmiş qeydlərini arxivə köçürək ki, cari siyahılar təzə başlasın: <b>${ys.map(y=>arcList(P[y])).join("; ")}</b>.</p>
+    <p class="hint">Heç nə silinmir: arxivə istənilən vaxt <b>Parametrlər → İl arxivi</b>ndən baxmaq, lazım olsa geri qaytarmaq olar. Üzvlər, ilk təşkilatlar, komitələr, baxılan ərizələr, icra olunmamış tədbirlər və qüvvədə olan müqavilələr yerində qalır.</p>
+    <div class="form-actions"><button class="btn primary" type="button" id="arcDo">Arxivə köçür</button><button class="btn" type="button" id="arcLater">Sonra (7 gün)</button></div></section>`}
+function arcSetHTML(){const A=DB.arch||{},ys=Object.keys(A).sort().reverse(),P=ARCV?{}:arcPick(arcCut()),n=Object.values(P).reduce((a,Y)=>a+arcCount(Y),0);
+  return`<section class="card"><h2>📁 İl arxivi</h2><p class="hint">Yeni ildə köhnə illərin bitmiş qeydləri (ərizələr, tədbirlər, protokollar, plenumlar, aktlar, müddəti bitmiş müqavilələr) arxivə köçür və cari siyahılara qarışmır. Arxiv eyni məlumat faylında və ehtiyat nüsxələrdə saxlanır, fayllar yerində qalır.</p>
+    ${ys.length?`<table class="reg"><tbody>${ys.map(y=>`<tr><td><b>${esc(y)}</b></td><td>${esc(arcList(A[y]))}</td><td class="nowrap"><button class="btn" type="button" data-arcv="${esc(y)}">Bax</button> <button class="btn ghost" type="button" data-arcu="${esc(y)}">Geri qaytar</button></td></tr>`).join("")}</tbody></table>`:'<p class="mut">Arxiv hələ boşdur.</p>'}
+    ${ARCV?"":`<div class="form-actions" style="margin-top:10px"><button class="btn${n?" primary":""}" type="button" id="arcDo2"${n?"":" disabled"}>${n?`Köhnə illərin bitmiş qeydlərini arxivə köçür (${n})`:"Arxivə köçürüləsi köhnə qeyd yoxdur"}</button></div>`}</section>`}
+function bindArc(){$("#arcExit")?.addEventListener("click",arcClose);$("#arcDo")?.addEventListener("click",arcRun);$("#arcDo2")?.addEventListener("click",arcRun);
+  $("#arcLater")?.addEventListener("click",()=>{if(!guard())return;const d=new Date();d.setDate(d.getDate()+7);DB.arcSnooze=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;commit("7 gündən sonra yenə xatırladılacaq")});
+  $$("[data-arcv]").forEach(b=>b.onclick=()=>arcOpen(b.dataset.arcv));$$("[data-arcu]").forEach(b=>b.onclick=()=>arcUndo(b.dataset.arcu))}
+/* Hesabata: maddi yardımla bağlı ərizələrin RB statusu («göndərildi» orada özü işarələnir) */
+function letBridgeOut(){try{localStorage.setItem("ht_gf",JSON.stringify(gfCfg()))}catch(e){}try{const F=DB.gfForms||{},o={};for(const k of["aid","sd"])if(F[k]&&F[k].id)o[k]={id:F[k].id,map:F[k].map};localStorage.setItem("ht_gfforms",JSON.stringify(o))}catch(e){}try{localStorage.setItem("ht_letrb",JSON.stringify((DB.letters||[]).filter(x=>x.aidKey).map(x=>({aidKey:x.aidKey,gfSent:x.gfSent||""}))))}catch(e){}try{localStorage.setItem("ht_letn",JSON.stringify({let:(DB.letters||[]).filter(x=>!x.gfSent).length,rb:(DB.bodies||[]).reduce((a,b)=>a+(b.people||[]).filter(p=>!p.rbSent).length,0)}))}catch(e){}}
 
 /* ---------- lisenziya ---------- */
 /* Telefon / brauzer versiyası (WEB): lisenziya açarı brauzerdə yoxlanılır, cihaz kodu brauzerdə saxlanılır */
@@ -93,7 +169,7 @@ function askText(title,def,cb){const md=document.createElement("div");md.classNa
   md.querySelector("#askOk").onclick=()=>done(i.value);md.querySelector("#askNo").onclick=()=>done(null);i.onkeydown=e=>{if(e.key==="Enter")done(i.value);if(e.key==="Escape")done(null)}}
 const licOk=()=>LIC.status==="ok";
 const licMsg=()=>LIC.status==="notyet"?`Lisenziya hələ qüvvəyə minməyib — ${dmy(LIC.from)}-dən başlayır.`:LIC.status==="expired"&&LIC.demo?"Demo müddəti bitib — dəyişiklik etmək bağlıdır. Tam lisenziya üçün AzerSoft LLC ilə əlaqə saxlayın.":LIC.status==="expired"?"Lisenziyanın müddəti bitib — dəyişiklik etmək bağlıdır.":"Proqram lisenziyasızdır — dəyişiklik etmək bağlıdır. «Parametrlər» bölməsində açarı daxil edin.";
-function guard(){if(licOk())return true;toast(licMsg());return false}
+function guard(){if(ARCV){toast("Arxivdə dəyişiklik etmək olmaz — «← Cari ilə qayıt» düyməsini basın");return false}if(licOk())return true;toast(licMsg());return false}
 function commit(msg){if(!guard())return false;const ok=persist();if(ok&&msg)toast(msg);render();return ok}
 
 /* ---------- toast ---------- */
@@ -389,41 +465,233 @@ function bindDues(){const S=duesState(),go=m=>{S.m=m;render()};
 
 /* ================= render ================= */
 
-/* ================= Ərizə və məktublar (HİK-hesabatdan köçürülüb, RB «Müraciətlərin reyestri» forması ilə) ================= */
-const GF_LET="e/1FAIpQLSc4bbSldYR4z6OYbSZpJAfgFivOU3pgUluSGwn01gjcNQRuqQ";
+/* ================= Ərizə və məktublar (RB «Müraciətlərin reyestri» forması ilə) =================
+   Yeniləmə 46: hər şey bir dəfə yazılır.
+   • RB xanaları əsas sahələrdən özü hesablanır (Kimdən, üzvlük, sosial status, mövzu, gecikmə, icraçı…).
+     Yalnız əl ilə dəyişdirilən RB xanası ayrıca saxlanır (rec.gfo) — qalanları həmişə təzə hesablanır.
+   • «Nəticə» RB-nin «İcra xarakteri», «İcra olunub?», «İcra tarixi», «İcra nəticəsi», «Yönləndirilib?» xanalarını özü doldurur.
+   • Hesabatda (HİK-maliyyə) maddi yardım yazılanda həmin şəxsin baxılan ərizəsi özü «Maddi yardım verildi» olur. */
 const GFO={"KOM": ["Abşeron rayon komitəsi MİHİ", "Ağcabədi rayon komitəsi MİHİ", "Ağdam rayon komitəsi MİHİ", "Ağdaş rayon komitəsi MİHİ", "Ağstafa rayon komitəsi MİHİ", "Ağsu rayon komitəsi MİHİ", "Astara rayon komitəsi MİHİ", "Balakən rayon komitəsi MİHİ", "Bərdə rayon komitəsi MİHİ", "Beyləqan rayon komitəsi MİHİ", "Biləsuvar rayon komitəsi MİHİ", "Cəbrayıl rayon komitəsi MİHİ", "Cəlilabad rayon komitəsi MİHİ", "Daşkəsən rayon komitəsi MİHİ", "Füzuli rayon komitəsi MİHİ", "Gədəbəy rayon komitəsi MİHİ", "Gəncə şəhər komitəsi MİHİ", "Goranboy rayon komitəsi MİHİ", "Göyçay rayon komitəsi MİHİ", "Göygöl rayon komitəsi MİHİ", "Hacıqabul rayon komitəsi MİHİ", "İmişli rayon komitəsi MİHİ", "İsmayıllı rayon komitəsi MİHİ", "Kəlbəcər rayon komitəsi MİHİ", "Kürdəmir rayon komitəsi MİHİ", "Laçın rayon komitəsi MİHİ", "Lənkəran rayon komitəsi MİHİ", "Lerik rayon komitəsi MİHİ", "Masallı rayon komitəsi MİHİ", "Mingəçevir şəhər komitəsi MİHİ", "Naftalan şəhər komitəsi MİHİ", "Neftçala rayon komitəsi MİHİ", "Oğuz rayon komitəsi MİHİ", "Qax rayon komitəsi MİHİ", "Qazax rayon komitəsi MİHİ", "Qəbələ rayon komitəsi MİHİ", "Qobustan rayon komitəsi MİHİ", "Quba rayon komitəsi MİHİ", "Qubadlı rayon komitəsi MİHİ", "Qusar rayon komitəsi MİHİ", "Saatlı rayon komitəsi MİHİ", "Sabirabad rayon komitəsi MİHİ", "Şabran rayon komitəsi MİHİ", "Salyan rayon komitəsi MİHİ", "Şamaxı rayon komitəsi MİHİ", "Samux rayon komitəsi MİHİ", "Şəki şəhər komitəsi MİHİ", "Şəmkir rayon komitəsi MİHİ", "Şirvan şəhər komitəsi MİHİ", "Siyəzən rayon komitəsi MİHİ", "Sumqayıt şəhər komitəsi MİHİ", "Şuşa rayon komitəsi MİHİ", "Tərtər rayon komitəsi MİHİ", "Tovuz rayon komitəsi MİHİ", "Ucar rayon komitəsi MİHİ", "Xaçmaz rayon komitəsi MİHİ", "Xızı rayon komitəsi MİHİ", "Xocalı rayon komitəsi MİHİ", "Xocavənd rayon komitəsi MİHİ", "Yardımlı rayon komitəsi MİHİ", "Yevlax rayon komitəsi MİHİ", "Zaqatala rayon komitəsi MİHİ", "Zəngilan rayon komitəsi MİHİ", "Zərdab rayon komitəsi MİHİ"], "IQT": ["Abşeron_Xızı", "Gəncə_Daşkəsən", "Şəki_Zaqatala", "Lənkəran_Astara", "Quba_Xaçmaz", "Mərkəzi_Aran", "Qarabağ", "Şərqi_Zəngəzur", "Dağlıq_Şirvan", "Naxçıvan", "Bakı", "Qazax_Tovuz", "Mil_Muğan", "Şirvan_Salyan", "Qeyd_olunmayıb"], "RAY": ["Abşeron", "Ağcabədi", "Ağdam", "Ağdərə", "Ağdaş", "Ağstafa", "Ağsu", "Astara", "Babək", "Balakən", "Bərdə", "Beyləqan", "Biləsuvar", "Binəqədi", "Cəbrayıl", "Culfa", "Cəlilabad", "Daşkəsən", "Füzuli", "Goranboy", "Göyçay", "Göygöl", "Gədəbəy", "Gəncə", "Hacıqabul", "Xaçmaz", "Xankəndi", "Xocalı", "Xocavənd", "Xırdalan", "Xızı", "Xətai", "Xəzər", "İmişli", "İsmayıllı", "Kəlbəcər", "Kəngərli", "Kürdəmir", "Laçın", "Lerik", "Lənkəran", "Masallı", "Mingəçevir", "Naftalan", "Naxçıvan", "Neftçala", "Nizami", "Nərimanov", "Nəsimi", "Oğuz", "Ordubad", "Pirallahı", "Qax", "Qazax", "Qaradağ", "Qobustan", "Quba", "Qubadlı", "Qusar", "Qəbələ", "Sabirabad", "Sabunçu", "Saatlı", "Salyan", "Samux", "Siyəzən", "Sumqayıt", "Suraxanı", "Sədərək", "Şabran", "Şahbuz", "Şamaxı", "Şirvan şəhəri", "Şuşa", "Şəki", "Şəmkir", "Şərur", "Tovuz", "Tərtər", "Ucar", "Yardımlı", "Yasamal", "Yevlax", "Zaqatala", "Zəngilan", "Zərdab"], "L_EXEC": ["Məlumat üçün", "İcra üçün"], "L_TYPE": ["Ərizə", "Şikayət", "Təklif"], "L_FORM": ["İlkin", "Təkrar", "Eyni məzmunlu"], "L_APPL": ["Vətəndaş (Üzv olan)", "Vətəndaş (Üzv olmayan)", "Üzvlük müəyyən deyil", "Digər"], "L_GOV": ["Az.Resp. PA.", "Az.Resp. MM.", "Az.Resp. NK.", "Az.Resp. Konst.Məhkəmə.", "Az.Resp. Ali Məhkəmə", "Digər təşkilatlardan", "AHİK-dən", "Vətəndaşdan"], "L_SOC": ["Əlil", "Şəhid ailəsi", "Qazi", "Yoxdur", "Müəyyən olunmamış"], "L_TOPIC": ["Əmək_hüquqlarının_pozulması", "Maddi_yardımın_verilməsi", "Yollayışların_verilməsi", "Əmək_münasibətləri_ilə_bağlı", "Üzvlüklə_bağlı", "Tabe_təşkilatların_fəaliyyəti_ilə_bağlı", "Üzv_təşkilatların_fəaliyyəti_ilə_bağlı", "Digər"], "L_CHAN": ["Məktub", "Elektron məktub", "Telefon (Q/X)", "Teleqram", "Faks", "Digər", "Poçt (Kuryer)", "Əlbəəl", "RSD"], "L_RES": ["Həll olunub", "Qismən təmin edilib", "Rədd edilib (əsassız sayılıb)", "Müvafiq izahat verilib", "Dövlət proqramlarında icrası nəzərdə tutulub", "Aidiyyəti üzrə müraciət etmələri tövsiyə olunmuş", "Baxılmaq üçün aidiyyəti təşkilatlara göndərilib", "Baxılmamış saxlanılıb", "İcradadır"], "L_REDIR": ["Dövlət Miqrasiya Xidməti", "Elm və Təhsil Nazirliyi", "Mədəniyyət Nazirliyi", "Milli Arxiv İdarəsi", "Müdafiə Sənayesi Nazirliyi", "Daxili İşlər Nazirliyi", "Diasporla İş üzrə Dövlət Komitəsi", "Dini Qurumlarla İş üzrə Dövlət Komitəsi", "Dövlət Gömrük Komitəsi", "Dövlət Sərhəd Xidməti", "Dövlət Statistika Komitəsi", "Dövlət Şəhərsalma və Arxitektura Komitəsi", "Dövlət Təhlükəsizliyi Xidməti", "Ədliyyə Nazirliyi", "Ekologiya və Təbii Sərvətlər Nazirliyi", "Əmək və Əhalinin Sosial Müdafiəsi Nazirliyi", "Energetika Nazirliyi", "Gənclər və İdman Nazirliyi", "Kənd Təsərrüfatı Nazirliyi", "MaliyyəNazirliyi", "MüdafiəNazirliyi", "Qaçqınlarınvə Məcburi Köçkünlərin işləri Üzrə Dövlət Komitəsi", "QidaTəhlükəsizliyiAgentliyi", "Rəqəmsal İnkişaf və Nəqliyyat Nazirliyi", "Səfərbərlik və Hərbi Xidmətə Çağırış Üzrə Dövlət Xidməti", "Səhiyyə Nazirliyi", "Xarici İşlər Nazirliyi", "Xüsusi Dövlət Mühafizə Xidməti", "Fövqaladə Hallar Nazirliyi", "Azərbaycan Dövlət Su Ehtiyatları Agentliyi", "Dövlət Vergi Xidməti", "Kiçikvə Orta Biznesin İnkişafı Agentliyi", "Əmlak Məsələləri Dövlət Xidməti", "Baş Prokurorluq", "Dövlət Reklam Agentliyi", "İcbari Tibbi Sığorta üzrə Dövlət Agentliyi", "TƏBİB", "Antiinhisar və İstehlak Bazarına Nəzarət Dövlət Agentliyi", "Bakı Şəhər İcra Hakimiyyəti", "Mərkəzi Bank", "Digər"]};
+const GF_LET="e/1FAIpQLSc4bbSldYR4z6OYbSZpJAfgFivOU3pgUluSGwn01gjcNQRuqQ";
 const GF_DEF={kom:"Şəmkir rayon komitəsi MİHİ",iqt:"Qazax_Tovuz",ray:"Şəmkir",resp:""};
 const gfCfg=()=>({...GF_DEF,...(DB.gf||{})});
 const YN=["Bəli","Xeyr"];
-const L_CHAN_OPTS=[["Əlbəəl","Əlbəəl"],["Elektron məktub","Elektron"]];
+const L_CHAN_OPTS=[["Əlbəəl","Əlbəəl"],["Elektron məktub","Elektron"],["Poçt (Kuryer)","Poçt"],["Telefon (Q/X)","Telefon"]];
 const gopt=(arr,v,ph)=>(ph!==undefined?`<option value="">${esc(ph)}</option>`:"")+arr.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("");
-function gfLink(pairs){const p=new URLSearchParams();p.set("usp","pp_url");for(const[k,v]of pairs){if(v===undefined||v===null||v==="")continue;p.append("entry."+k,String(v))}
-  return`https://docs.google.com/forms/d/${GF_LET}/viewform?${p.toString()}`}
-function gfOpenUrl(url){try{if(window.api&&window.api.openForm){window.api.openForm(url);return}}catch(e){}window.open(url,"_blank","noopener")}
+const gopt2=(pairs,v)=>pairs.map(([k,t])=>`<option value="${esc(k)}"${k===v?" selected":""}>${esc(t)}</option>`).join("")+(v&&!pairs.some(([k])=>k===v)?`<option selected>${esc(v)}</option>`:"");
+function gfLink(pairs){const p=new URLSearchParams(),M=gfxMap("let");p.set("usp","pp_url");for(let[k,v]of pairs){if(v===undefined||v===null||v==="")continue;if(M){k=M[k];if(!k)continue}p.append("entry."+k,String(v))}
+  return`https://docs.google.com/forms/d/${gfxId("let")}/viewform?${p.toString()}`}
+/* ================= Formaların linkləri (yeniləmə 55): RB linki dəyişəndə istifadəçi özü yeni linki verir =================
+   Yeni formanın sualları oxunur (formRead), köhnə xanalar sualların adına görə yeni xanalarla uyğunlaşdırılır.
+   Hesabatın formaları (aid, sd) localStorage «ht_gfforms» ilə Hesabata ötürülür. */
+const GFX={
+  let:{t:"Təşkilat və Vətəndaş müraciətləri",w:"Ərizə və məktublar, RB növbəsi",def:GF_LET,f:[
+    [1261436718,3,"Sədri olduğunuz Rayon / Şəhər komitəsini seçin","Rayon komitəsi"],[541207369,2,"Hesabat dövründə daxil olan sənəd var?","Sənəd varmı"],
+    [1836694870,9,"Daxil olduğu tarix","Daxil olma tarixi"],[1184053138,2,"Müraciətin icra xarakteri","İcra xarakteri"],
+    [1796112804,0,"Müraciətin tərəfinizdən qeydiyyata alındığı nömrə","Qeydiyyat №"],[1171862990,0,"Müraciətə cavab verilən sənədin nömrəsi (Varsa)","Cavab sənədinin №"],
+    [1858809159,0,"Daxil olan müraciətin üzərindəki nömrəsi (Varsa)","Müraciətin üzərindəki №"],[508904544,2,"Müraciətin növü","Növü"],
+    [895438845,2,"Müraciətin daxil olub Təşkilat və ya Vətəndaş tərəfindən","Kimdən daxil olub"],[959870274,0,"Müraciətin daxil olduğu təşkilatın adını qeyd edin","Təşkilatın adı"],
+    [1805540356,0,"Müraciət ünvanlayan vətəndaşın Adını Soyadını Ata adını qeyd edin","Vətəndaşın A.S.A."],[1117940643,0,"Müraciət ünvanlayan vətəndaşın işlədiyi qurumun adını qeyd edin","Vətəndaşın iş yeri"],
+    [839151805,2,"Müraciətin forması","Müraciətin forması"],[1870792035,0,"Eyni məzmunlu müraciətin (ilkin daxil olan sənədin) nömrəsi","Eyni məzmunlu müraciətin №"],
+    [1805195862,2,"Müraciət edən haqqında məlumat","Müraciət edən"],[1355920833,2,"Dövlət Orqanını adı (HİT-ə baxılmaq üçün müraciəti ünvanlayan Dövlət Orqanı)","Dövlət orqanı"],
+    [1968140404,2,"Müraciət edənin sosial statusu","Sosial status"],[536973363,2,"Müraciətin mövzusu (mahiyyəti)","Mövzu"],
+    [1803198737,2,"Müraciətin daxil olduğu Iqtisadi rayon","İqtisadi rayon"],[496982106,3,"Müraciətin daxil olduğu şəhər/rayon","Rayon / şəhər"],
+    [1465693307,2,"Müraciətin daxil olduğu kanal","Kanal"],[940296090,1,"Müraciətin qısa məzmunu və tələbi","Qısa məzmun"],
+    [1907193013,9,"Son icra tarixi","Son icra tarixi"],[1035690461,2,"Sənədin icrası Uzadılıbmı?","Uzadılıbmı"],[422074987,9,"Uzadılmış icra tarixi","Uzadılmış icra tarixi"],
+    [1645583521,2,"Sənəd icra olunubmu?","İcra olunubmu"],[1845496876,9,"İcra olunduğu tarix","İcra tarixi"],[238999008,2,"Sənədin icrası gecikibmi?","Gecikibmi"],
+    [1878988137,0,"Gecikmə varsa səbəbini qısa formada (sənəd gecikibsə)","Gecikmənin səbəbi"],[570982102,0,"Sənədin İcraçısının Adı Soyadı Ata adı","İcraçı"],
+    [365151360,2,"İcra nəticəsi","İcra nəticəsi"],[1694223730,2,"Sənəd baxılmaq üçün digər quruma yönləndirilibmi?","Yönləndirilibmi"],
+    [1875116610,2,"Sənəd yönləndirilmiş qurumu seçin","Yönləndirilmiş qurum"],[576664805,1,"Qeyd (Varsa)","Qeyd"]]},
+  aid:{t:"Maddi yardım reyestri",w:"Hesabat → Maddi yardım",def:"e/1FAIpQLSc0VvvLxZnvUHndxem3Zj29Ws7qSgVMfqg6M66mgoZfAogn_A",f:[
+    [1939611843,null,"Sədri olduğunuz Rayon / Şəhər komitəsini seçin","Rayon komitəsi",/komitə/],[1574752793,null,"Komitənin statusu","Status (Şəhər/Rayon/İlk)",/status|səviyyə/],
+    [1620127740,null,"Maddi yardımın verilmə əsası","Əsas",/əsas|təşəbbüs/],[857251659,null,"Maddi yardım alan şəxsin soyadı adı atasının adı","Alanın A.S.A.",/soyad|ata ?ad/],
+    [1758916841,null,"Cinsi","Cinsi",/cins/],[499566886,9,"Doğum tarixi","Doğum tarixi",/doğum|təvəllüd/],[634560310,null,"FİN kodu","FİN",/\bfin\b|fərdi identifik/],
+    [1737834263,null,"Həmkarlar ittifaqı üzvüdürmü","Üzvlük",/üzv/],[1821568140,null,"İşlədiyi müəssisə təşkilatın adı","İş yeri",/müəssisə|iş yeri|işlədiyi/],
+    [1520630494,null,"Vəzifəsi","Vəzifə",/vəzifə/],[8382289,9,"Müraciət tarixi","Müraciət tarixi",/müraciət/],[756085820,null,"Müraciətin nömrəsi","Müraciətin №",/nömrə|№/],
+    [2059320186,null,"Maddi yardımın səbəbi","Səbəb",/səbəb/],[2024510151,null,"Səbəbin qısa izahı","İzah",/izah|məzmun/],[616281675,null,"Təsdiqedici sənədlər","Sənədlər",/sənəd/],
+    [1874737903,null,"Maddi yardımın məbləği AZN","Məbləğ",/məbləğ|azn|manat/],[1899185917,null,"Maliyyə mənbəyi","Mənbə",/mənbə|vəsait/],
+    [654176471,9,"Qərar tarixi","Qərar tarixi",/qərar|protokol/],[1723986893,9,"Ödəniş tarixi","Ödəniş tarixi",/ödəniş|verilmə|verildiyi/],
+    [471159671,null,"Ödəniş forması","Ödəniş forması",/ödəniş|nağd|köçürmə/],[564085939,null,"Qərar verən orqan","Qərar verən orqan",/orqan|heyət|komissiya/]]},
+  sd:{t:"Sosial Dəstək reyestri",w:"Hesabat → Sosial dəstək",def:"e/1FAIpQLSdAO9aKHEtj01XGz7A2NzSdS2wh-R-1NVn_Q3PvPDLrgW0kGA",f:[
+    [787747936,null,"Sədri olduğunuz Rayon / Şəhər komitəsini seçin","Rayon komitəsi",/komitə/],[941321339,null,"Sosial dəstək olubmu","Dəstək olubmu",/olubmu|olub mu|varmı/],
+    [988617397,null,"Sosial dəstəyin səbəbi","Səbəb",/səbəb/],[1238758205,null,"Sosial dəstəyin növü","Növ",/növ/],[1373277107,null,"Geniş izah","Geniş izah",/izah/],
+    [591431937,null,"Dəstəyin tipi Fərdi Qrup","Tip (Fərdi/Qrup)",/tip|fərdi.*qrup/],[760711123,null,"Fərdi şəxsin soyadı adı atasının adı","Şəxsin A.S.A.",/soyad|ata ?ad|a\.?s\.?a/],
+    [199794161,null,"Qrup təşkilatın adı","Təşkilatın adı",/təşkilat/],[1796061124,null,"Dəstək göstərilən şəxs sayı","Şəxs sayı",/say/],
+    [1916592443,null,"Dəstəyin dəyəri AZN","Dəyər (AZN)",/dəyər|məbləğ|azn/],[1765828656,null,"Bakı şəhəri rayonlar","Bakı rayonu",/bakı/],
+    [332334897,null,"İqtisadi rayon","İqtisadi rayon",/iqtisadi/],[2113315567,null,"Şəhər rayon","Rayon / şəhər",/(şəhər|rayon)/],
+    [1754570462,9,"Verilmə tarixi","Verilmə tarixi",/tarix/],[946154358,null,"Əlaqə nömrəsi","Əlaqə nömrəsi",/əlaqə|telefon/],
+    [1272960173,null,"Cavabdeh şəxsin adı soyadı ata adı","Cavabdeh şəxs",/cavabdeh|məsul/],[1385621108,null,"Qeyd","Qeyd",/^qeyd/]]},
+  /* yeniləmə 74: «2026 - HS - Ümumi hesabatlıq reyestri» (4 sual, 4 səhifə). Xana nömrələri məlumdur deyil → 9100001+ şərti; real nömrələr «Linkləri yoxla» ilə sual mətnindən tapılıb map-a yazılır (needMap) */
+  gh:{t:"Ümumi hesabatlıq reyestri",w:"Ümumi hesabat: tanış oldum / dəyişiklik",needMap:true,def:"e/1FAIpQLSfsr70kIgfazXFzQYzzMZpApJs-xmrHj7o8GGNtF8E93p0eAw",f:[
+    [9100001,3,"Sədri olduğunuz Rayon / Şəhər komitəsini seçin","Rayon komitəsi",/komitə/],
+    [9100002,2,"Ümumi reyestrdə sizə aid hissə ilə tanış oldunuz?","Tanış oldum",/tanış/],
+    [9100003,2,"Sizə aid hissədə dəyişikliklər varmı?","Dəyişiklik varmı",/dəyişiklik.*varmı/],
+    [9100004,0,"Dəyişikliklər barədə məlumat verin","Dəyişikliklər barədə məlumat",/məlumat/]]},
+  /* yeniləmə 75: «İşdən azad edilmiş Hİ üzvlərinin reyestri» (25.11 oxundu, Vahid formadakı link). Mənbə: Üzvlər → Xaric olunanlar */
+  out:{t:"İşdən azad edilmiş Hİ üzvlərinin reyestri",w:"Üzvlər → Xaric olunanlar",def:"e/1FAIpQLScH7j428U01NhroFqmtcb1nLBYarJwG40qE1DwZOtepHdAjyA",f:[
+    [1485710170,3,"Sədri olduğunuz Rayon / Şəhər komitəsini seçin","Rayon komitəsi",/komitə/],[2106465526,2,"Hesabat dövründə üzvlər arasında işdən azad olunan var?","İşdən azad olunan varmı",/azad olunan var/],
+    [1074532478,0,"Üzvün - adı, soyadı və atasının adı","Ad, soyad, ata adı",/soyad|ata/],[569713268,2,"Üzvün cinsi","Cinsi",/cins/],[820653553,9,"Üzvün doğum tarixi","Doğum tarixi",/doğum/],
+    [943420655,2,"Təhsil səviyyəsi","Təhsil",/təhsil/],[1857317640,0,"İşlədiyi müəssisə/təşkilatın adı","İş yeri",/təşkilatın adı/],[2977097,0,"İşlədiyi müəssisə/təşkilatda vəzifəsi","Vəzifə",/vəzifə/],
+    [446763160,2,"İşdən çıxarılma ilə bağlı işə götürənin həmkarlar ittifaqına müraciəti Var/Yoxdur","İşəgötürənin müraciəti",/müraciəti/],
+    [1217131807,9,"İşdən azadedilmə tarixi","Azadedilmə tarixi",/azadedilmə tarix|azad edilmə tarix/],[1077147940,3,"İşdən azadedilmə əsası (ƏM maddəsi)","ƏM maddəsi",/əsas/],
+    [1854375669,3,"İşə xitam verilmə səbəbi","Xitam səbəbi",/xitam/],[360181523,2,"Əlillik statusu","Əlillik",/^əlillik/],[1670277439,2,"Şəhid ailəsi statusu","Şəhid ailəsi",/şəhid/],
+    [808841329,2,"Veteran statusu","Veteran",/veteran/],[952171479,2,"Aztəminatlı ailə","Aztəminatlı",/aztəminat/],[1539225008,2,"Müharibə əlilliyi","Müharibə əlilliyi",/müharibə/],
+    [773772041,2,"Ünvanlı Dövlət Sosial Yardım alan","Ünvanlı yardım",/ünvanlı/],[651370814,2,"Yaşa görə pensiya və ya müavinət","Pensiya",/pensiya/]]}};
+const gfxGet=k=>(DB.gfForms&&DB.gfForms[k])||null;
+const gfxId=k=>{const o=gfxGet(k);return o&&o.id?o.id:GFX[k].def};
+const gfxMap=k=>{const o=gfxGet(k);return o&&o.map?o.map:null};
+const gxN=s=>String(s||"").toLocaleLowerCase("az").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+const gxT=s=>[...new Set(gxN(s).split(" ").filter(w=>w.length>2&&!/^(varsa|edin|seçin|üçün|olan)$/.test(w)).map(w=>w.slice(0,5)))];
+const gxDice=(A,B)=>{if(!A.length||!B.length)return 0;const S=new Set(B);return 2*A.filter(w=>S.has(w)).length/(A.length+B.length)};
+/* Google Forms FB_PUBLIC_LOAD_DATA_ → suallar */
+function gxItems(d){return((d&&d[1]&&d[1][1])||[]).filter(it=>Array.isArray(it[4])&&it[4][0]&&it[4][0][0]).map(it=>({e:+it[4][0][0],ty:it[3],t:String(it[1]||"")}))}
+function gxMatch(spec,items){const P=[];
+  for(const[e,ty,t,lab,re]of spec.f){const A=gxT(t),nt=gxN(t);
+    for(const it of items){if(ty===9&&it.ty!==9||ty!=null&&ty!==9&&it.ty===9)continue;const n=gxN(it.t);
+      let s=0;if(it.e===e)s=3;else if(n===nt)s=2;else{const dd=gxDice(A,gxT(it.t));if(dd>=0.6)s=dd;if(re&&re.test(n))s=Math.max(s,1.5)}
+      if(s>0)P.push([s,e,it.e,it.t])}}
+  P.sort((a,b)=>b[0]-a[0]);const map={},used=new Set(),title={};
+  for(const[s,e,ne,t]of P){if(e in map||used.has(ne))continue;map[e]=ne;used.add(ne);title[e]=t}
+  const miss=spec.f.filter(f=>!(f[0] in map)).map(f=>f[3]);for(const f of spec.f)if(!(f[0] in map))map[f[0]]=0;
+  return{map,miss,found:spec.f.length-miss.length,total:spec.f.length,title}}
+const GXS={open:false,k:null,res:null,msg:{}};
+/* yeniləmə 58: köhnə EXE-də (main.js 3) formRead düzgün linki də «link deyil» sayırdı → yeni EXE lazımdır */
+const gxMainOld=()=>{try{return!(HAS_API&&window.api.uiInfo&&(window.api.uiInfo().main||0)>=4)}catch(e){return true}};
+const gxErr=r=>r&&r.reason==="link"&&gxMainOld()?"Proqram formanı oxuya bilmədi: bunun üçün proqramın YENİ EXE faylı lazımdır. HIK-teskilat-1.0.0 qovluğunda EXE_yarat.bat-ı işə salın, sonra yeni EXE-ni açıb yenidən yoxlayın.":(GX_ERR[r&&r.reason]||"Forma oxunmadı.");
+/* ---- Vahid Hesabat Forması (yeniləmə 56): bir link → bütün formaların linkləri oradan götürülür ---- */
+const GX_VAHID="https://docs.google.com/forms/d/e/1FAIpQLSdsEEjF31unVRY-xGnsRw4imm-U8spay4zzF_E-NvdIVa3ezQ/viewform";
+const GX_VKEY=[[/müraciət/,"let"],[/maddi yardım/,"aid"],[/sosial dəstək/,"sd"],[/ümumi hesabat/,"gh"],[/işdən azad/,"out"]];
+const gxVahid=()=>DB.gfVahid||GX_VAHID;
+/* Vahid formanın mətnindəki <a href="…">ad</a> keçidləri */
+function gxLinks(d){const out=[],seen=new Set();const walk=x=>{if(typeof x==="string"){const re=/<a\s[^>]*href="(https:\/\/(?:forms\.gle|docs\.google\.com\/forms)[^"]+)"[^>]*>([\s\S]*?)<\/a>/g;let m;
+    while((m=re.exec(x))){const url=m[1].replace(/&amp;/g,"&");if(seen.has(url))continue;seen.add(url);out.push({url,text:normName(m[2].replace(/<[^>]+>/g," ").replace(/&amp;/g,"&"))})}}
+  else if(Array.isArray(x))x.forEach(walk)};walk(d);return out}
+const GXV={busy:false,rows:null,msg:"",at:""};
+async function gxVahidCheck(auto){const raw=(!auto&&$("#gx-vahid")&&$("#gx-vahid").value.trim())||gxVahid();if(!auto)GXS.open=true;GXS.k=null;GXS.res=null;GXS.msg={};
+  if(!HAS_API){GXV.msg="Formanı oxumaq yalnız kompüter proqramında işləyir.";render();return}
+  if(!window.api.formRead){GXV.msg="Bunun üçün proqramın yeni EXE faylı lazımdır (EXE_yarat.bat).";render();return}
+  Object.assign(GXV,{busy:true,rows:null,msg:""});if(!auto)render();
+  try{const r=await window.api.formRead(raw).catch(()=>({ok:false,reason:"net"}));
+    if(!r||!r.ok){GXV.msg="Vahid Hesabat Forması oxunmadı. "+gxErr(r);return}
+    let d=null;try{d=JSON.parse(r.data)}catch(e){}const L=gxLinks(d);if(!L.length){GXV.msg="Bu səhifədə formaların linkləri tapılmadı. Vahid Hesabat Formasının linkini yoxlayın.";return}
+    if(raw!==gxVahid()){if(raw===GX_VAHID)delete DB.gfVahid;else DB.gfVahid=raw;persist()}
+    const rows=[];
+    for(const l of L){const t=lc(l.text),hit=GX_VKEY.find(([re])=>re.test(t)),k=hit?hit[1]:null,row={...l,k};rows.push(row);if(!k)continue;
+      const q=await window.api.formRead(l.url.replace(/\?.*$/,"")).catch(()=>({ok:false,reason:"net"}));
+      if(!q||!q.ok){row.err=q&&(q.reason==="read"||q.reason==="link")?"closed":(q&&q.reason)||"net";continue} /* 59: Vahid səhifədəki link düzgündür; forma kodu tapılmırsa — bağlı formadır */
+      let dd=null;try{dd=JSON.parse(q.data)}catch(e){}const items=gxItems(dd);if(!items.length){row.err="closed";continue}
+      const id=(String(q.url).match(/\/forms\/d\/(e\/[\w-]+)\//)||[])[1];if(!id){row.err="link";continue}
+      row.res={...gxMatch(GFX[k],items),id,url:q.url,raw:l.url,title:normName((dd&&dd[1]&&dd[1][8])||(dd&&dd[3])||"")};row.same=id===gfxId(k)&&!(GFX[k].needMap&&!gfxGet(k))}
+    /* yeniləmə 73: Vahid formadan götürülən yeni linklər (xanaların ≥ yarısı uyğundursa) özü yadda saxlanır */
+    const ch=rows.filter(x=>x.res&&!x.same&&x.res.found>=x.res.total/2);ch.forEach(x=>{gxSaveRes(x.k,x.res);x.same=true});
+    if(ch.length){persist();toast(`Vahid formadan ${ch.length} formanın yeni linki avtomatik götürüldü`)}
+    GXV.rows=rows;GXV.at=todayISO()}
+  finally{GXV.busy=false;if(!auto||UI.tab==="rbf")render()}}
+function gxSaveRes(k,R){DB.gfForms={...(DB.gfForms||{}),[k]:{id:R.id,url:R.url,title:R.title,map:R.map,miss:R.miss,found:R.found,total:R.total,read:todayISO()}}}
+function gxVahidHTML(){const R=GXV.rows,chg=R?R.filter(x=>x.res&&!x.same&&x.res.found>=x.res.total/2):[];
+  const st=x=>{if(!x.k)return`<span class="mut">proqramda hələ yoxdur</span>`;
+    if(x.err)return x.err==="closed"?`<span style="color:#a14d00">forma bağlıdır — RB cavab qəbul etmir</span>`:`<span style="color:#b3261e">oxunmadı (${esc(x.err==="net"?"internet":x.err==="login"?"Google girişi tələb edir":"link səhvdir")})</span>`;
+    if(x.same)return`<span style="color:#2e7d32">dəyişməyib ✓</span>`;
+    return`<b style="color:#1565c0">YENİ LİNK</b> · ${x.res.found} / ${x.res.total} xana tapıldı${x.res.miss.length?` <span class="mut">(tapılmadı: ${esc(x.res.miss.join(", "))})</span>`:""}${x.res.found<x.res.total/2?` <b style="color:#b3261e">— səhv forma ola bilər, yadda saxlanmır</b>`:""}`};
+  return`<div style="margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:10px">
+    <b>Vahid Hesabat Forması</b> <span class="mut" style="font-size:13px">— RB-nin bütün formalarının linkləri bu səhifədədir. Proqram onları buradan özü götürür.</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><input id="gx-vahid" style="flex:1;min-width:240px" value="${esc(gxVahid())}">
+      <button class="btn primary" type="button" id="gxVCheck"${GXV.busy?" disabled":""}>${GXV.busy?"Yoxlanır…":"Linkləri yoxla"}</button></div>
+    ${GXV.msg?`<div class="form-msg err" style="display:block">${esc(GXV.msg)}</div>`:""}
+    ${R?`<table style="width:100%;margin-top:8px;font-size:13px">${R.map((x,i)=>`<tr><td style="padding:3px 6px 3px 0">${esc(x.text)}</td><td style="padding:3px 0">${st(x)}</td>
+        <td style="text-align:right">${x.res&&!x.same&&x.res.found>=x.res.total/2?`<button class="btn sm" type="button" data-gxv-save="${i}">Yadda saxla</button>`:""}</td></tr>`).join("")}</table>
+      <div class="form-actions" style="margin-top:6px">${chg.length>1?`<button class="btn primary" type="button" id="gxVAll">Hamısını yadda saxla (${chg.length})</button>`:""}
+        ${!chg.length?`<span class="mut" style="font-size:13px">Yadda saxlanacaq yeni link yoxdur.</span>`:""}<button class="btn ghost" type="button" id="gxVClose">Bağla</button></div>`:""}</div>`}
+function gxVahidBind(){const b=$("#gxVCheck");if(b)b.onclick=()=>gxVahidCheck();
+  $$("[data-gxv-save]").forEach(x=>x.onclick=()=>{const r=GXV.rows&&GXV.rows[+x.dataset.gxvSave];if(!r||!r.res)return;gxSaveRes(r.k,r.res);r.same=true;GXS.open=true;commit(`«${GFX[r.k].t}» — yeni link yadda saxlandı`)});
+  const a=$("#gxVAll");if(a)a.onclick=()=>{const L=GXV.rows.filter(x=>x.res&&!x.same&&x.res.found>=x.res.total/2);L.forEach(x=>{gxSaveRes(x.k,x.res);x.same=true});GXS.open=true;commit(`${L.length} formanın yeni linki yadda saxlandı`)};
+  const c=$("#gxVClose");if(c)c.onclick=()=>{GXV.rows=null;GXV.msg="";GXS.open=true;render()}}
+
+const GX_ERR={link:"Bu, Google formasının linki deyil. Vahid Hesabat Formasında linkin üstündə sağ düymə → «Linki kopyala» edib buraya yapışdırın.",
+  login:"Forma Google hesabına giriş tələb edir, proqram onu oxuya bilmir. Forma sahibindən (RB) girişsiz etməsini xahiş edin.",
+  net:"Forma oxunmadı. İnternet bağlantısını yoxlayın.",read:"Formada sual tapılmadı. Forma bağlı ola bilər (RB cavab qəbulunu dayandırıb) — linki brauzerdə açıb yoxlayın."};
+function gfxStatus(k){const o=gfxGet(k);if(!o)return"Standart link (proqramın öz linki)";
+  return`Dəyişdirilib ${dmy(o.read)} · ${o.found} / ${o.total} xana uyğunlaşdırılıb`+(o.miss&&o.miss.length?` · formada özünüz doldurun: ${o.miss.join(", ")}`:"")}
+function gfxHTML(){return`<div class="gfx" style="margin-top:16px;border-top:1px solid var(--line);padding-top:12px"><h3 style="margin:0 0 4px">Formaların linkləri</h3>
+  <p class="mut" style="font-size:13px;margin:0 0 10px">RB formanın linkini dəyişsə, «Linkləri yoxla» basın — proqram Vahid Hesabat Formasından bütün linkləri özü götürüb yoxlayacaq.</p>${gxVahidHTML()}
+  <div style="font-size:13px;margin:0 0 8px">${Object.keys(GFX).map(k=>`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0"><b>${esc(GFX[k].t)}:</b> <span class="mut">${esc(gfxStatus(k))}</span>${gfxGet(k)?`<button class="btn ghost sm" type="button" data-gfx-def="${k}">Standarta qaytar</button>`:""}</div>`).join("")}</div>
+  <details${GXS.k||Object.keys(GXS.msg).length?" open":""}><summary style="cursor:pointer;font-size:13px">Ayrıca link yapışdırmaq <span class="mut">— yalnız RB linki ayrıca göndəribsə, Vahid səhifədə isə hələ köhnəsi durursa</span></summary><div style="margin-top:8px">
+  ${Object.keys(GFX).map(k=>{const S=GFX[k],o=gfxGet(k),R=GXS.k===k?GXS.res:null,M=GXS.msg[k];
+    return`<div style="margin:0 0 14px"><b>${esc(S.t)}</b> <span class="mut" style="font-size:13px">— ${esc(S.w)}</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="gfx-in-${k}" style="flex:1;min-width:240px" placeholder="Yeni link: https://forms.gle/… və ya https://docs.google.com/forms/…" value="${esc(R?R.raw:"")}">
+        <button class="btn" type="button" data-gfx-read="${k}">Yoxla</button></div>
+      ${M?`<div class="form-msg err" style="display:block">${esc(M)}</div>`:""}
+      ${R?`<div class="gf-bar" style="display:block;margin-top:8px">${R.same?`<b>Bu, hazırkı formadır</b> — dəyişmək lazım deyil.`:`<b>Yeni forma: «${esc(R.title||"adsız")}»</b><br>Uyğunlaşdırılan xanalar: <b>${R.found} / ${R.total}</b>`}
+        ${R.miss.length?`<br><span style="color:#a14d00">Tapılmadı (bu xanaları formada özünüz doldurarsınız): ${esc(R.miss.join(", "))}</span>`:R.same?"":"<br>Hamısı tapıldı ✓"}
+        ${R.found<R.total/2&&!R.same?`<br><b style="color:#b3261e">Diqqət: xanaların yarıdan çoxu tapılmadı — bəlkə səhv forma linkidir?</b>`:""}
+        <div class="form-actions" style="margin-top:8px">${R.same?"":`<button class="btn primary" type="button" data-gfx-save="${k}">Yadda saxla</button>`}<button class="btn" type="button" data-gfx-cancel>Ləğv et</button></div></div>`:""}</div>`}).join("")}
+  </div></details><p class="mut" style="font-size:12px;margin:8px 0 0">«Seçkili Orqanların Reyestri» formasının linki komitə/komissiyanın «RB formasında» pəncərəsində, «Forma linki» bölməsində dəyişdirilir.</p></div>`}
+function gfxBind(){gxVahidBind();
+  $$("[data-gfx-read]").forEach(b=>b.onclick=async()=>{const k=b.dataset.gfxRead,raw=($("#gfx-in-"+k).value||"").trim();GXS.open=true;GXS.msg={};GXS.k=null;GXS.res=null;
+    if(!raw){GXS.msg[k]="Əvvəlcə yeni linki yapışdırın.";render();return}
+    if(!HAS_API){GXS.msg[k]="Formanı oxumaq yalnız kompüter proqramında işləyir.";render();return}
+    if(!window.api.formRead){GXS.msg[k]="Bunun üçün proqramın yeni EXE faylı lazımdır (EXE_yarat.bat).";render();return}
+    b.disabled=true;b.textContent="Oxunur…";const r=await window.api.formRead(raw).catch(()=>({ok:false,reason:"net"}));
+    if(!r||!r.ok){GXS.msg[k]=gxErr(r);render();return}
+    let d=null;try{d=JSON.parse(r.data)}catch(e){}const items=gxItems(d);if(!items.length){GXS.msg[k]=GX_ERR.read;render();return}
+    const id=(String(r.url).match(/\/forms\/d\/(e\/[\w-]+)\//)||[])[1];if(!id){GXS.msg[k]=GX_ERR.link;render();return}
+    const m=gxMatch(GFX[k],items);GXS.k=k;GXS.res={...m,raw,id,url:r.url,title:normName((d&&d[1]&&d[1][8])||(d&&d[3])||""),same:id===gfxId(k)&&m.found===m.total};render()});
+  $$("[data-gfx-save]").forEach(b=>b.onclick=()=>{const k=b.dataset.gfxSave,R=GXS.res;if(!R||GXS.k!==k)return;
+    if(R.found<R.total/2&&!confirm(`Xanaların çoxu (${R.total-R.found} / ${R.total}) tapılmadı — bu, səhv forma ola bilər.\n\nYenə də yadda saxlanılsın?`))return;
+    DB.gfForms={...(DB.gfForms||{}),[k]:{id:R.id,url:R.url,title:R.title,map:R.map,miss:R.miss,found:R.found,total:R.total,read:todayISO()}};
+    GXS.k=null;GXS.res=null;GXS.open=true;commit(`«${GFX[k].t}» forması yeniləndi`)});
+  $$("[data-gfx-def]").forEach(b=>b.onclick=()=>{const k=b.dataset.gfxDef;if(!confirm(`«${GFX[k].t}» proqramın standart linkinə qaytarılsın?`))return;
+    if(DB.gfForms)delete DB.gfForms[k];GXS.open=true;GXS.k=null;GXS.res=null;commit("Standart linkə qaytarıldı")});
+  $$("[data-gfx-cancel]").forEach(b=>b.onclick=()=>{GXS.k=null;GXS.res=null;GXS.open=true;render()});
+  const d=$("#gfxBox");if(d)d.addEventListener("toggle",()=>{GXS.open=d.open})}
+
+function gfOpenUrl(url){try{if(window.api&&window.api.formWin){window.api.formWin(url);return}}catch(e){}try{if(window.api&&window.api.openForm){window.api.openForm(url);return}}catch(e){}window.open(url,"_blank","noopener")}
 const gfBadge=x=>x.gfSent?`<span class="st done" title="RB formasına göndərilib">RB ✓ ${dmy(x.gfSent)}</span>`:`<span class="st pend" title="RB formasına hələ göndərilməyib">RB —</span>`;
 const gfMatch=(x,f)=>!f||(f==="sent"?!!x.gfSent:!x.gfSent);
-function gfToggle(f){if(!f)return;f.querySelectorAll("[data-show]").forEach(el=>{const[k,v]=el.dataset.show.split("=");const inp=f.elements[k];el.hidden=!inp||inp.value!==v})}
+function gfToggle(f){if(!f)return;f.querySelectorAll("[data-show]").forEach(el=>{const[k,v]=el.dataset.show.split("=");const inp=f.elements[k];el.hidden=!inp||!v.split("|").includes(inp.value)})}
 function gfNeed(m){return(v,l)=>{if(v===""||v===undefined||v===null)m.push(l)}}
-const L_RES_MAP={"Cavablandırılıb":"Müvafiq izahat verilib","Maddi yardım verildi":"Həll olunub","İcraya göndərildi":"Baxılmaq üçün aidiyyəti təşkilatlara göndərilib","Rədd edildi":"Rədd edilib (əsassız sayılıb)","Baxılır":"İcradadır","Məlumat üçün":"Müvafiq izahat verilib"};
-function letAuto(o){
-  const M=memByKey(o.name);const st=o.status||"";
-  const fromKind=o.fromKind||(o.name?"Vətəndaş":(o.from?"Təşkilat":""));
-  return{exec:o.exec||(st==="Məlumat üçün"?"Məlumat üçün":"İcra üçün"),gtype:o.gtype||(o.type==="Şikayət"?"Şikayət":"Ərizə"),
-    ansNo:o.ansNo||"",extNo:o.extNo||"",fromKind,aform:o.aform||"İlkin",sameNo:o.sameNo||"",
-    appl:o.appl||(M?(M.out?"Vətəndaş (Üzv olmayan)":"Vətəndaş (Üzv olan)"):(o.name?"Üzvlük müəyyən deyil":"Digər")),
-    gov:o.gov||(fromKind==="Vətəndaş"?"Vətəndaşdan":fromKind==="Təşkilat"?"Digər təşkilatlardan":""),
-    soc:o.soc||"Yoxdur",topic:o.topic||(st==="Maddi yardım verildi"||o.letterAid?"Maddi_yardımın_verilməsi":""),
-    chan:o.chan||"Əlbəəl",deadline:o.deadline||"",extended:o.extended||"Xeyr",extDate:o.extDate||"",
-    executed:o.executed||(st&&st!=="Baxılır"?"Bəli":"Xeyr"),execDate:o.execDate||o.answerDate||"",
-    delayed:o.delayed||"Xeyr",delayReason:o.delayReason||"",executor:o.executor||gfCfg().resp||"",
-    result:o.result||L_RES_MAP[st]||"",redir:o.redir||(st==="İcraya göndərildi"?"Bəli":"Xeyr"),redirOrg:o.redirOrg||"",gnote:o.gnote||""}}
+/* Nəticə → RB «İcra nəticəsi». Siyahıdakı ad (2-ci) yalnız ekranda göstərilir */
+const LSTAT_RB=[["Baxılır","Baxılır","İcradadır"],["Maddi yardım verildi","Maddi yardım verildi","Həll olunub"],["Həll olunub","Həll olunub","Həll olunub"],
+  ["Qismən təmin edilib","Qismən təmin edilib","Qismən təmin edilib"],["Cavablandırılıb","Cavablandırılıb (izahat verilib)","Müvafiq izahat verilib"],
+  ["Rədd edildi","Rədd edildi","Rədd edilib (əsassız sayılıb)"],["İcraya göndərildi","Aidiyyəti quruma göndərildi","Baxılmaq üçün aidiyyəti təşkilatlara göndərilib"],
+  ["Aidiyyəti üzrə tövsiyə olunub","Aidiyyəti üzrə müraciət tövsiyə olunub","Aidiyyəti üzrə müraciət etmələri tövsiyə olunmuş"],
+  ["Dövlət proqramında nəzərdə tutulub","Dövlət proqramında nəzərdə tutulub","Dövlət proqramlarında icrası nəzərdə tutulub"],
+  ["Baxılmamış saxlanılıb","Baxılmamış saxlanılıb","Baxılmamış saxlanılıb"],["Məlumat üçün","Məlumat üçün (icra tələb etmir)","Müvafiq izahat verilib"]];
+const LSTAT=LSTAT_RB.map(x=>x[0]);
+const L_RES_MAP=Object.fromEntries(LSTAT_RB.map(x=>[x[0],x[2]]));
+const lStatLbl=s=>(LSTAT_RB.find(x=>x[0]===s)||[0,s])[1];
+/* İstifadəçinin özünün yazdığı əlavə RB xanaları (avtomatik dəyəri yoxdur) */
+const LET_DATA=["extNo","ansNo","sameNo","extDate","delayReason","redirOrg","gnote"];
+/* Avtomatik hesablanan, lazım olsa əl ilə dəyişdirilə bilən RB xanaları */
+const LET_AUTO=["deadline","gtype","aform","appl","gov","soc","topic","chan","extended","delayed","executor"];
+/* Köhnə versiyalarda hər qeydə yazılıb donmuş xanalar (yeniləmə 46-da təmizlənir) */
+const LET_OLD=["exec","gtype","aform","appl","gov","soc","topic","chan","extended","executed","execDate","delayed","executor","result","redir"];
+const letFromKind=o=>o.fromKind||(o.name?"Vətəndaş":(o.from&&o.from!=="Vətəndaş"?"Təşkilat":"Vətəndaş"));
+const letAidTopic=o=>o.status==="Maddi yardım verildi"||!!o.letterAid||!!o.aidKey||/yardım|yardim/.test(lc(o.summary));
+function memSoc(M){if(!M)return"Yoxdur";const d=memDerive({...M});return d.shehid==="Bəli"?"Şəhid ailəsi":(d.war==="Bəli"||d.dis==="Bəli")?"Əlil":d.vet==="Bəli"?"Qazi":"Yoxdur"}
+/* RB xanalarının avtomatik dəyərləri — yalnız əsas sahələrdən */
+/* son icra tarixi: daxil olma tarixindən 30 gün sonra */
+const LET_DAYS=30;
+function letAdd(d,n){if(!/^\d{4}-\d{2}-\d{2}/.test(d||""))return"";const t=new Date(d.slice(0,10)+"T00:00:00");t.setDate(t.getDate()+n);return`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`}
+function letBaseAuto(o){const fk=letFromKind(o),M=o.name?memByKey(o.name):null,done=(o.status||"Baxılır")!=="Baxılır";
+  const dl=letAdd(o.date,LET_DAYS),lim=o.extDate||(o.gfo&&o.gfo.deadline)||dl,late=!!(lim&&(done?(o.answerDate||""):todayISO())>lim);
+  return{deadline:dl,gtype:o.type==="Şikayət"?"Şikayət":o.type==="Təklif"?"Təklif":"Ərizə",aform:"İlkin",
+    appl:M?(M.out?"Vətəndaş (Üzv olmayan)":"Vətəndaş (Üzv olan)"):(fk==="Vətəndaş"&&o.name?"Üzvlük müəyyən deyil":"Digər"),
+    gov:fk==="Vətəndaş"?"Vətəndaşdan":"Digər təşkilatlardan",soc:memSoc(M),topic:letAidTopic(o)?"Maddi_yardımın_verilməsi":"",
+    chan:"Əlbəəl",extended:o.extDate?"Bəli":"Xeyr",delayed:late?"Bəli":"Xeyr",executor:gfCfg().resp||""}}
+/* RB forması üçün bütün dəyərlər: avtomatik + əl ilə dəyişdirilənlər + nəticədən çıxanlar */
+function letAuto(o){const a={...letBaseAuto(o),...(o.gfo||{})},st=o.status||"Baxılır",done=st!=="Baxılır";
+  const D=Object.fromEntries(LET_DATA.map(k=>[k,o[k]||""]));
+  return{...D,...a,fromKind:letFromKind(o),exec:st==="Məlumat üçün"?"Məlumat üçün":"İcra üçün",executed:done?"Bəli":"Xeyr",execDate:done?(o.answerDate||""):"",
+    result:L_RES_MAP[st]||"",redir:st==="İcraya göndərildi"?"Bəli":"Xeyr",sameNo:a.aform==="Eyni məzmunlu"?D.sameNo:"",extDate:a.extended==="Bəli"?D.extDate:"",delayReason:a.delayed==="Bəli"?D.delayReason:""}}
 function letBuild(o0){const c=gfCfg(),o={...o0,...letAuto(o0)},m=[],need=gfNeed(m);
-    need(o.date,"daxil olma tarixi");need(o.no,"sənədin №");need(o.exec,"icra xarakteri");need(o.gtype,"formadakı növü");need(o.fromKind,"kimdən daxil olub");
-    if(o.fromKind==="Təşkilat")need(o.from,"təşkilatın adı («Kim tərəfindən»)");
+    need(o.date,"daxil olma tarixi");need(o.no,"sənədin №");
+    if(o.fromKind==="Təşkilat")need(o.from,"təşkilatın adı");
     if(o.fromKind==="Vətəndaş"){need(o.name,"vətəndaşın A.S.A.");need(o.work,"vətəndaşın iş yeri")}
-    need(o.aform,"müraciətin forması");if(o.aform==="Eyni məzmunlu")need(o.sameNo,"ilkin sənədin №");
-    need(o.appl,"müraciət edən haqqında");need(o.gov,"göndərən orqan");need(o.soc,"sosial status");need(o.topic,"mövzu");need(o.chan,"daxil olduğu kanal");
-    need(o.summary,"qısa məzmun");if(o.delayed==="Bəli")need(o.delayReason,"gecikmənin səbəbi");need(o.executor,"icraçı");need(o.result,"icra nəticəsi");
+    if(o.aform==="Eyni məzmunlu")need(o.sameNo,"ilkin sənədin №");
+    need(o.topic,"mövzu");need(o.summary,"qısa məzmun");if(o.executed==="Bəli")need(o.execDate,"cavab tarixi");
+    if(o.redir==="Bəli")need(o.redirOrg,"yönləndirilmiş qurum");if(o.extended==="Bəli")need(o.extDate,"uzadılmış icra tarixi");
+    if(o.delayed==="Bəli")need(o.delayReason,"gecikmənin səbəbi");need(o.executor,"icraçı (ayarlarda «Cavabdeh şəxs»)");
     const P=[[1261436718,c.kom],[541207369,"Bəli"],[1836694870,o.date],[1184053138,o.exec],[1796112804,o.no],[1171862990,o.ansNo],[1858809159,o.extNo],
       [508904544,o.gtype],[895438845,o.fromKind]];
     if(o.fromKind==="Təşkilat")P.push([959870274,o.from]);else P.push([1805540356,o.name],[1117940643,o.work]);
@@ -434,106 +702,211 @@ function letBuild(o0){const c=gfCfg(),o={...o0,...letAuto(o0)},m=[],need=gfNeed(
     P.push([1645583521,o.executed]);if(o.executed==="Bəli")P.push([1845496876,o.execDate]);
     P.push([238999008,o.delayed]);if(o.delayed==="Bəli")P.push([1878988137,o.delayReason]);
     P.push([570982102,o.executor],[365151360,o.result],[1694223730,o.redir]);if(o.redir==="Bəli")P.push([1875116610,o.redirOrg]);
-    P.push([576664805,o.gnote]);
+    P.push([576664805,o.gnote||o.summary]); /* Qeyd: boşdursa qısa məzmun (yeniləmə 54) */
     return{url:gfLink(P),miss:m}}
+/* Avtomatik xana: data-auto; əl ilə dəyişdiriləndə data-ovr="1" olur və artıq özü dəyişmir */
+const aAttr=(o,k)=>` name="${k}" data-auto${o.gfo&&k in o.gfo?' data-ovr="1"':""}`;
 function letGfHTML(o0){const o={...o0,...letAuto(o0)};
-  return`<details class="gf" open><summary>RB «Müraciətlərin reyestri» üçün</summary>
-    <div class="row2"><div class="fld"><label for="l-exec">İcra xarakteri</label><select id="l-exec" name="exec">${gopt(GFO.L_EXEC,o.exec)}</select></div>
-      <div class="fld"><label for="l-gtype">Formadakı növü</label><select id="l-gtype" name="gtype">${gopt(GFO.L_TYPE,o.gtype)}</select></div></div>
-    <div class="row2"><div class="fld"><label for="l-extno">Sənədin üzərindəki №</label><input id="l-extno" name="extNo" value="${esc(o.extNo)}"></div>
-      <div class="fld"><label for="l-ansno">Cavab sənədinin №</label><input id="l-ansno" name="ansNo" value="${esc(o.ansNo)}"></div></div>
-    <div class="fld"><label for="l-fromkind">Kimdən daxil olub</label><select id="l-fromkind" name="fromKind">${gopt(["Vətəndaş","Təşkilat"],o.fromKind,"— seçin —")}</select>
-      <span class="help" data-show="fromKind=Təşkilat">Təşkilatın adı yuxarıdakı «Kim tərəfindən» sahəsindən götürülür.</span>
-      <span class="help" data-show="fromKind=Vətəndaş">Vətəndaşın A.S.A. və iş yeri yuxarıdakı sahələrdən götürülür.</span></div>
-    <div class="fld"><label for="l-aform">Müraciətin forması</label><select id="l-aform" name="aform">${gopt(GFO.L_FORM,o.aform)}</select></div>
-    <div class="fld" data-show="aform=Eyni məzmunlu"><label for="l-sameno">İlkin daxil olan sənədin №</label><input id="l-sameno" name="sameNo" value="${esc(o.sameNo)}"></div>
-    <div class="fld"><label for="l-appl">Müraciət edən haqqında</label><select id="l-appl" name="appl">${gopt(GFO.L_APPL,o.appl)}</select></div>
-    <div class="fld"><label for="l-gov">Müraciəti göndərən orqan</label><select id="l-gov" name="gov">${gopt(GFO.L_GOV,o.gov,"— seçin —")}</select></div>
-    <div class="row2"><div class="fld"><label for="l-soc">Sosial statusu</label><select id="l-soc" name="soc">${gopt(GFO.L_SOC,o.soc)}</select></div>
-      <div class="fld"><label for="l-chan">Daxil olduğu kanal</label><select id="l-chan" name="chan">${L_CHAN_OPTS.map(([v,t])=>`<option value="${esc(v)}"${v===o.chan?" selected":""}>${esc(t)}</option>`).join("")}${o.chan&&!L_CHAN_OPTS.some(([v])=>v===o.chan)?`<option selected>${esc(o.chan)}</option>`:""}</select></div></div>
-    <div class="fld"><label for="l-topic">Mövzusu</label><select id="l-topic" name="topic">${gopt(GFO.L_TOPIC,o.topic,"— seçin —")}</select></div>
-    <div class="row2"><div class="fld"><label for="l-deadline">Son icra tarixi</label><input id="l-deadline" name="deadline" type="date" value="${esc(o.deadline)}"></div>
-      <div class="fld"><label for="l-extended">İcra uzadılıb?</label><select id="l-extended" name="extended">${gopt(YN,o.extended)}</select></div></div>
-    <div class="fld" data-show="extended=Bəli"><label for="l-extdate">Uzadılmış icra tarixi</label><input id="l-extdate" name="extDate" type="date" value="${esc(o.extDate)}"></div>
-    <div class="row2"><div class="fld"><label for="l-executed">İcra olunub?</label><select id="l-executed" name="executed">${gopt(YN,o.executed)}</select></div>
-      <div class="fld" data-show="executed=Bəli"><label for="l-execdate">İcra tarixi</label><input id="l-execdate" name="execDate" type="date" value="${esc(o.execDate)}"></div></div>
-    <div class="fld"><label for="l-delayed">İcra gecikib?</label><select id="l-delayed" name="delayed">${gopt(YN,o.delayed)}</select></div>
-    <div class="fld" data-show="delayed=Bəli"><label for="l-delayr">Gecikmənin səbəbi</label><input id="l-delayr" name="delayReason" value="${esc(o.delayReason)}"></div>
-    <div class="fld"><label for="l-executor">İcraçının A.S.A.</label><input id="l-executor" name="executor" value="${esc(o.executor)}"></div>
-    <div class="fld"><label for="l-result">İcra nəticəsi</label><select id="l-result" name="result">${gopt(GFO.L_RES,o.result,"— seçin —")}</select></div>
-    <div class="fld"><label for="l-redir">Başqa quruma yönləndirilib?</label><select id="l-redir" name="redir">${gopt(YN,o.redir)}</select></div>
-    <div class="fld" data-show="redir=Bəli"><label for="l-redirorg">Yönləndirilmiş qurum</label><select id="l-redirorg" name="redirOrg">${gopt(GFO.L_REDIR,o.redirOrg,"— seçin —")}</select></div>
-    <div class="fld"><label for="l-gnote">Qeyd (RB üçün)</label><input id="l-gnote" name="gnote" value="${esc(o.gnote)}"></div>
+  return`<details class="gf"><summary>RB üçün əlavə xanalar <span class="mut" style="font-weight:400">— özü dolur, adətən dəyişmək lazım deyil</span></summary>
+    <p class="mut" style="margin:0;font-size:13px">Bu xanalar yuxarıdakı məlumatdan avtomatik hesablanır. Yalnız fərqli olanda dəyişin — dəyişdirdiyiniz xana artıq özü dəyişməyəcək.
+      «İcra olunub?», «İcra tarixi» və «İcra nəticəsi» <b>Nəticə</b> və <b>Cavab tarixi</b>ndən götürülür.</p>
+    <div class="row2"><div class="fld"><label for="l-gtype">Formadakı növü</label><select id="l-gtype"${aAttr(o0,"gtype")}>${gopt(GFO.L_TYPE,o.gtype)}</select></div>
+      <div class="fld"><label for="l-chan">Daxil olduğu kanal</label><select id="l-chan"${aAttr(o0,"chan")}>${gopt2(L_CHAN_OPTS,o.chan)}</select></div></div>
+    <div class="row2"><div class="fld"><label for="l-appl">Müraciət edən haqqında</label><select id="l-appl"${aAttr(o0,"appl")}>${gopt(GFO.L_APPL,o.appl)}</select></div>
+      <div class="fld"><label for="l-soc">Sosial statusu</label><select id="l-soc"${aAttr(o0,"soc")}>${gopt(GFO.L_SOC,o.soc)}</select></div></div>
+    <div class="row2"><div class="fld"><label for="l-aform">Müraciətin forması</label><select id="l-aform"${aAttr(o0,"aform")}>${gopt(GFO.L_FORM,o.aform)}</select></div>
+      <div class="fld" data-show="aform=Eyni məzmunlu"><label for="l-sameno">İlkin sənədin №</label><input id="l-sameno" name="sameNo" value="${esc(o0.sameNo||"")}"></div></div>
+    <div class="row2"><div class="fld"><label for="l-extno">Sənədin üzərindəki №</label><input id="l-extno" name="extNo" value="${esc(o0.extNo||"")}"></div>
+      <div class="fld"><label for="l-ansno">Cavab sənədinin №</label><input id="l-ansno" name="ansNo" value="${esc(o0.ansNo||"")}"></div></div>
+    <div class="row2"><div class="fld"><label for="l-extended">İcra uzadılıb?</label><select id="l-extended"${aAttr(o0,"extended")}>${gopt(YN,o.extended)}</select></div>
+      <div class="fld" data-show="extended=Bəli"><label for="l-extdate">Uzadılmış icra tarixi</label><input id="l-extdate" name="extDate" type="date" value="${esc(o0.extDate||"")}"></div></div>
+    <div class="row2"><div class="fld"><label for="l-delayed">İcra gecikib?</label><select id="l-delayed"${aAttr(o0,"delayed")}>${gopt(YN,o.delayed)}</select></div>
+      <div class="fld" data-show="delayed=Bəli"><label for="l-delayr">Gecikmənin səbəbi</label><input id="l-delayr" name="delayReason" value="${esc(o0.delayReason||"")}"></div></div>
+    <div class="fld"><label for="l-executor">İcraçının A.S.A.</label><input id="l-executor"${aAttr(o0,"executor")} value="${esc(o.executor)}"></div>
+    <div class="fld"><label for="l-gnote">Qeyd (RB üçün)</label><input id="l-gnote" name="gnote" value="${esc(o0.gnote||"")}" placeholder="${esc(o0.summary||"Boş qalsa, qısa məzmun yazılır")}"><span class="help">Boş qalsa, RB formasının «Qeyd» xanasına qısa məzmun özü yazılır</span></div>
   </details>`}
-const LET_GF_KEYS=["exec","gtype","extNo","ansNo","fromKind","aform","sameNo","appl","gov","soc","chan","topic","deadline","extended","extDate","executed","execDate","delayed","delayReason","executor","result","redir","redirOrg","gnote"];
-const readKeys=(fd,keys)=>Object.fromEntries(keys.map(k=>[k,(fd.get(k)??"").toString().trim()]));
-const LTYPES=["Ərizə","Məktub","Şikayət","Müraciət","Digər"];
-const LSTAT=["Baxılır","Cavablandırılıb","Maddi yardım verildi","İcraya göndərildi","Rədd edildi","Məlumat üçün"];
-const LS={edit:null,confirm:null,draft:null,q:"",st:"",rb:"",pend:false};
+const LTYPES=["Ərizə","Məktub","Şikayət","Təklif","Müraciət","Digər"];
+const LSORTS=[["dateD","Tarix: yenidən köhnəyə"],["dateA","Tarix: köhnədən yeniyə"],["noD","№: böyükdən kiçiyə"],["noA","№: kiçikdən böyüyə"]];
+let lSort0="dateD";try{lSort0=localStorage.getItem("ht_lsort")||"dateD"}catch(e){}
+const LS={noAuto:true,edit:null,confirm:null,draft:null,q:"",st:"",rb:"",pend:false,sort:lSort0};
+/* ===== RB növbəsi (yeniləmə 47): RB-yə göndərilməmiş ərizələr № sırası ilə bir-birinin ardınca açılır.
+   Yeni EXE-də forma proqramın öz pəncərəsində açılır, «Göndər»dən sonra ərizə özü «RB ✓» olur və növbəti ərizə həmin pəncərədə açılır.
+   Köhnə EXE-də forma brauzerdə açılır, «Göndərdim → növbəti» düyməsi ilə keçilir. */
+const RQ={on:false,ids:[],i:0,done:0,skip:[],closed:false,busy:false};
+const HAS_FW=()=>HAS_API&&!!(window.api&&window.api.formWin);
+const rqList=()=>{let L=letAll().filter(x=>!x.gfSent);if(LS.st)L=L.filter(x=>x.status===LS.st);
+  if(LS.q){const s=lc(LS.q);L=L.filter(x=>lc([x.no,x.from,x.name,x.fin,x.work,x.pos,x.summary].join(" ")).includes(s))}
+  return L.sort(letCmp("noA"))};
+const rqCur=()=>RQ.on?letAll().find(x=>x.id===RQ.ids[RQ.i]):null;
+function rqStart(){if(!guard())return;const L=rqList();if(!L.length){toast("RB-yə göndəriləcək ərizə yoxdur");return}
+  if(!gfCfg().resp){toast("Əvvəlcə «RB forma ayarları»nda «Cavabdeh şəxs / icraçı» xanasını doldurun və yadda saxlayın");if(UI.tab!=="rbf"){UI.tab="rbf";render()}setTimeout(gfAyarOpen,50);return}
+  Object.assign(RQ,{on:true,ids:L.map(x=>x.id),i:0,done:0,skip:[],closed:false,busy:false});LS.pend=false;rqOpen()}
+function gfAyarOpen(){const d=document.getElementById("gfAyar");if(!d)return;d.open=true;d.scrollIntoView({block:"center"});const i=document.getElementById("g-resp");if(i){i.focus();i.style.outline="3px solid #d9822b"}}
+function rqOpen(){RQ.busy=false;
+  while(RQ.i<RQ.ids.length){const rec=rqCur();if(!rec||rec.gfSent){RQ.i++;continue}
+    const r=letBuild(rec);if(r.miss.length){RQ.skip.push(`${rec.no||"—"} (${r.miss.join(", ")})`);RQ.i++;continue}
+    RQ.closed=false;LS.edit=rec.id;LS.confirm=null;LS.draft=null;gfOpenUrl(r.url);render();return}
+  rqEnd(true)}
+function rqSent(){const rec=rqCur();if(!rec||RQ.busy)return;RQ.busy=true;
+  letPut({...rec,gfSent:todayISO()});persist();RQ.done++;RQ.i++;
+  const more=RQ.ids.slice(RQ.i).some(id=>{const x=letAll().find(y=>y.id===id);return x&&!x.gfSent});
+  if(more){toast(`✓ ${rec.no} göndərildi — növbəti açılır…`);render();setTimeout(()=>{if(RQ.on)rqOpen()},1300)}else rqEnd(true)}
+function rqEnd(fin){if(!RQ.on)return;RQ.on=false;RQ.busy=false;
+  const m=fin?`RB növbəsi bitdi: ${RQ.done} ərizə göndərildi`+(RQ.skip.length?`. Ötürüldü (məlumat çatmır): ${RQ.skip.join("; ")}`:""):`RB növbəsi dayandırıldı (${RQ.done} göndərildi)`;
+  render();toast(m);if(RQ.skip.length&&fin)setTimeout(()=>alert(m),400);
+  if(HAS_FW()&&window.api.formWinClose)setTimeout(()=>{if(!RQ.on)window.api.formWinClose()},fin?2500:0)}
+function rqBarHTML(){if(!RQ.on){const n=letAll().filter(x=>!x.gfSent).length;
+    return n?`<div class="form-actions" style="margin:6px 0;align-items:center"><span class="mut">RB-yə göndərilməyib: <b>${n}</b></span><button class="btn" type="button" id="rqGoHub" title="Bütün RB formaları bir yerdə">📤 RB formalarına keç</button></div>`:""}
+  const rec=rqCur(),tot=RQ.ids.length;
+  const hint=RQ.closed?"Forma pəncərəsi bağlandı. Davam etmək üçün «Formanı yenidən aç» basın.":HAS_FW()?"Formada sonda «Göndər / Отправить» basın — ərizə özü «RB ✓» olacaq və növbəti ərizə həmin pəncərədə açılacaq.":"Brauzerdə formanı göndərin, sonra burada «Göndərdim → növbəti» basın.";
+  return`<div class="gf-bar ask" style="margin:6px 0"><b>RB növbəsi: ${Math.min(RQ.i+1,tot)} / ${tot}</b>${rec?` — ${esc(rec.no||"")} ${esc(rec.name||rec.from||"")}`:""} <span class="mut">(göndərildi: ${RQ.done})</span>
+    <div class="mut" style="margin-top:4px">${hint}</div>
+    <div class="form-actions" style="margin-top:8px"><button class="btn primary" type="button" id="rqSent">Göndərdim → növbəti</button><button class="btn" type="button" id="rqRe">Formanı yenidən aç</button><button class="btn" type="button" id="rqSkip">Atla</button><button class="btn ghost" type="button" id="rqStop">Dayandır</button></div></div>`}
+if(HAS_API&&window.api.onFormSent)window.api.onFormSent(()=>{
+  if(XQ.on){xqSent();return}if(RQ.on){rqSent();return}
+  if(LS.pend){const rec=letAll().find(x=>x.id===LS.pend);LS.pend=false;if(rec&&!rec.gfSent){letPut({...rec,gfSent:todayISO()});commit(`✓ ${rec.no}: RB formasına göndərildi`)}else render()}});
+/* forma pəncərəsini bağlamaq = növbəni dayandırmaq (göndərilənlər işarəli qalır) */
+if(HAS_API&&window.api.onFormClosed)window.api.onFormClosed(()=>{if(XQ.on){xqEnd(false);return}if(RQ.on)rqEnd(false);else if(LS.pend)render()});
 const letAll=()=>DB.letters||(DB.letters=[]);
-function nextNo(){const y=new Date().getFullYear();const nums=letAll().filter(x=>(x.date||"").startsWith(String(y))).map(x=>parseInt(String(x.no||"").replace(/\D.*$/,""))).filter(n=>!isNaN(n));return String((nums.length?Math.max(...nums):0)+1)}
+/* «V/48/9/26» → 48: nömrədəki ilk rəqəm qrupu */
+const letNum=no=>{const m=String(no||"").match(/\d+/);return m?+m[0]:0};
+const letYear=x=>(x.date||"").slice(0,4);
+function letCmp(s){const byDate=(a,b)=>(a.date||"").localeCompare(b.date||"")||letNum(a.no)-letNum(b.no)||(a.createdAt||"").localeCompare(b.createdAt||"");
+  const byNo=(a,b)=>letYear(a).localeCompare(letYear(b))||letNum(a.no)-letNum(b.no)||(a.date||"").localeCompare(b.date||"");
+  return s==="dateA"?byDate:s==="noA"?byNo:s==="noD"?(a,b)=>byNo(b,a):(a,b)=>byDate(b,a)}
+/* növbəti nömrə: «V/52/11/26» = V (Vətəndaş) və ya T (Təşkilat) / ilin sıra nömrəsi / daxil olma ayı / ilin son 2 rəqəmi.
+   Sıra nömrəsi il ərzində davam edir (hər ay sıfırlanmır, V və T üçün ümumi jurnal) */
+function nextNo(date,fk,skipId){const d=date||todayISO(),y=d.slice(0,4);let max=0;
+  for(const x of letAll()){if(x.id===skipId)continue;const n=letNum(x.no);if(letYear(x)===y&&n>max)max=n}
+  return`${fk==="Təşkilat"?"T":"V"}/${max+1}/${+d.slice(5,7)}/${y.slice(2)}`}
 const lAge=b=>{const a=ageOf(b);return a!=null&&a>=0&&a<130?a+" yaş":""};
-const statCls=s=>s==="Baxılır"?"pend":s==="Rədd edildi"?"rej":s==="Məlumat üçün"?"info":"done";
+const statCls=s=>s==="Baxılır"?"pend":s==="Rədd edildi"||s==="Baxılmamış saxlanılıb"?"rej":s==="Məlumat üçün"?"info":"done";
+/* ---------- köhnə qeydlərin bir dəfəlik çevrilməsi (yeniləmə 46) ---------- */
+function letMigrate46(){if(DB.letMig46)return;const L=letAll();
+  if(L.length&&HAS_API){try{window.api.snapshot("erize-46-oncesi")}catch(e){}}
+  for(const x of L){
+    if(!x.fromKind)x.fromKind=letFromKind(x);
+    if(x.fromKind==="Vətəndaş"&&(x.from==="Vətəndaş"||x.from===x.name))x.from="";
+    const old=x.result||"";
+    if(old&&old!=="İcradadır"&&x.status&&!["Baxılır","Maddi yardım verildi","Məlumat üçün"].includes(x.status)&&L_RES_MAP[x.status]!==old){
+      const s=LSTAT_RB.find(r=>r[2]===old&&r[0]!=="Maddi yardım verildi"&&r[0]!=="Məlumat üçün");if(s)x.status=s[0]}
+    if(x.status&&x.status!=="Baxılır"&&!x.answerDate&&x.execDate)x.answerDate=x.execDate;
+    const base=letBaseAuto(x),g={...(x.gfo||{})},keep=(k,ok)=>{if(x[k]&&!(k in g)&&x[k]!==base[k]&&ok)g[k]=x[k]};
+    keep("aform",true);keep("chan",true);keep("topic",true);keep("soc",x.soc!=="Yoxdur");
+    keep("gov",!["Vətəndaşdan","Digər təşkilatlardan"].includes(x.gov));keep("appl",base.appl==="Üzvlük müəyyən deyil"&&/^Vətəndaş/.test(x.appl||""));
+    keep("executor",true);if(x.extended==="Bəli"&&!x.extDate)g.extended="Bəli";if(x.delayed==="Bəli"&&base.delayed!=="Bəli")g.delayed="Bəli";
+    x.gfo=g;for(const k of LET_OLD)delete x[k]}
+  DB.letMig46=1;if(L.length)persist()}
+/* bir dəfəlik: əl ilə yazılmış köhnə «Son icra tarixi» götürülür — indi daxil olma tarixindən 30 gün sonra özü hesablanır */
+function letMigrate46b(){if(DB.letMig46b)return;const L=letAll();if(L.some(x=>x.deadline)&&HAS_API){try{window.api.snapshot("son-icra-tarixi-oncesi")}catch(e){}}
+  for(const x of L){delete x.deadline;if(x.gfo)delete x.gfo.deadline}DB.letMig46b=1;if(L.length)persist()}
+/* ---------- Hesabatdan (HİK-maliyyə) maddi yardım → ərizə avtomatik «Maddi yardım verildi» ----------
+   Uyğunluq: FİN (hər ikisində varsa) və ya ad-soyad; yardım ərizədən sonra, 90 gün ərzində verilib.
+   Hesabatda yardım silinərsə, avtomatik qoyulmuş nəticə geri «Baxılır» olur. */
+function letAidSync(){if(!HAS_API)return 0;let R=null;try{R=window.api.maliyyeAid?window.api.maliyyeAid():null}catch(e){}
+  /* EXE-də «maliyyeAid» yoxdursa: Hesabatın yazdığı siyahı (ümumi localStorage, «hm_aid») */
+  if(!Array.isArray(R)){try{const s=JSON.parse(localStorage.getItem("hm_aid")||"null");R=s&&Array.isArray(s.list)?s.list:null}catch(e){}}
+  if(!Array.isArray(R))return 0;const A=letAll(),keys=new Set(R.map(r=>r.key)),used=new Set();let n=0,back=0,upd=0;
+  for(const x of A){if(!x.aidKey)continue;
+    if(keys.has(x.aidKey)){used.add(x.aidKey);const r=R.find(z=>z.key===x.aidKey);if(r&&(x.aidAmt!==r.amount||x.aidDate!==r.date)){x.aidAmt=r.amount;x.aidDate=r.date;upd++}
+      /* icra (cavab) tarixi həmişə Hesabatdakı maddi yardımın tarixidir */
+      if(r&&x.status==="Maddi yardım verildi"&&x.answerDate!==r.date){if(!x.aidAns){x.aidAns=1;x.aidAns0=x.answerDate||""}x.answerDate=r.date;upd++}continue}
+    if(x.aidAuto){if(x.status==="Maddi yardım verildi"&&x.aidSt0!==undefined)x.status=x.aidSt0||"Baxılır";if(x.aidAns)x.answerDate=x.aidAns0||"";back++}
+    else if(x.aidAns)x.answerDate=x.aidAns0||x.answerDate;
+    for(const k of["aidKey","aidAmt","aidDate","aidAuto","aidAns","aidAns0","aidSt0"])delete x[k]}
+  const add=d=>{const t=new Date(d+"T00:00:00");t.setDate(t.getDate()+90);return`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`};
+  const cand=A.filter(x=>!x.aidKey&&x.date&&(x.status==="Maddi yardım verildi"||(x.status==="Baxılır"&&(!x.gfo||!x.gfo.topic||x.gfo.topic==="Maddi_yardımın_verilməsi")))).sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+  for(const x of cand){const fin=normFin(x.fin),nk=nkey(x.name);if(!nk&&!fin)continue;const hi=add(x.date);
+    const r=R.filter(z=>!used.has(z.key)&&z.date>=x.date&&z.date<=hi&&((fin&&z.fin)?normFin(z.fin)===fin:nkey(z.name)===nk)).sort((a,b)=>a.date.localeCompare(b.date))[0];
+    if(!r)continue;used.add(r.key);x.aidKey=r.key;x.aidAmt=r.amount;x.aidDate=r.date;x.aidAuto=1;x.letterAid=1;
+    if(x.status!=="Maddi yardım verildi"){x.aidSt0=x.status||"Baxılır";x.status="Maddi yardım verildi"}
+    if(x.answerDate!==r.date){x.aidAns0=x.answerDate||"";x.answerDate=r.date;x.aidAns=1}n++}
+  if(n||back)letSyncMsg=`Hesabatdan: ${n?n+" ərizə «Maddi yardım verildi» oldu":""}${n&&back?", ":""}${back?back+" ərizə geri «Baxılır» oldu":""}`;
+  return n+back+upd}
+let letSyncMsg="";
+function letSyncNow(){if(ARCV)return false;if(!letAidSync())return false;persist();const m=letSyncMsg;letSyncMsg="";render();if(m)setTimeout(()=>toast(m),300);return true}
 function letBar(rec){
-  if(LS.pend===rec.id)return`<div class="gf-bar ask"><b>Forma brauzerdə açıldı.</b> Səhifələri «Далее» ilə keçib yoxlayın, sonda «Отправить» düyməsini basın. Göndərdinizmi?
+  if(LS.pend===rec.id)return`<div class="gf-bar ask">${HAS_FW()?"<b>Forma ayrıca pəncərədə açıldı.</b> Səhifələri keçib yoxlayın, sonda «Göndər / Отправить» basın — göndərəndə özü işarələnəcək.":"<b>Forma brauzerdə açıldı.</b> Səhifələri «Далее» ilə keçib yoxlayın, sonda «Отправить» düyməsini basın. Göndərdinizmi?"}
     <div class="form-actions" style="margin-top:10px"><button class="btn primary" type="button" data-gf-yes>Bəli, göndərdim</button><button class="btn" type="button" data-gf-open>Formanı yenidən aç</button><button class="btn ghost" type="button" data-gf-no>Hələ yox</button></div><div class="form-msg" data-gf-msg></div></div>`;
   return`<div class="gf-bar">${rec.gfSent?`<span class="st done">RB formasına göndərilib: ${dmy(rec.gfSent)}</span>`:`<span class="st pend">RB formasına göndərilməyib</span>`}
     <button class="btn" type="button" data-gf-open>${rec.gfSent?"Formanı yenidən aç":"RB formasında aç"}</button>${rec.gfSent?`<button class="btn ghost" type="button" data-gf-undo>İşarəni götür</button>`:""}<div class="form-msg" data-gf-msg></div></div>`}
+const aidLine=x=>x.aidKey?`<div class="mut" style="color:var(--brand)">💰 Hesabatda maddi yardım: <b>${fmtAzn(x.aidAmt)}</b> · ${dmy(x.aidDate)}</div>`:"";
+const fmtAzn=v=>(+v||0).toFixed(2).replace(".",",")+" AZN";
 function lettersHTML(){const all=letAll();const ed=LS.edit&&all.find(x=>x.id===LS.edit);const today=todayISO();
-  const o=ed||LS.draft||{date:today,no:nextNo(),type:"Ərizə",from:"",name:"",fin:"",birth:"",work:"",pos:"",summary:"",status:"Baxılır",answerDate:""};
-  let list=all.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(parseInt(b.no)||0)-(parseInt(a.no)||0));
+  const o=ed||LS.draft||{date:today,no:nextNo(today,"Vətəndaş"),type:"Ərizə",fromKind:"Vətəndaş",from:"",name:"",fin:"",birth:"",work:"",pos:"",summary:"",status:"Baxılır",answerDate:"",deadline:"",redirOrg:"",gfo:{}};
+  const A=letAuto(o);
+  let list=all.slice().sort(letCmp(LS.sort));
   if(LS.st)list=list.filter(x=>x.status===LS.st);list=list.filter(x=>gfMatch(x,LS.rb));
   if(LS.q){const s=lc(LS.q);list=list.filter(x=>lc([x.no,x.from,x.name,x.fin,x.work,x.pos,x.summary].join(" ")).includes(s))}
   const pend=all.filter(x=>x.status==="Baxılır").length;
   const opt=(arr,v)=>arr.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("");
   const body=list.length?list.map(x=>`<tr tabindex="0" data-let="${x.id}" class="${x.id===LS.edit?"sel":""}">
       <td class="num"><b>${esc(x.no||"—")}</b><div class="mut">${dmy(x.date)}</div></td>
-      <td>${esc(x.name||x.from||"—")}<div class="mut">${esc(x.type||"")}${x.work?" · "+esc(x.work):""}${x.pos?" · "+esc(x.pos):""}${x.from&&x.name&&x.from!==x.name?" · göndərən: "+esc(x.from):""}</div>${x.summary?`<div class="mut">${esc(x.summary.length>90?x.summary.slice(0,90)+"…":x.summary)}</div>`:""}</td>
-      <td><span class="st ${statCls(x.status)}">${esc(x.status||"")}</span><div style="margin-top:4px">${gfBadge(x)}</div></td></tr>`).join("")
+      <td>${esc(x.name||x.from||"—")}<div class="mut">${esc(x.type||"")}${x.work?" · "+esc(x.work):""}${x.pos?" · "+esc(x.pos):""}${x.from&&x.name?" · göndərən: "+esc(x.from):""}</div>${x.summary?`<div class="mut">${esc(x.summary.length>90?x.summary.slice(0,90)+"…":x.summary)}</div>`:""}${aidLine(x)}</td>
+      <td><span class="st ${statCls(x.status)}">${esc(lStatLbl(x.status||""))}</span>${x.answerDate&&x.status!=="Baxılır"?`<div class="mut">${dmy(x.answerDate)}</div>`:""}<div style="margin-top:4px">${gfBadge(x)}</div></td></tr>`).join("")
     :`<tr><td colspan="3"><div class="empty"><b>${LS.q||LS.st||LS.rb?"Uyğun sənəd yoxdur":"Hələ qeydə alınmış sənəd yoxdur"}</b>${LS.q||LS.st||LS.rb?"":"Soldakı formu doldurub «Qeydə al» düyməsini basın."}</div></td></tr>`;
+  const canHes=HAS_API&&window.api.openHesabat;
   return`<datalist id="memList">${active().map(m=>`<option value="${esc(m.name)}">`).join("")}</datalist><div class="split">
   <section class="card"><h2>${ed?"Sənədi düzəlt":"Daxil olan sənəd"}${ed?'<span class="badge">redaktə</span>':""}</h2>
-    <p class="hint">Ərizə, məktub və müraciətlərin qeydiyyatı.</p>
+    <p class="hint">Hər şeyi bir dəfə yazın — RB «Müraciətlərin reyestri» xanaları buradan özü dolur.</p>
     <form class="entry" id="lentry" novalidate>
       <div class="row2"><div class="fld"><label for="l-date">Daxil olma tarixi *</label><input id="l-date" name="date" type="date" value="${esc(o.date)}"></div>
-        <div class="fld"><label for="l-type">Növü</label><select id="l-type" name="type">${opt(LTYPES,o.type)}</select></div></div>
-      <div class="fld"><label for="l-no">Sənədin № *</label><input id="l-no" name="no" value="${esc(o.no)}" autocomplete="off" placeholder="Məs.: V/43/9/26"></div>
-      <div class="fld"><label for="l-from">Kim tərəfindən</label><input id="l-from" name="from" value="${esc(o.from)}" placeholder="Şəxs, təşkilat və ya qurum"></div>
-      <div class="fld"><label for="l-name">Soyadı, adı, ata adı</label><input id="l-name" name="name" list="memList" value="${esc(o.name)}" autocomplete="off"></div>
+        <div class="fld"><label for="l-no">Sənədin № *</label><input id="l-no" name="no" value="${esc(o.no)}" autocomplete="off" placeholder="Məs.: V/43/9/26"></div></div>
+      <div class="row2"><div class="fld"><label for="l-type">Növü</label><select id="l-type" name="type">${opt(LTYPES,o.type)}</select></div>
+        <div class="fld"><label for="l-fromkind">Kimdən daxil olub</label><select id="l-fromkind" name="fromKind">${opt(["Vətəndaş","Təşkilat"],A.fromKind)}</select></div></div>
+      <div class="row2" data-show="fromKind=Təşkilat"><div class="fld"><label for="l-from">Təşkilatın adı *</label><input id="l-from" name="from" value="${esc(o.from||"")}" placeholder="Göndərən təşkilat və ya qurum"></div>
+        <div class="fld"><label for="l-gov">Göndərən orqan (RB)</label><select id="l-gov"${aAttr(o,"gov")}>${gopt(GFO.L_GOV,A.gov)}</select></div></div>
+      <div class="fld"><label for="l-name"><span data-show="fromKind=Vətəndaş">Soyadı, adı, ata adı *</span><span data-show="fromKind=Təşkilat">Kimin barəsində (istəyə görə)</span></label><input id="l-name" name="name" list="memList" value="${esc(o.name)}" autocomplete="off" placeholder="Üzvün adını yazmağa başlayın — məlumatları özü dolacaq"></div>
       <div class="row2"><div class="fld"><label for="l-fin">FİN</label><input id="l-fin" name="fin" value="${esc(o.fin)}" maxlength="7" autocomplete="off" spellcheck="false" style="text-transform:uppercase"></div>
         <div class="fld"><label for="l-birth">Doğum tarixi</label><input id="l-birth" name="birth" type="date" value="${esc(o.birth)}"><span class="help" id="l-age">${lAge(o.birth)}</span></div></div>
-      <div class="fld"><label for="l-work">İş yeri</label><input id="l-work" name="work" value="${esc(o.work)}"></div>
-      <div class="fld"><label for="l-pos">Vəzifəsi</label><input id="l-pos" name="pos" value="${esc(o.pos)}" placeholder="Məs.: baş müəllim, laborant"></div>
-      <div class="fld"><label for="l-summary">Qısa məzmun</label><textarea id="l-summary" name="summary" rows="3">${esc(o.summary)}</textarea></div>
-      <div class="row2"><div class="fld"><label for="l-status">Nəticə</label><select id="l-status" name="status">${opt(LSTAT,o.status)}</select></div>
-        <div class="fld"><label for="l-ans">Cavab tarixi</label><input id="l-ans" name="answerDate" type="date" value="${esc(o.answerDate)}"></div></div>
+      <div class="row2"><div class="fld"><label for="l-work">İş yeri</label><input id="l-work" name="work" value="${esc(o.work)}"></div>
+        <div class="fld"><label for="l-pos">Vəzifəsi</label><input id="l-pos" name="pos" value="${esc(o.pos)}" placeholder="Məs.: müdir, müəllim"></div></div>
+      <div class="fld"><label for="l-summary">Qısa məzmun</label><textarea id="l-summary" name="summary" rows="2">${esc(o.summary)}</textarea></div>
+      <div class="fld"><label for="l-topic">Mövzusu</label><select id="l-topic"${aAttr(o,"topic")}><option value="">— seçin —</option>${gopt2(GFO.L_TOPIC.map(t=>[t,t.replace(/_/g," ")]),A.topic)}</select>
+        <span class="help">Məzmunda «yardım» sözü varsa, özü «Maddi yardımın verilməsi» seçilir.</span></div>
+      <div class="row2"><div class="fld"><label for="l-status">Nəticə</label><select id="l-status" name="status">${gopt2(LSTAT_RB.map(x=>[x[0],x[1]]),o.status||"Baxılır")}</select></div>
+        <div class="fld"><label for="l-ans">Cavab (icra) tarixi</label><input id="l-ans" name="answerDate" type="date" value="${esc(o.answerDate||"")}"${ed&&ed.aidKey&&o.status==="Maddi yardım verildi"?' readonly title="Hesabatdakı maddi yardımın tarixi — orada dəyişin" style="background:var(--line)"':""}>${ed&&ed.aidKey&&o.status==="Maddi yardım verildi"?'<span class="help">Hesabatdan götürülür</span>':""}</div></div>
+      <div class="row2"><div class="fld"><label for="l-deadline">Son icra tarixi</label><input id="l-deadline"${aAttr(o,"deadline")} type="date" value="${esc(A.deadline||"")}"><span class="help">Daxil olma tarixindən ${LET_DAYS} gün sonra (özü dolur)</span></div>
+        <div class="fld" data-show="status=İcraya göndərildi"><label for="l-redirorg">Göndərildiyi qurum</label><select id="l-redirorg" name="redirOrg">${gopt(GFO.L_REDIR,o.redirOrg||"","— seçin —")}</select></div></div>
+      ${ed&&ed.aidKey?`<div class="gf-bar" style="margin-top:0">${aidLine(ed).replace('class="mut"','')}<span class="mut" style="flex-basis:100%">Nəticə Hesabatdakı maddi yardıma görə özü qoyulub.</span></div>`:""}
       ${letGfHTML(o)}
       <div class="form-msg" id="lmsg"></div>
       <div class="form-actions"><button class="btn primary" type="submit">${ed?"Yadda saxla":"Qeydə al"}</button>
-        ${ed?`<button class="btn" type="button" id="lAid" title="Nəticəni «Maddi yardım verildi» edir. Yardımın özü HİK-hesabatda yazılır.">Maddi yardım ver</button><button class="btn" type="button" id="lCancel">Ləğv et</button><button class="btn ${LS.confirm===LS.edit?"danger":"ghost"}" type="button" id="lDel">${LS.confirm===LS.edit?"Silinsin? Təsdiqlə":"Sil"}</button>`:""}</div>
+        ${ed&&canHes&&ed.status==="Baxılır"?`<button class="btn" type="button" id="lAid" title="Hesabatı açır. Maddi yardımı orada həmin şəxsə yazın — ərizə özü «Maddi yardım verildi» olacaq.">📊 Hesabatda maddi yardım yaz</button>`:""}
+        ${ed?`<button class="btn" type="button" id="lCancel">Bağla</button><button class="btn ${LS.confirm===LS.edit?"danger":"ghost"}" type="button" id="lDel">${LS.confirm===LS.edit?"Silinsin? Təsdiqlə":"Sil"}</button>`:""}</div>
     </form>${ed?letBar(ed):'<div class="gf-bar"><span class="mut">Qeydi yadda saxladıqdan sonra onu RB formasında aça biləcəksiniz.</span></div>'}</section>
   <section class="card printable" data-ptitle="Ərizə və məktubların qeydiyyat jurnalı"><h2>Qeydiyyat jurnalı</h2>
-    <div class="reg-tools" style="margin-top:10px"><select id="lst" aria-label="Nəticə"><option value="">Bütün nəticələr</option>${LSTAT.map(x=>`<option${x===LS.st?" selected":""}>${esc(x)}</option>`).join("")}</select>
+    <div class="reg-tools" style="margin-top:10px"><input id="lq" class="srch" type="search" placeholder="Ad, FİN, № və ya iş yeri…" value="${esc(LS.q)}" aria-label="Axtar">
+      <select id="lSort" aria-label="Sıralama">${gopt2(LSORTS,LS.sort)}</select></div>
+    <div class="reg-tools"><select id="lst" aria-label="Nəticə"><option value="">Bütün nəticələr</option>${LSTAT_RB.map(x=>`<option value="${esc(x[0])}"${x[0]===LS.st?" selected":""}>${esc(x[1])}</option>`).join("")}</select>
       <select id="lRb" aria-label="RB statusu"><option value=""${LS.rb?"":" selected"}>RB: hamısı</option><option value="todo"${LS.rb==="todo"?" selected":""}>RB-yə göndərilməyib</option><option value="sent"${LS.rb==="sent"?" selected":""}>RB-yə göndərilib</option></select>
-      <input id="lq" class="srch" type="search" placeholder="Ad, FİN, № və ya iş yeri…" value="${esc(LS.q)}" aria-label="Axtar"></div>
-    <div class="reg-tools"><button class="btn" type="button" id="lExp">Excel-ə çıxar</button><button class="btn" type="button" id="lImp" title="HİK-hesabatın ehtiyat nüsxəsindən (.json) sənədləri və RB dəyərlərini götürür">📥 HİK-hesabatdan köçür</button></div>
+      <button class="btn" type="button" id="lExp">Excel-ə çıxar</button></div>${rqBarHTML()}
     <div class="sum">${list.length} sənəd${pend?` · <b>${pend}</b> baxılır`:""}</div>
     <div class="tbl-wrap"><table class="reg"><thead><tr><th class="num">№ / tarix</th><th>Kimdən</th><th>Nəticə</th></tr></thead><tbody>${body}</tbody></table></div>
     <p class="mut">Hesabat dövründə heç bir sənəd daxil olmayıbsa: <button class="btn ghost" type="button" id="lNone">RB formasını «Xeyr» cavabı ilə aç</button></p>
-    <details class="gf"><summary>RB forması üçün ayarlar</summary>
-      <div class="fld"><label for="g-kom">Rayon / şəhər komitəsi</label><select id="g-kom">${gopt(GFO.KOM,gfCfg().kom)}</select></div>
-      <div class="row2"><div class="fld"><label for="g-iqt">İqtisadi rayon</label><select id="g-iqt">${gopt(GFO.IQT,gfCfg().iqt)}</select></div>
-        <div class="fld"><label for="g-ray">Rayon / şəhər</label><select id="g-ray">${gopt(GFO.RAY,gfCfg().ray)}</select></div></div>
-      <div class="fld"><label for="g-resp">Cavabdeh şəxs / icraçı (A.S.A.)</label><input id="g-resp" value="${esc(gfCfg().resp)}"></div>
-      <div class="form-actions"><button class="btn primary" type="button" id="gSave">Yadda saxla</button></div></details>
+    <p class="mut">RB forma ayarları (komitə, rayon, cavabdeh şəxs) və formaların linkləri: <button class="btn ghost" type="button" id="lHub">📤 RB formaları</button>
+      <button class="btn ghost" type="button" id="lImp" title="Köhnə HİK-hesabat proqramının ehtiyat nüsxəsindən (.json) sənədləri götürür">📥 Köhnə HİK-hesabatdan köçür</button></p>
   </section></div>`}
-function readLetter(){const fd=new FormData($("#lentry"));const g=k=>(fd.get(k)??"").toString().trim();
-  return{date:g("date"),no:g("no"),type:g("type"),from:g("from").replace(/\s+/g," "),name:g("name").replace(/\s+/g," "),fin:normFin(g("fin")),birth:g("birth"),work:g("work"),pos:g("pos").replace(/\s+/g," "),summary:g("summary"),status:g("status"),answerDate:g("answerDate"),...readKeys(fd,LET_GF_KEYS)}}
+function readLetter(){const f=$("#lentry"),fd=new FormData(f);const g=k=>(fd.get(k)??"").toString().trim();
+  const o={date:g("date"),no:g("no"),type:g("type"),fromKind:g("fromKind")||"Vətəndaş",from:normName(g("from")),name:normName(g("name")),fin:normFin(g("fin")),birth:g("birth"),
+    work:g("work"),pos:normName(g("pos")),summary:g("summary"),status:g("status")||"Baxılır",answerDate:g("answerDate")};
+  for(const k of LET_DATA)o[k]=g(k);
+  if(o.fromKind==="Vətəndaş")o.from="";if(o.status!=="İcraya göndərildi")o.redirOrg="";
+  const base=letBaseAuto(o),gfo={};
+  f.querySelectorAll("[data-auto]").forEach(el=>{const k=el.name,v=String(el.value||"").trim();if(el.dataset.ovr&&v!==String(base[k]??""))gfo[k]=v});
+  o.gfo=gfo;return o}
+/* əsas sahə dəyişəndə: əl ilə dəyişdirilməmiş RB xanaları dərhal yenilənir */
+function letAutoRefresh(){const f=$("#lentry");if(!f)return;const base=letBaseAuto(readLetter());
+  f.querySelectorAll("[data-auto]").forEach(el=>{if(el.dataset.ovr)return;const v=String(base[el.name]??"");
+    if(el.tagName==="SELECT"&&v&&![...el.options].some(op=>op.value===v))el.add(new Option(v,v));el.value=v});gfToggle(f)}
+const letSig=o=>JSON.stringify([["date","no","type","fromKind","from","name","fin","birth","work","pos","summary","status","answerDate",...LET_DATA].map(k=>String(o[k]??"")),
+  Object.keys(o.gfo||{}).sort().map(k=>[k,o.gfo[k]])]);
 function letPut(rec){const A=letAll(),i=A.findIndex(x=>x.id===rec.id);i>=0?A[i]=rec:A.push(rec)}
-const letSheet=()=>{const L=letAll().slice().sort((a,b)=>(a.date||"").localeCompare(b.date||"")||(parseInt(a.no)||0)-(parseInt(b.no)||0));
-  return{name:"Ərizə və məktublar",title:"Daxil olan ərizə və məktubların qeydiyyat jurnalı",head:["№","Daxil olma tarixi","Sənədin №","Növü","Kim tərəfindən","Soyadı, adı, ata adı","FİN","Doğum tarixi","İş yeri","Vəzifəsi","Qısa məzmun","Nəticə","Cavab tarixi","RB-yə göndərilib"],
-    rows:L.map((x,i)=>[i+1,dmy(x.date),x.no||"",x.type||"",x.from||"",x.name||"",x.fin||"",dmy(x.birth),x.work||"",x.pos||"",x.summary||"",x.status||"",dmy(x.answerDate),dmy(x.gfSent)]),text:[2,6],w:[5,12,10,10,24,30,9,12,28,22,40,20,12,12]}};
-/* HİK-hesabatın ehtiyat faylından: sənədlər id-yə görə birləşir, təkrar köçürmə ikiqat yazmır */
+const letSheet=()=>{const L=letAll().slice().sort(letCmp("dateA"));
+  return{name:"Ərizə və məktublar",title:"Daxil olan ərizə və məktubların qeydiyyat jurnalı",head:["№","Daxil olma tarixi","Sənədin №","Növü","Kimdən","Soyadı, adı, ata adı","FİN","Doğum tarixi","İş yeri","Vəzifəsi","Qısa məzmun","Mövzu","Nəticə","Cavab tarixi","Maddi yardım (AZN)","RB-yə göndərilib"],
+    rows:L.map((x,i)=>{const a=letAuto(x);return[i+1,dmy(x.date),x.no||"",x.type||"",a.fromKind==="Təşkilat"?x.from||"":"Vətəndaş",x.name||"",x.fin||"",dmy(x.birth),x.work||"",x.pos||"",x.summary||"",(a.topic||"").replace(/_/g," "),lStatLbl(x.status||""),dmy(x.answerDate),x.aidKey?x.aidAmt:"",dmy(x.gfSent)]}),
+    text:[2,6],w:[5,12,12,10,22,30,9,12,28,20,40,24,22,12,12,12]}};
+/* Köhnə HİK-hesabatın ehtiyat faylından: sənədlər id-yə görə birləşir, təkrar köçürmə ikiqat yazmır */
 async function letImport(){if(!guard())return;if(!HAS_API){toast("Bu imkan yalnız kompüter proqramında işləyir");return}
   const t=await window.api.openFile();if(!t)return;let d;try{d=JSON.parse(t)}catch(e){toast("Fayl oxunmadı");return}
   const src=Array.isArray(d&&d.letters)?d.letters:null;if(!src||!d.form){toast("Bu, HİK-hesabatın ehtiyat faylı deyil");return}
@@ -541,28 +914,48 @@ async function letImport(){if(!guard())return;if(!HAS_API){toast("Bu imkan yaln�
   if(!confirm(`Faylda ${src.length} sənəd var. Yeni əlavə olunacaq: ${neu.length}. Artıq köçürülmüş sənədlərə toxunulmur. Davam edilsin?`))return;
   window.api.snapshot("erize-kocurulmeden-once");A.push(...neu);
   const g=d.form.gf||{};if(!DB.gf){DB.gf={};for(const k of["kom","iqt","ray","resp"])if(g[k])DB.gf[k]=g[k]}
+  DB.letMig46=0;letMigrate46();letAidSync();
   commit(`${neu.length} sənəd köçürüldü`)}
-function bindLetters(){const f=$("#lentry");gfToggle(f);f.addEventListener("change",()=>gfToggle(f));
+function bindLetters(){const f=$("#lentry");gfToggle(f);
+  /* yeni sənəddə №: tarix və ya «Kimdən» dəyişəndə özü yenilənir — № əl ilə yazılana qədər */
+  if(LS.edit)LS.noAuto=false;
+  const noUpd=()=>{if(LS.edit||!LS.noAuto)return;$("#l-no").value=nextNo($("#l-date").value,$("#l-fromkind").value)};
+  $("#l-no").addEventListener("input",()=>{LS.noAuto=false});
+  $("#l-date").addEventListener("change",noUpd);$("#l-fromkind").addEventListener("change",noUpd);
+  f.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.auto!==undefined)e.target.dataset.ovr="1";letAutoRefresh();if(!LS.edit)LS.draft=readLetter()});
   $("#l-name").addEventListener("input",e=>{const m=memByKey(e.target.value);if(!m)return;
     const set=(id,v)=>{const el=$(id);if(el&&v)el.value=v};set("#l-fin",m.fin);set("#l-birth",m.birth);set("#l-work",m.unit);set("#l-pos",m.pos);
-    if(m.birth)$("#l-age").textContent=lAge(m.birth);if(!LS.edit)LS.draft=readLetter()});
-  f.addEventListener("input",e=>{if(!LS.edit)LS.draft=readLetter();if(e.target.name==="birth")$("#l-age").textContent=lAge(e.target.value);if(e.target.name==="fin"){const p=e.target.selectionStart;e.target.value=e.target.value.toUpperCase();try{e.target.setSelectionRange(p,p)}catch(x){}}});
+    if(m.birth)$("#l-age").textContent=lAge(m.birth);letAutoRefresh();if(!LS.edit)LS.draft=readLetter()});
+  f.addEventListener("input",e=>{if(e.target.dataset&&e.target.dataset.auto!==undefined&&e.target.tagName==="INPUT")e.target.dataset.ovr="1";
+    if(e.target.name==="summary")letAutoRefresh();
+    if(!LS.edit)LS.draft=readLetter();if(e.target.name==="birth")$("#l-age").textContent=lAge(e.target.value);if(e.target.name==="fin"){const p=e.target.selectionStart;e.target.value=e.target.value.toUpperCase();try{e.target.setSelectionRange(p,p)}catch(x){}}});
+  /* nəticə «Baxılır»dan başqa seçiləndə cavab tarixi boşdursa — bu gün */
+  $("#l-status").addEventListener("change",e=>{const a=$("#l-ans");if(a.readOnly){a.readOnly=false;a.style.background=""}if(e.target.value!=="Baxılır"&&!a.value)a.value=todayISO();if(e.target.value==="Baxılır")a.value="";letAutoRefresh()});
   f.addEventListener("submit",e=>{e.preventDefault();const o=readLetter(),m=$("#lmsg");const err=t=>{m.className="form-msg err";m.textContent=t};
-    const miss=[];if(!o.date)miss.push("daxil olma tarixi");if(!o.no)miss.push("sənədin №");if(!o.from&&!o.name)miss.push("kim tərəfindən və ya S.A.A.");
+    const miss=[];if(!o.date)miss.push("daxil olma tarixi");if(!o.no)miss.push("sənədin №");
+    if(o.fromKind==="Təşkilat"&&!o.from)miss.push("təşkilatın adı");if(o.fromKind==="Vətəndaş"&&!o.name)miss.push("soyadı, adı, ata adı");
     if(miss.length){err("Doldurun: "+miss.join(", "));return}
     if(o.fin&&!/^[0-9A-Z]{7}$/.test(o.fin)){err("FİN 7 hərf və rəqəmdən ibarət olmalıdır.");return}
     if(o.birth&&o.birth>todayISO()){err("Doğum tarixi gələcəkdə ola bilməz.");return}
-    const dup=letAll().find(x=>x.id!==LS.edit&&x.no===o.no&&(x.date||"").slice(0,4)===o.date.slice(0,4));
+    if(o.answerDate&&o.answerDate<o.date){err("Cavab tarixi daxil olma tarixindən əvvəl ola bilməz.");return}
+    const dup=letAll().find(x=>x.id!==LS.edit&&x.no===o.no&&letYear(x)===o.date.slice(0,4));
     if(dup&&f.dataset.dupOk!==o.no){f.dataset.dupOk=o.no;err(`№ ${o.no} bu il artıq istifadə olunub. Yenə də saxlamaq üçün düyməni bir daha basın.`);return}
     const prev=LS.edit&&letAll().find(x=>x.id===LS.edit);const rec={...(prev||{}),...o,id:LS.edit||newId(),updatedAt:new Date().toISOString()};
-    if(!guard())return;letPut(rec);const was=!!LS.edit;LS.edit=rec.id;LS.confirm=null;LS.draft=null;commit(was?"Dəyişiklik yadda saxlandı":`№ ${rec.no} qeydə alındı`)});
-  $("#lCancel")?.addEventListener("click",()=>{LS.edit=null;LS.confirm=null;LS.pend=false;render()});
+    if(!prev)rec.createdAt=rec.updatedAt;
+    /* nəticəni əl ilə dəyişən — avtomatik bağlantı artıq onu geri qaytarmır */
+    if(prev&&prev.aidAuto&&o.status!==prev.status){delete rec.aidAuto;delete rec.aidAns;delete rec.aidAns0;delete rec.aidSt0}
+    for(const k of LET_OLD)if(!(k in o))delete rec[k];
+    if(!guard())return;letPut(rec);const was=!!LS.edit;LS.edit=rec.id;LS.confirm=null;LS.draft=null;LS.noAuto=true;letAidSync();commit(was?"Dəyişiklik yadda saxlandı":`№ ${rec.no} qeydə alındı`);
+    if(letSyncMsg){const t=letSyncMsg;letSyncMsg="";setTimeout(()=>toast(t),3300)}});
+  $("#lCancel")?.addEventListener("click",()=>{LS.edit=null;LS.noAuto=true;LS.draft=null;LS.confirm=null;LS.pend=false;render()});
   $("#lDel")?.addEventListener("click",()=>{if(LS.confirm!==LS.edit){LS.confirm=LS.edit;render();return}DB.letters=letAll().filter(x=>x.id!==LS.edit);LS.edit=null;LS.confirm=null;LS.pend=false;commit("Sənəd silindi")});
-  $("#lAid")?.addEventListener("click",()=>{const L=letAll().find(x=>x.id===LS.edit);if(!L)return;letPut({...L,status:"Maddi yardım verildi",letterAid:1,answerDate:L.answerDate||todayISO()});
-    commit("«Maddi yardım verildi» yazıldı. Yardımı HİK-hesabat → Maddi yardım bölməsində həmin adla yazın: № və tarix orada özü dolacaq.")});
+  $("#lAid")?.addEventListener("click",()=>{const v=id=>(($("#"+id)||{}).value||"").trim();
+    /* yeniləmə 60: Hesabat «Əməliyyatlar → Yeni əməliyyat» formasını 2.4.1 və bu şəxslə dolu açır (ümumi localStorage «ht_aidreq») */
+    try{localStorage.setItem("ht_aidreq",JSON.stringify({ts:Date.now(),name:v("l-name"),fin:v("l-fin").toUpperCase(),birth:v("l-birth"),unit:v("l-work"),pos:v("l-pos"),no:v("l-no"),date:v("l-date"),sum:v("l-summary")}))}catch(e){}
+    window.api.openHesabat();toast("Hesabatda yeni maddi yardım forması açıldı: məbləği yazıb «Əlavə et» basın — ərizə özü «Maddi yardım verildi» olacaq.")});
   const root=$("#view"),gmsg=t=>{const e=root.querySelector("[data-gf-msg]");if(e){e.className="form-msg err";e.textContent=t}};
   root.querySelector("[data-gf-open]")?.addEventListener("click",()=>{const rec=letAll().find(x=>x.id===LS.edit);if(!rec)return;
-    const cur=readLetter(),base={...rec,...letAuto(rec)};if(Object.keys(cur).some(k=>String(cur[k]??"")!==String(base[k]??""))){gmsg("Əvvəlcə dəyişiklikləri «Yadda saxla» düyməsi ilə saxlayın, sonra formanı açın.");return}
+    if(letSig(readLetter())!==letSig({...rec,gfo:rec.gfo||{}})){gmsg("Əvvəlcə dəyişiklikləri «Yadda saxla» düyməsi ilə saxlayın, sonra formanı açın.");return}
     const r=letBuild(rec);if(r.miss.length){gmsg("RB forması üçün bunları doldurub yadda saxlayın: "+r.miss.join(", ")+".");return}
     gfOpenUrl(r.url);LS.pend=rec.id;render()});
   root.querySelector("[data-gf-yes]")?.addEventListener("click",()=>{const rec=letAll().find(x=>x.id===LS.edit);LS.pend=false;if(rec)letPut({...rec,gfSent:todayISO()});commit("RB formasına göndərildi kimi işarələndi")});
@@ -572,31 +965,32 @@ function bindLetters(){const f=$("#lentry");gfToggle(f);f.addEventListener("chan
     if(letAll().some(x=>(x.date||"")>=iso)&&!confirm("Bu və keçən ay qeydə alınmış sənədlər var. Yenə də «Xeyr» cavabı ilə açılsın?"))return;
     gfOpenUrl(gfLink([[1261436718,gfCfg().kom],[541207369,"Xeyr"]]))});
   $("#lst").addEventListener("change",e=>{LS.st=e.target.value;render()});$("#lRb").addEventListener("change",e=>{LS.rb=e.target.value;render()});
+  $("#lSort").addEventListener("change",e=>{LS.sort=e.target.value;try{localStorage.setItem("ht_lsort",LS.sort)}catch(x){}render()});
   searchBox("#lq",v=>LS.q=v);
-  $("#lExp").onclick=()=>exportSheets([letSheet()],"Ərizə və məktublar");$("#lImp").onclick=letImport;
-  $("#gSave").onclick=()=>{DB.gf={kom:$("#g-kom").value,iqt:$("#g-iqt").value,ray:$("#g-ray").value,resp:normName($("#g-resp").value)};commit("RB ayarları yadda saxlandı")};
+  $("#lExp").onclick=()=>exportSheets([letSheet()],"Ərizə və məktublar");
+  $("#rqGoHub")?.addEventListener("click",()=>{UI.tab="rbf";render();window.scrollTo(0,0)});$("#lHub")?.addEventListener("click",()=>{UI.tab="rbf";render();window.scrollTo(0,0)});$("#rqSent")?.addEventListener("click",rqSent);$("#rqRe")?.addEventListener("click",()=>{RQ.i=Math.min(RQ.i,RQ.ids.length);rqOpen()});
+  $("#rqSkip")?.addEventListener("click",()=>{RQ.i++;rqOpen()});$("#rqStop")?.addEventListener("click",()=>rqEnd(false));$("#lImp").onclick=letImport;
   $$("#view tr[data-let]").forEach(t=>{const open=()=>{LS.edit=t.dataset.let;LS.confirm=null;LS.pend=false;render();if(innerWidth<860)$("#lentry").scrollIntoView({behavior:"smooth"})};t.addEventListener("click",open);t.addEventListener("keydown",e=>{if(e.key==="Enter")open()})})}
-
-const TABS=[["home","Ümumi"],["mem","Üzvlər"],["bodies","Komitə və komissiyalar"],["orgs","İlk təşkilatlar"],["contracts","Müqavilələr"],["events","Tədbirlər planı"],["prots","Protokollar"],["letters","Ərizə və məktublar"],["settings","Parametrlər"]];
+const TABS=[["home","Ümumi"],["mem","Üzvlər"],["bodies","Komitə və komissiyalar"],["orgs","İlk təşkilatlar"],["events","Tədbirlər planı"],["prots","Sənədlər"],["letters","Ərizə və məktublar"],["rbf","📤 RB formaları"],["settings","Parametrlər"]];
 /* Alt bölmələr: səhifənin yuxarısında düymə kimi */
-const SUB={orgs:[["orgs","İlk təşkilatlar"],["chairs","İlk təşkilat sədrləri"],["dues","Maaş və 2%"]],mem:[["mem","Üzvlər"],["vet","Veteran, Qazi, Şəhid ailəsi"]],prots:[["prots","Protokollar"],["plens","Plenumlar"]],events:[["events","Tədbirlər planı"],["cal","İstehsalat təqvimi"]]};
-const PARENT={chairs:"orgs",dues:"orgs",vet:"mem",plens:"prots",cal:"events"};
+const SUB={orgs:[["orgs","İlk təşkilatlar"],["chairs","İlk təşkilat sədrləri"],["dues","Maaş və 2%"]],mem:[["mem","Üzvlər"],["vet","Veteran, Qazi, Şəhid ailəsi"]],prots:[["prots","Protokollar"],["plens","Plenumlar"],["acts","Aktlar"],["contracts","Müqavilələr"]],events:[["events","Tədbirlər planı"],["cal","İstehsalat təqvimi"]]};
+const PARENT={chairs:"orgs",dues:"orgs",vet:"mem",plens:"prots",acts:"prots",contracts:"prots",cal:"events"};
 function subNav(cnt){const g=SUB[PARENT[UI.tab]||UI.tab];if(!g)return"";
   return`<div class="subnav" role="tablist">${g.map(([k,l])=>`<button class="subtab" role="tab" data-tab="${k}" aria-selected="${UI.tab===k}">${l}${cnt[k]?` <span class="n">${cnt[k]}</span>`:""}</button>`).join("")}</div>`}
 function render(){
   document.documentElement.dataset.sec=PARENT[UI.tab]||UI.tab;
   $("#hdrOrg").textContent=DB.org||DEF_ORG;
-  const cnt={mem:active().length,bodies:DB.bodies.length,vet:active().filter(m=>statusParts(m.status).some(p=>!isChairSt(p))).length,chairs:active().filter(isOrgChair).length,orgs:DB.orgs.filter(orgActive).length,events:DB.events.length,prots:DB.prots.length,plens:DB.plens.length,contracts:DB.contracts.length,letters:(DB.letters||[]).filter(x=>x.status==="Baxılır").length};
-  $("#tabs").innerHTML=TABS.map(([k,l])=>`<button class="tab" role="tab" data-tab="${k}" aria-selected="${UI.tab===k||PARENT[UI.tab]===k}">${l}${cnt[k]?`<span class="n">${cnt[k]}</span>`:""}</button>`).join("");
+  const cnt={mem:active().length,bodies:DB.bodies.length,vet:active().filter(m=>statusParts(m.status).some(p=>!isChairSt(p))).length,chairs:active().filter(isOrgChair).length,orgs:DB.orgs.filter(orgActive).length,events:DB.events.length,prots:DB.prots.length,plens:DB.plens.length,acts:(DB.acts||[]).length,contracts:DB.contracts.length,letters:(DB.letters||[]).filter(x=>x.status==="Baxılır").length,rbf:rbxUnsent()};
+  $("#tabs").innerHTML=TABS.map(([k,l])=>`<button class="tab" role="tab" data-tab="${k}" aria-selected="${UI.tab===k||PARENT[UI.tab]===k}">${l}${cnt[k]?`<span class="n">${cnt[k]}</span>`:""}</button>`).join("")+(HAS_API&&window.api.openHesabat?`<button class="tab tab-hes" type="button" style="margin-left:auto;color:#fff;font-weight:700" data-open="hesabat" title="HİK-maliyyə — gəlir və xərclər uçotu (ayrıca pəncərədə açılır)">📊 Hesabat</button>`:"");
   licBar();
   const v=$("#view");
-  const R={home:homeHTML,mem:memHTML,bodies:bodiesHTML,vet:vetHTML,orgs:()=>regHTML("orgs"),events:()=>regHTML("events"),prots:()=>regHTML("prots"),plens:()=>regHTML("plens"),contracts:()=>regHTML("contracts"),cal:calHTML,chairs:chairsHTML,dues:duesHTML,letters:lettersHTML,settings:settingsHTML}[UI.tab];
-  v.innerHTML=subNav(cnt)+R();
-  ({home:bindHome,mem:bindMem,bodies:bindBodies,vet:bindVet,orgs:()=>bindReg("orgs"),events:()=>bindReg("events"),prots:()=>bindReg("prots"),plens:()=>bindReg("plens"),contracts:()=>bindReg("contracts"),cal:bindCal,chairs:bindChairs,dues:bindDues,letters:bindLetters,settings:bindSettings})[UI.tab]();
-  addPrintBtns()}
+  const R={home:homeHTML,mem:memHTML,bodies:bodiesHTML,vet:vetHTML,orgs:()=>regHTML("orgs"),events:()=>regHTML("events"),prots:()=>regHTML("prots"),plens:()=>regHTML("plens"),acts:()=>{if(!DB.acts)DB.acts=[];return regHTML("acts")},contracts:()=>regHTML("contracts"),cal:calHTML,chairs:chairsHTML,dues:duesHTML,letters:lettersHTML,rbf:rbfHTML,settings:settingsHTML}[UI.tab];
+  v.innerHTML=arcBarHTML()+subNav(cnt)+R();
+  ({home:bindHome,mem:bindMem,bodies:bindBodies,vet:bindVet,orgs:()=>bindReg("orgs"),events:()=>bindReg("events"),prots:()=>bindReg("prots"),plens:()=>bindReg("plens"),acts:()=>bindReg("acts"),contracts:()=>bindReg("contracts"),cal:bindCal,chairs:bindChairs,dues:bindDues,letters:bindLetters,rbf:bindRbf,settings:bindSettings})[UI.tab]();
+  bindArc();addPrintBtns()}
 /* lisenziya: qırmızı zolaq (yoxdur/bitib), sarı zolaq (30 gündən az qalıb), açılışda aktivləşdirmə pəncərəsi */
 const licDays=()=>LIC.until&&LIC.today?Math.round((Date.parse(LIC.until)-Date.parse(LIC.today))/864e5):null;
-const LIC_REASON={othermachine:"Bu açar başqa kompüter üçün yaradılıb.",hik:"Bu HİK-hesabatın açarıdır. HİK-təşkilat üçün ayrıca açar lazımdır.",nomid:"Açarda kompüter kodu yoxdur.",sign:"Açar etibarsızdır (imza uyğun gəlmir).",format:"Açar düzgün deyil — tam köçürüldüyünü yoxlayın."};
+const LIC_REASON={othermachine:"Bu açar başqa kompüter üçün yaradılıb.",hik:"Bu HİK-hesabatın açarıdır. MİHİ RK-idarəetmə üçün ayrıca açar lazımdır.",nomid:"Açarda kompüter kodu yoxdur.",sign:"Açar etibarsızdır (imza uyğun gəlmir).",format:"Açar düzgün deyil — tam köçürüldüyünü yoxlayın."};
 const midHTML=()=>LIC.mid?`<div class="lic-mid"><span class="mut">${WEB?"Bu cihazın kodu":"Bu kompüterin kodu"}</span><div class="lic-mid-row"><b class="mono">${esc(LIC.mid)}</b><button class="btn" type="button" data-copymid="${esc(LIC.mid)}">Kopyala</button></div></div>`:"";
 function bindMid(root){root.querySelectorAll("[data-copymid]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copymid);toast("Kompüter kodu kopyalandı")}catch(e){toast("Kodu əl ilə köçürün: "+b.dataset.copymid)}})}
 function licActivate(key){const k=String(key||"").trim();const r=HAS_API?window.api.licSet(k):webLic(k);if(r.status!=="invalid"){LIC=r;if(WEB)lsSetK("ht_lic",k.replace(/\s+/g,""))}return r}
@@ -610,7 +1004,7 @@ function licBar(){let b=$("#licBar");const d=licDays(),warn=licOk()&&d!=null&&(d
   if((LIC.status==="none"||LIC.status==="invalid")&&!licDismissed&&!$("#licModal")){
     const md=document.createElement("div");md.id="licModal";md.className="lic-modal";
     md.innerHTML=`<div class="lic-box" role="dialog" aria-modal="true" aria-labelledby="licT"><img src="logo.png" alt="" style="width:72px;height:72px"><h2 id="licT">Proqramı aktivləşdirin</h2>
-      <p class="mut">HİK-təşkilat AzerSoft LLC-yə məxsusdur. Lisenziya açarı almaq üçün <b>${WEB?"bu cihazın kodunu":"bu kompüterin kodunu"}</b> AzerSoft LLC-yə göndərin, aldığınız açarı aşağıya yapışdırın.</p>
+      <p class="mut">MİHİ RK-idarəetmə AzerSoft LLC-yə məxsusdur. Lisenziya açarı almaq üçün <b>${WEB?"bu cihazın kodunu":"bu kompüterin kodunu"}</b> AzerSoft LLC-yə göndərin, aldığınız açarı aşağıya yapışdırın.</p>
       ${midHTML()}<textarea id="licModalKey" rows="4" spellcheck="false" placeholder="HTS1.…"></textarea><div class="form-msg" id="licModalMsg"></div>
       <div class="form-actions"><button class="btn primary" type="button" id="licModalGo">Aktivləşdir</button><button class="btn ghost" type="button" id="licModalLater">Yalnız baxış</button></div></div>`;
     document.body.append(md);bindMid(md);
@@ -723,6 +1117,7 @@ function memHTML(){
       <input id="mq" class="srch" type="search" placeholder="Axtar: ad, FİN, vəzifə…" value="${esc(S.q)}"></div>
     <div class="reg-tools"><button class="btn" id="mImp" title="Üzvlər Excel faylı. «Ləğv edilənlər» vərəqi yüklənmir">Excel-dən yüklə</button><input type="file" id="mFile" accept=".xlsx,.xls" hidden>${DB.mem.length?`<button class="btn danger" id="mClear" title="Bütün üzv siyahısını silir. Sonra yeni Excel faylını yükləyə bilərsiniz">Siyahını sil</button>`:""}
       ${HAS_API&&window.api.hikMembers?`<button class="btn" id="mHik" title="Bu kompüterdəki HİK-hesabat proqramının «Uçot kartı» siyahısından üzvləri götürür">HİK-hesabatdan götür</button>`:""}
+      <button class="btn" id="mPT" title="«ÜMUMİ SİYAHI-PT» Excel faylı: qırmızı rəngli sətirlər (işdən azad olunanlar) xaric olunanlar siyahısına əlavə edilir">İşdən azad olunanlar (ümumi siyahı)</button><input type="file" id="mPTFile" accept=".xlsx,.xls" hidden>
       <button class="btn" id="mExp">Excel-ə çıxar</button></div>
     <div class="sum"><b>${L.length}</b> nəfər${S.org?" · "+esc(S.org):""}${L.length>shown.length?` · ilk ${shown.length} göstərilir, axtarışla daraldın`:""}</div>
     <div class="tbl-wrap"><table class="reg"><thead><tr><th class="num">№</th><th>S.A.A.</th><th>Struktur bölmə / vəzifə</th><th class="num">Təyinat</th></tr></thead><tbody>
@@ -758,12 +1153,19 @@ function bindMem(){const S=UI.mem;const f=$("#mForm");
     if(!L.length){toast("Faylda «Soyadı, adı, ata adı» və «FİN» sütunları tapılmadı");return}
     const old=new Map(DB.mem.map(m=>[memKey(m),m]));let same=0;
     const next=L.map(r=>{const ex=old.get(memKey(r));if(ex){same++;return{...ex,...r,id:ex.id,out:r.out||ex.out,outDate:r.out?ex.outDate:(ex.out?ex.outDate:""),outNote:r.out?(ex.outNote||r.outNote):(ex.out?ex.outNote:"")}}return{...r,id:newId()}});
-    const inFile=new Set(next.map(m=>m.id));const kept=DB.mem.filter(m=>!inFile.has(m.id)&&m.orgId);next.push(...kept);
+    const inFile=new Set(next.map(m=>m.id));const kept=DB.mem.filter(m=>!inFile.has(m.id)&&(m.orgId||m.ptRed));next.push(...kept);
     const inN=next.filter(m=>!m.out).length-kept.filter(m=>!m.out).length,outN=next.length-kept.length-inN,gone=DB.mem.length-same-kept.length;
     if(!confirm(`Faylda: ${inN} üzv${outN?` və ${outN} xaric olunan («Ləğv edilənlər»)`:""}.\n${L.rbSkip?`Yüklənməyən vərəq: ${L.rbSkip.join(", ")}.\n`:""}${L.rbCols&&L.rbCols.length?`Reyestr sütunları tapıldı: ${L.rbCols.join(", ")}.\n`:"Reyestr sütunları tapılmadı.\n"}${L.rbBad?`DİQQƏT: ${L.rbBad} xanada «Bəli»/«Xeyr» yazılmayıb, onlar boş qalacaq.\n`:""}${DB.mem.length?`Hazırkı siyahı (${DB.mem.length}) bu faylla əvəz olunacaq; ${same} nəfər tanındı${gone>0?`, ${gone} nəfər siyahıdan çıxacaq`:""}.\nƏl ilə qeyd etdiyiniz xaric məlumatları saxlanılır.\n${kept.length?`Ayrıca yüklənmiş ilk təşkilat üzvləri (${kept.length}) saxlanılır.\n`:""}`:""}Davam edilsin?`))return;
     if(HAS_API)window.api.snapshot("uzvler-oncesi");
-    DB.mem=next;memVer++;S.sel=null;S.view="in";commit(`${next.length} nəfər yükləndi`)};
+    DB.mem=next;if(DB.ptFired2)applyFired(PT_RED,true);memVer++;S.sel=null;S.view="in";commit(`${next.length} nəfər yükləndi`)};
   $("#mExp").onclick=()=>exportSheets([memSheet()],"Üzvlərin siyahısı");
+  $("#mPT").onclick=()=>$("#mPTFile").click();
+  $("#mPTFile").onchange=async e=>{const file=e.target.files[0];e.target.value="";if(!file||!guard())return;
+    let L;try{L=parsePT(XLSX.read(await file.arrayBuffer(),{type:"array",cellDates:false,cellStyles:true}))}catch(x){toast("Excel faylı oxunmadı");return}
+    if(!L.length){toast("Faylda «Ad», «Soyad», «Ata adı» sütunları tapılmadı");return}
+    const F=L.filter(x=>x.red);if(!F.length){toast(`${L.length} nəfər oxundu, qırmızı rəngli (işdən azad) sətir tapılmadı`);return}
+    if(!confirm(`${file.name}\n${L.length} nəfər, onlardan ${F.length} nəfər qırmızı rənglə (işdən azad).\n\nOnlar «Xaric olunanlar» siyahısına əlavə edilsin?`))return;
+    if(HAS_API)window.api.snapshot("isden-azad-oncesi");const R=applyFired(F);S.view="out";S.sel=null;commit(`${R.add} nəfər əlavə olundu, ${R.upd} nəfər xaric edildi${R.same?`, ${R.same} nəfər artıq xaric idi`:""}`)};
   $("#mHik")?.addEventListener("click",()=>{const L=window.api.hikMembers();if(!L||!L.length){toast("HİK-hesabatda üzv siyahısı tapılmadı");return}if(!guard())return;
     const{next,upd,add}=mergeFromHik(L);
     if(!confirm(`HİK-hesabatın Uçot kartında ${L.length} nəfər var.\nYenilənəcək: ${upd}\nYeni əlavə olunacaq: ${add}\n\nCinsi və burada əl ilə yazdığınız digər məlumatlar saxlanılır. Davam edilsin?`))return;
@@ -988,6 +1390,7 @@ const CT_TYPES=["Kollektiv müqavilə","Saziş","Əməkdaşlıq müqaviləsi","X
 function ctState(o){if(!o.dateTo)return{t:"Müddətsiz",c:"info",d:null};const d=yearsDays(todayISO(),o.dateTo);
   if(d<0)return{t:"Müddəti bitib",c:"rej",d};if(d<=60)return{t:`${d} gün qalıb`,c:"pend",d};return{t:"Qüvvədədir",c:"done",d}}
 function yearsDays(a,b){return Math.round((Date.parse(b)-Date.parse(a))/864e5)}
+const ACT_TYPES=["Yoxlama aktı","Təhvil-təslim aktı","Qəbul aktı","Silinmə aktı","İnventarizasiya aktı","Digər"];
 const EV_ST=["Planlaşdırılıb","İcra olunub","Təxirə salınıb","Ləğv edilib"];
 const REG={
   orgs:{title:"İlk təşkilatlar",one:"İlk təşkilat",sheet:"İlk Təşkilatlar",
@@ -1020,6 +1423,12 @@ const REG={
       ["Müddət",o=>{const st=ctState(o);return`${o.dateTo?dmy(o.dateTo):"—"}<div><span class="st ${st.c}">${esc(st.t)}</span></div>`},"nowrap"],["Fayl",o=>fileBadge(o),"num"]],
     xl:[["Növü",o=>o.type],["Müqavilə №",o=>o.no],["Bağlanma tarixi",o=>dmy(o.date)],["İlk təşkilat",o=>o.org],["Digər tərəf",o=>o.party],["Mövzusu",o=>o.subject],["Qüvvəyə minmə",o=>dmy(o.dateFrom)],["Bitmə tarixi",o=>dmy(o.dateTo)],["Vəziyyəti",o=>ctState(o).t],["Qeydiyyat",o=>o.regNo],["Qeyd",o=>o.note],["Fayllar",o=>(o.files||[]).map(f=>f.name).join("; ")]],
     sort:(a,b)=>(b.date||"").localeCompare(a.date||""),text:o=>[o.type,o.no,o.org,o.party,o.subject,o.note].join(" ")},
+  acts:{title:"Aktlar",one:"Akt",sheet:"Aktlar",year:"date",
+    fields:[["type","Aktın növü","select",0,"",ACT_TYPES],["no","Akt №","text"],["date","Tarix *","date",1],["org","Harada (ilk təşkilat)","org"],
+      ["comm","Komissiya / tərtib edənlər","area"],["content","Məzmunu (nə müəyyən edilib) *","area",1],["result","Nəticə / təklif","area"],["note","Qeyd","area"]],
+    cols:[["Akt №",o=>esc(o.no),"num nowrap"],["Tarix",o=>dmy(o.date),"num nowrap"],["Növü / məzmunu",o=>`${esc([o.type,o.org].filter(Boolean).join(" · "))}<div class="mut clamp">${esc(o.content)}</div>`],["Fayl",o=>fileBadge(o),"num"]],
+    xl:[["Akt №",o=>o.no],["Tarix",o=>dmy(o.date)],["Növü",o=>o.type],["Harada",o=>o.org],["Komissiya",o=>o.comm],["Məzmunu",o=>o.content],["Nəticə / təklif",o=>o.result],["Qeyd",o=>o.note],["Fayllar",o=>(o.files||[]).map(f=>f.name).join("; ")]],
+    sort:(a,b)=>(b.date||"").localeCompare(a.date||"")||(parseInt(b.no)||0)-(parseInt(a.no)||0),text:o=>[o.no,o.type,o.org,o.comm,o.content,o.result,o.note].join(" ")},
   plens:{title:"Plenumlar",one:"Plenum",sheet:"Plenumlar",year:"date",
     fields:[["no","Plenumun №","text"],["date","Tarix *","date",1],["total","Komitə üzvlərinin sayı","number"],["present","İştirak edənlər","number"],["agenda","Gündəlik","area",1],["decisions","Qərarlar","area"],["guests","Dəvət olunanlar","area"],["note","Qeyd","area"]],
     cols:[["Plenum №",o=>esc(o.no),"num nowrap"],["Tarix",o=>dmy(o.date),"num nowrap"],["Gündəlik",o=>`<div class="clamp">${esc(o.agenda)}</div>`],["İştirak",o=>o.total?`${num(o.present)}/${num(o.total)}${quorum(o)}`:esc(o.present||""),"num nowrap"],["Fayl",o=>fileBadge(o),"num"]],
@@ -1032,7 +1441,10 @@ let _os=null,_osv=-1;
 function orgStat(o){if(_osv!==memVer+DB.orgs.length*1000+DB.orgs.map(x=>x.keys).join().length){_os=new Map();_osv=memVer+DB.orgs.length*1000+DB.orgs.map(x=>x.keys).join().length}
   if(!_os.has(o.id)||_os.get(o.id).keys!==o.keys){const L=active().filter(m=>memOrg(m)===o);_os.set(o.id,{keys:o.keys,n:L.length,q:L.filter(m=>m.gender==="qadın").length,k:L.filter(m=>m.gender==="kişi").length,u:new Set(L.map(m=>m.unit)).size})}
   return _os.get(o.id)}
-const DOCK={prots:1,plens:1,contracts:1,events:1,orgs:1};
+/* yeniləmə 66: köhnə EXE-də (main.js < 5) fayl qovluğu siyahısında «acts» yoxdur — aktların faylları «prots» qovluğunda saxlanır
+   (qovluqda qeydin öz id-si ilə; rel yolu qeyddə yazılır, ona görə sonra yeni EXE-də də açılır) */
+const fSec=k=>{if(k!=="acts")return k;try{return HAS_API&&window.api.uiInfo&&(window.api.uiInfo().main||0)>=5?"acts":"prots"}catch(e){return"prots"}};
+const DOCK={prots:1,plens:1,acts:1,contracts:1,events:1,orgs:1};
 /* əl ilə sıralama (sürüşdürməklə): qeydlərdə «ord» saxlanılır; sırası verilməmiş (yeni) qeydlər yuxarıda */
 const DRAGK={prots:1,plens:1};
 const regSort=kind=>{const C=REG[kind];if(!DRAGK[kind]||!DB[kind].some(x=>x.ord!=null))return C.sort;
@@ -1109,13 +1521,13 @@ function bindReg(kind){const C=REG[kind],S=UI[kind];
   if(DRAGK[kind])bindDrag(kind);
   const f=$("#rForm");f.oninput=()=>{if(!S.sel)S.draft=readReg(kind)};
   /* qeydi yadda saxlamaq; uğurlu olsa qeydin özünü qaytarır */
-  const AF=["prots","plens","contracts"].includes(kind);
+  const AF=["prots","plens","acts","contracts"].includes(kind);
   const save=(quiet,lenient)=>{const o=readReg(kind),msg=$("#rMsg");
     const miss=C.fields.filter(([k,,,req])=>req&&!o[k]).map(([,l])=>l.replace(" *",""));
     if(miss.length&&!lenient){msg.className="form-msg err";msg.textContent=(quiet?"Fayl əlavə etmək üçün əvvəlcə doldurun: ":"Doldurun: ")+miss.join(", ");msg.scrollIntoView({block:"center"});return null}
     if(!guard())return null;const isNew=!S.sel;
     if(S.sel){const i=DB[kind].findIndex(x=>x.id===S.sel),prev=DB[kind][i];DB[kind][i]={...prev,...o};
-      if(kind==="orgs"&&prev.name!==o.name)for(const c of DB.contracts)if(c.org===prev.name)c.org=o.name}else{const r={...o,id:newId(),files:[]};DB[kind].push(r);S.sel=r.id;S.draft=null}
+      if(kind==="orgs"&&prev.name!==o.name)for(const c of[...DB.contracts,...(DB.acts||[])])if(c.org===prev.name)c.org=o.name}else{const r={...o,id:newId(),files:[]};DB[kind].push(r);S.sel=r.id;S.draft=null}
     if(!persist())return null;if(!quiet){toast(isNew?"Əlavə edildi — indi fayl əlavə edə bilərsiniz":"Yadda saxlandı");render()}
     return DB[kind].find(x=>x.id===S.sel)};
   /* fayl əlavə olunandan sonra: protokol/plenumda boş xanalar faylın mətnindən doldurulur */
@@ -1128,7 +1540,7 @@ function bindReg(kind){const C=REG[kind],S=UI[kind];
     if(miss.length){const m=$("#rMsg");if(m){m.className="form-msg err";m.textContent="Doldurun: "+miss.join(", ")}}
     /* müqavilədə titul vərəqi çox vaxt skan olur: tapılmayan xanaları formada göstəririk */
     else if(kind==="contracts"&&S.auto.length){const lack=["no"].filter(k=>!r[k]).map(k=>AF_LABEL[k]);const m=$("#rMsg");if(m&&lack.length){m.className="form-msg";m.textContent=`Faylda tapılmadı: ${lack.join(", ")} (titul vərəqi skan ola bilər). Özünüz yazın və «Yadda saxla» basın.`}}};
-  const saveAndAdd=async()=>{const wasNew=!S.sel;const r=save(true,AF);if(!r)return;const got=await window.api.filesAdd(kind,r.id);
+  const saveAndAdd=async()=>{const wasNew=!S.sel;const r=save(true,AF);if(!r)return;const got=await window.api.filesAdd(fSec(kind),r.id);
     if(got&&got.length){await finish(r,got);return}
     if(wasNew&&AF&&!C.fields.some(([k])=>k!=="type"&&String(r[k]||"").trim())){DB[kind]=DB[kind].filter(x=>x!==r);S.sel=null;persist();render();return}
     toast("Qeyd yadda saxlandı");render()};
@@ -1153,21 +1565,21 @@ function bindReg(kind){const C=REG[kind],S=UI[kind];
   if(kind==="orgs")bindOrgImport(rec||null);if(!rec)return;
   /* fayl əlavə etməzdən əvvəl formada yazılanları yadda saxlayırıq ki, itməsin */
   const addFiles=async(getP)=>{if(!guard())return;const r=save(true,true)||rec;const got=await getP(r);if(!got||!got.length){render();return}await finish(r,got)};
-  $("#fAdd")?.addEventListener("click",()=>addFiles(r=>window.api.filesAdd(kind,r.id)));
+  $("#fAdd")?.addEventListener("click",()=>addFiles(r=>window.api.filesAdd(fSec(kind),r.id)));
   const dz=$("#dropZone");if(dz&&HAS_API){dz.ondragover=e=>{e.preventDefault();dz.classList.add("over")};dz.ondragleave=()=>dz.classList.remove("over");
-    dz.ondrop=e=>{e.preventDefault();dz.classList.remove("over");if(e.dataTransfer.files.length){const fl=e.dataTransfer.files;addFiles(r=>window.api.filesAddDropped(kind,r.id,fl))}}}
+    dz.ondrop=e=>{e.preventDefault();dz.classList.remove("over");if(e.dataTransfer.files.length){const fl=e.dataTransfer.files;addFiles(r=>window.api.filesAddDropped(fSec(kind),r.id,fl))}}}
   $$("[data-fopen]").forEach(b=>b.onclick=async()=>{const r=await window.api?.fileOpen(rec.files[+b.dataset.fopen].rel);if(r)toast(r)});
   $$("[data-fshow]").forEach(b=>b.onclick=()=>window.api?.fileShow(rec.files[+b.dataset.fshow].rel));
   $$("[data-frep]").forEach(b=>b.onclick=async()=>{if(!guard())return;const i=+b.dataset.frep,old=rec.files[i];
-    const nf=await window.api.fileReplace(kind,rec.id,old.rel);if(!nf)return;rec.files=rec.files.map((f,j)=>j===i?nf:f);commit(`«${old.name}» → «${nf.name}» ilə əvəz edildi`)});
+    const nf=await window.api.fileReplace(fSec(kind),rec.id,old.rel);if(!nf)return;rec.files=rec.files.map((f,j)=>j===i?nf:f);commit(`«${old.name}» → «${nf.name}» ilə əvəz edildi`)});
   $$("[data-fmove]").forEach(b=>b.onclick=()=>{if(!guard())return;const fl=rec.files[+b.dataset.fmove];moveDialog(kind,rec,fl)});
   $$("[data-fdel]").forEach(b=>b.onclick=async()=>{const fl=rec.files[+b.dataset.fdel];if(!confirm(`«${fl.name}» faylı kompüterdən silinsin?`)||!guard())return;
     if(HAS_API)await window.api.fileDel(fl.rel);rec.files=rec.files.filter(x=>x!==fl);commit("Fayl silindi")})}
 
 /* Faylı başqa bölməyə / qeydə köçürmək pəncərəsi */
-const recLabel=(k,x)=>k==="orgs"?x.name:k==="events"?`${dmy(x.date)} — ${x.title||""}`:k==="contracts"?`${dmy(x.date)} — ${x.type||""}${x.no?" № "+x.no:""}${x.org?" · "+x.org:""}`:`${x.no?"№ "+x.no+" · ":""}${dmy(x.date)}${x.body?" · "+x.body:""}${x.agenda?" · "+String(x.agenda).slice(0,50):""}`;
+const recLabel=(k,x)=>k==="orgs"?x.name:k==="events"?`${dmy(x.date)} — ${x.title||""}`:k==="contracts"||k==="acts"?`${dmy(x.date)} — ${x.type||""}${x.no?" № "+x.no:""}${x.org?" · "+x.org:""}`:`${x.no?"№ "+x.no+" · ":""}${dmy(x.date)}${x.body?" · "+x.body:""}${x.agenda?" · "+String(x.agenda).slice(0,50):""}`;
 function moveDialog(kind,rec,fl){const md=document.createElement("div");md.className="lic-modal";
-  const kinds=["prots","plens","orgs","contracts","events"];
+  const kinds=["prots","plens","acts","orgs","contracts","events"];
   const opts=k=>DB[k].slice().sort(REG[k].sort).filter(x=>x!==rec).map(x=>`<option value="${x.id}">${esc(recLabel(k,x).slice(0,110))}</option>`).join("");
   md.innerHTML=`<div class="lic-box" role="dialog" aria-modal="true"><h2>Faylı köçür</h2><p class="mut">«${esc(fl.name)}» hazırda: <b>${esc(REG[kind].one)}</b> — ${esc(recLabel(kind,rec).slice(0,80))}</p>
     <div class="fld" style="width:100%"><label for="mvKind">Hansı bölməyə</label><select id="mvKind" class="ask-in">${kinds.map(k=>`<option value="${k}"${k===kind?" selected":""}>${REG[k].title}</option>`).join("")}</select></div>
@@ -1177,7 +1589,7 @@ function moveDialog(kind,rec,fl){const md=document.createElement("div");md.class
   md.querySelector("#mvKind").onchange=fillRecs;md.querySelector("#mvNo").onclick=()=>md.remove();
   md.querySelector("#mvOk").onclick=async()=>{const k=md.querySelector("#mvKind").value,id=md.querySelector("#mvRec").value;const tgt=DB[k].find(x=>x.id===id);
     if(!tgt){const m=md.querySelector("#mvMsg");m.className="form-msg err";m.textContent="Əvvəlcə həmin bölmədə qeyd yaradın və ya başqa qeyd seçin.";return}
-    const nf=await window.api.fileMove(fl.rel,k,tgt.id);if(!nf){toast("Fayl köçürülmədi");return}
+    const nf=await window.api.fileMove(fl.rel,fSec(k),tgt.id);if(!nf){toast("Fayl köçürülmədi");return}
     rec.files=rec.files.filter(x=>x!==fl);tgt.files=[...(tgt.files||[]),nf];md.remove();
     commit(`«${nf.name}» köçürüldü: ${REG[k].one} — ${recLabel(k,tgt).slice(0,60)}`)}}
 
@@ -1227,19 +1639,20 @@ function settingsHTML(){const bi=HAS_API?window.api.backupInfo():null;
     <p class="hint">Məlumatlar yalnız bu telefonun brauzerində saxlanılır. Kompüterdəki məlumatları köçürmək üçün: kompüterdə <b>Parametrlər → Ehtiyat nüsxə → «Ehtiyat nüsxə çıxar (.json)»</b>, alınan <b>HT_ehtiyat_….json</b> faylını telefona göndərin (Telegram, WhatsApp, e-poçt) və aşağıdan yükləyin.</p>
     <div class="form-actions"><button class="btn primary" type="button" id="wbIn">Ehtiyat nüsxəni yüklə (.json)</button><input type="file" id="wbFile" accept=".json,application/json" hidden></div>
     <div id="wbAsk" class="notice" hidden style="margin-top:12px"></div></section>`}
+  ${arcSetHTML()}
   <section class="card"><h2>Lisenziya</h2><p>${ls}</p>${midHTML()}
-    <p class="hint">Açar almaq üçün kompüter kodunu AzerSoft LLC-yə göndərin. Açar yalnız bu kompüterdə və yalnız HİK-təşkilatda işləyir.</p>
+    <p class="hint">Açar almaq üçün kompüter kodunu AzerSoft LLC-yə göndərin. Açar yalnız bu kompüterdə və yalnız MİHİ RK-idarəetməda işləyir.</p>
     <div class="fld"><label for="lic-key">Lisenziya açarı</label><textarea id="lic-key" rows="3" class="mono" placeholder="HTS1.…"></textarea></div>
     <div class="form-actions" style="margin-top:8px"><button class="btn primary" id="licSave">Aktivləşdir</button><span class="form-msg" id="licMsg"></span></div></section>
-  <p class="mut" style="text-align:center">HİK-təşkilat 1.0.0 · yeniləmə ${UI_VER}${HAS_API&&window.api.uiInfo&&window.api.uiInfo().fromUpdate?" (yeniləmədən)":""} · AzerSoft LLC</p></div>`}
+  <p class="mut" style="text-align:center">MİHİ RK-idarəetmə 1.2.0 · yeniləmə ${UI_VER}${HAS_API&&window.api.uiInfo&&window.api.uiInfo().fromUpdate?" (yeniləmədən)":""} · AzerSoft LLC</p></div>`}
 function bindSettings(){
   $("#sForm").onsubmit=e=>{e.preventDefault();if(!guard())return;DB.org=normName($("#s-org").value)||DEF_ORG;DB.chair=normName($("#s-chair").value);commit("Yadda saxlandı")};
-  $("#allExp").onclick=()=>exportSheets([...DB.bodies.map(bodySheet),vetSheet(),memSheet(),regSheet("orgs"),chairSheet(),regSheet("events"),regSheet("prots"),regSheet("plens"),regSheet("contracts"),letSheet()],"Komissiyalar-Protokol");
+  $("#allExp").onclick=()=>exportSheets([...DB.bodies.map(bodySheet),vetSheet(),memSheet(),regSheet("orgs"),chairSheet(),regSheet("events"),regSheet("prots"),regSheet("plens"),regSheet("acts"),regSheet("contracts"),letSheet()],"Komissiyalar-Protokol");
   bindMid($("#view"));
   $("#bkJson")?.addEventListener("click",async()=>{const d=todayISO();if(await window.api.saveFile(`HT_ehtiyat_${d}.json`,new TextEncoder().encode(JSON.stringify(DB)),"json"))toast("Ehtiyat nüsxə saxlanıldı")});
   $("#wbIn")?.addEventListener("click",()=>$("#wbFile").click());
   $("#wbFile")?.addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;let d;try{d=JSON.parse(await f.text())}catch(x){toast("Fayl oxunmadı");return}
-    if(!d||!Array.isArray(d.mem)){toast("Bu HİK-təşkilat ehtiyat nüsxəsi deyil");return}
+    if(!d||!Array.isArray(d.mem)){toast("Bu MİHİ RK-idarəetmə ehtiyat nüsxəsi deyil");return}
     const box=$("#wbAsk");box.hidden=false;box.innerHTML=`<p>Faylda: <b>${d.mem.length}</b> üzv, <b>${(d.bodies||[]).length}</b> komissiya, <b>${(d.orgs||[]).length}</b> ilk təşkilat, <b>${(d.prots||[]).length}</b> protokol, <b>${(d.plens||[]).length}</b> plenum, <b>${(d.contracts||[]).length}</b> müqavilə, <b>${(d.events||[]).length}</b> tədbir.<br>Telefondakı hazırkı məlumatlar bu faylla əvəz olunacaq. Əlavə olunmuş fayllar (sənədlər) telefona köçmür, yalnız qeydlər köçür.</p>
       <div class="form-actions"><button class="btn primary" type="button" id="wbYes">Əvəz et</button><button class="btn" type="button" id="wbNo">Ləğv et</button></div>`;
     $("#wbNo").onclick=()=>{box.hidden=true};$("#wbYes").onclick=()=>{DB={...DB,...d};memVer++;persist();toast("Məlumatlar yükləndi");render()}});
@@ -1252,7 +1665,7 @@ function bindSettings(){
   $("#bkClear")?.addEventListener("click",async()=>{await window.api.clearBackupDir();render()});
   $("#bkOpen").onclick=()=>window.api.openBackupDir();$("#fDir").onclick=()=>window.api.filesDir();
   $("#restore").onclick=async()=>{const t=await window.api.openFile();if(!t)return;let d;try{d=JSON.parse(t)}catch(e){toast("Fayl oxunmadı");return}
-    if(!d||!Array.isArray(d.mem)){toast("Bu HİK-təşkilat nüsxəsi deyil");return}
+    if(!d||!Array.isArray(d.mem)){toast("Bu MİHİ RK-idarəetmə nüsxəsi deyil");return}
     if(!confirm(`Hazırkı məlumatlar əvəz olunacaq (${d.mem.length} üzv, ${(d.bodies||[]).length} komissiya, ${(d.prots||[]).length} protokol). Davam edilsin?`)||!guard())return;
     window.api.snapshot("berpa-oncesi");DB={...DB,...d};memVer++;commit("Bərpa edildi")}}
 
@@ -1284,7 +1697,7 @@ function endPrint(){document.body.classList.remove("printing");$$(".print-target
 function printSection(s){endPrint();const h=document.createElement("div");h.className="print-head";
   h.innerHTML=`<b>${esc(DB.org||"")}</b><br>Çap tarixi: ${dmy(todayISO())}`;s.querySelector(":scope>h2")?.after(h);
   s.classList.add("print-target");document.body.classList.add("printing");
-  const t=document.title;document.title=s.dataset.ptitle||"HİK-təşkilat";
+  const t=document.title;document.title=s.dataset.ptitle||"MİHİ RK-idarəetmə";
   if(HAS_API&&window.api.printPreview){window.api.printPreview(document.title).catch(()=>toast("Çap faylı hazırlanmadı")).finally(()=>{document.title=t;endPrint()});return}
   setTimeout(()=>{window.print();document.title=t;endPrint()},50)}
 if(HAS_API)window.api.onMenuPrint(()=>{if($("#docView")){$("#docPrint").click();return}const s=document.querySelector("#view .printable");if(s)printSection(s)});
@@ -1314,7 +1727,8 @@ table.reg tr.dragging td.drag-h{color:var(--acc,var(--brand))}
 @media (max-width:700px){#docView .doc-page{padding:14px 14px 24px;min-height:0;font-size:12pt}}
 @media print{body.docprint>*:not(#docView){display:none!important}body.docprint #docView{position:static;background:#fff;padding:0;overflow:visible}
  body.docprint #docView .doc-bar{display:none!important}body.docprint #docView .doc-page{box-shadow:none;width:auto;min-height:0;margin:0;padding:0}
- @page{size:A4;margin:20mm 15mm 20mm 25mm}}`;document.head.appendChild(st)}}catch(e){}
+ body.docprint #docView{page:docp}}
+@page docp{size:A4;margin:20mm 15mm 20mm 25mm}`; /* yeniləmə 51: protokol vərəqinin kənarları yalnız ona aiddir (əvvəl bütün çaplara 25 mm kənar verirdi) */document.head.appendChild(st)}}catch(e){}
 /* gündəlik sahəsinə protokolun qalan hissəsi də düşübsə, «Eşidildi / Çıxışlar / Qərara alır» başlığından kəsilir */
 function agendaOnly(t){const L=String(t||"").split(/\r?\n/),out=[];
   for(const l of L){const k=l.replace(/[\s:.\-–]+/g,"").toLocaleUpperCase("az").replace(/İ/g,"I");
@@ -1327,7 +1741,7 @@ function decisionsFrom(t){const L=String(t||"").split(/\r?\n/),out=[];let on=fal
     if(/^(QƏRARQƏBULOLUNUR|QƏRARQƏBULEDILDI|ICLASINSƏDRI|ICLASSƏDRI|SƏDR|KATIB|IMZA)/.test(k))break;out.push(l)}
   return out.join("\n").trim()}
 /* Müqavilə, tədbir, ilk təşkilat: doldurulmuş xanalar A4 səhifədə */
-function docRecView(kind,o){const C=REG[kind];if(kind==="orgs")o={...o,chair:orgChair(o)};const head=kind==="contracts"?`${o.type||"Müqavilə"}${o.no?" № "+o.no:""}`:kind==="events"?(o.title||"Tədbir"):(o.name||"İlk təşkilat");
+function docRecView(kind,o){const C=REG[kind];if(kind==="orgs")o={...o,chair:orgChair(o)};const head=kind==="contracts"?`${o.type||"Müqavilə"}${o.no?" № "+o.no:""}`:kind==="acts"?`${o.type||"Akt"}${o.no?" № "+o.no:""}`:kind==="events"?(o.title||"Tədbir"):(o.name||"İlk təşkilat");
   const skip={type:1,no:1,keys:1,title:kind==="events",name:kind==="orgs"};
   const rows=C.fields.filter(([k])=>!skip[k]&&String(o[k]||"").trim()).map(([k,l,t])=>`<div class="doc-s">${esc(l.replace(/\s*\*$/,"").replace(/\s*\(.*\)$/,""))}</div><p class="doc-t">${esc(t==="date"?dmy(o[k]):String(o[k]).trim())}</p>`).join("");
   const st=kind==="contracts"?`<div class="doc-s">Vəziyyəti</div><p class="doc-t">${esc(ctState(o).t)}</p>`:"";
@@ -1354,7 +1768,11 @@ function printDoc(title){document.body.classList.add("docprint");const t=documen
   setTimeout(()=>{window.print();done()},50)}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#docView"))closeDoc()});
 document.addEventListener("click",e=>{const d=e.target.closest("[data-docview]");if(d){e.preventDefault();const[k,id]=d.dataset.docview.split(":");docView(k,id)}});
-document.addEventListener("click",e=>{const t=e.target.closest(".tab,.subtab");if(t){UI.tab=t.dataset.tab;render();window.scrollTo(0,0)}});
+/* yeniləmə 63: başlıqda «⟳ Yenilə» düyməsi (Ctrl+R ilə eyni) */
+try{const row=document.querySelector("header.top .top-row")||document.querySelector("header .top-row")||document.querySelector("header .wrap")||document.querySelector("header");if(row&&!document.getElementById("rlBtn")){const b=document.createElement("button");b.id="rlBtn";b.type="button";b.className="btn noprint";
+  b.title="Yenilə (Ctrl+R) — ekranı yenidən yükləyir, məlumatlar itmir";b.setAttribute("aria-label","Yenilə");b.textContent="⟳";b.style.cssText="margin-left:auto;font-size:19px;line-height:1;padding:7px 12px;flex:none";
+  b.onclick=()=>{if(HAS_API&&window.api.uiReload)window.api.uiReload();else location.reload()};row.append(b)}}catch(e){}
+document.addEventListener("click",e=>{const t=e.target.closest(".tab,.subtab");if(t&&t.dataset.open==="hesabat"){window.api.openHesabat();return}if(t){UI.tab=t.dataset.tab;render();window.scrollTo(0,0)}});
 /* ================= Tədbirlər planı: fayldan yükləmə və xatırlatma (yeniləmə 38) =================
    Word (.docx) və ya Excel faylındakı cədvəl oxunur; «ay» kimi yazılmış vaxt istehsalat təqviminə görə tarixə çevrilir. */
 const EV_MON_RE=new RegExp(`(?<!\\p{L})(${MONTHS.join("|")})`,"gu");
@@ -1488,7 +1906,160 @@ function evAlertDialog(){if($("#licModal")||$(".lic-modal")||!licOk())return;con
   md.querySelectorAll("[data-adone]").forEach(b=>b.onclick=()=>{const e=DB.events.find(x=>x.id===b.dataset.adone);if(!e||!guard())return;e.status="İcra olunub";persist();b.closest("tr").remove();
     if(!md.querySelector("[data-ar]")){shut()}render()})}
 setTimeout(evAlertDialog,1500);
-load();render();
+/* ===== yeniləmə 73: ayrıca link yapışdırma götürüldü — linklər yalnız Vahid Hesabat Formasından (avtomatik) =====*/
+/* ===== yeniləmə 69: «📤 RB formaları» — bütün RB formaları bir yerdə (Hesabatdan köçdü).
+   Maddi yardım və Sosial dəstək qeydləri Hesabatdan «hm_rbq» ilə gəlir (forma xanaları P); göndərilənlər «ht_rbsent» ilə Hesabata qayıdır
+   (Hesabat bağlıdırsa, açılanda yazılır). Gələcəkdə: «Ümumi hesabatlıq reyestri» açılanda ayrı formalar onun içindən işləyəcək (istifadəçi, 23.11). ===== */
+const RBX_FB="https://docs.google.com/forms/d/e/1FAIpQLSeI8XRrdEOpQLm-PLA3dBzxvFDefYX9u2VjK2Es1TI3mWlOlw/viewform?usp=pp_url";
+const lsJ=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v}catch(e){return d}};
+function rbxItems(k){if(k==="out")return outItems();const Q=lsJ("hm_rbq",null);if(!Q||!Array.isArray(Q.items))return null;const S=new Map(lsJ("ht_rbsent",[]).filter(e=>e).map(e=>[e.k+"|"+e.key,e.d]));
+  return Q.items.filter(x=>x.k===k).map(x=>({...x,sent:x.sent||S.get(k+"|"+x.key)||""}))}
+function rbxMark(k,key){if(k==="out"){const m=DB.mem.find(x=>x.id===key);if(m){m.rbOut=todayISO();memVer++;persist()}return}const done=+(localStorage.getItem("hm_rbsent_done")||0),L=lsJ("ht_rbsent",[]).filter(e=>e&&e.ts>done);L.push({k,key,d:todayISO(),ts:Date.now()});try{localStorage.setItem("ht_rbsent",JSON.stringify(L))}catch(e){}}
+const rbxUnsent=()=>{let n=letAll().filter(x=>!x.gfSent).length;for(const k of["aid","sd","out"])n+=(rbxItems(k)||[]).filter(x=>!x.sent).length;return n};
+/* ---- yeniləmə 75: İşdən azad edilmiş üzvlər → RB forması. Cari ildə xaric olunanlar (outDate). Göndəriləndə m.rbOut = tarix ---- */
+const outYearOf=()=>String(new Date().getFullYear());
+/* 25.11 istifadəçi: xaric tarixi olmayanlar da göndərilsin (tarix formada əl ilə yazılır) */
+const outList=()=>DB.mem.filter(m=>m.out&&(!m.outDate||String(m.outDate).slice(0,4)===outYearOf()));
+const outNoDate=()=>DB.mem.filter(m=>m.out&&!m.outDate).length;
+const OUT_EM=["68.2 a","68.2 b","68.2 c","68.2 ç","68.2 d","68.2 e","69.3","69.3 -1","69.6","70.a","70.b","70.c","70.ç","70.d","70.e","73.1","73.2","74.1 a","74.1 b","74.1 c","74.1 ç","74.1 d","74.1 e","74.1 ə","74.1 f","75.2 b","75.2 c","75.2 ç","75.2 d"];
+/* ƏM bəndi: yalnız mətndən birmənalı tanınanda (məs. «maddə 70, «b» bəndi» → 70.b); qalanını istifadəçi formada seçir */
+function outEm(b){const t=lc(b);if(!t)return"";const dir=OUT_EM.slice().sort((x,y)=>y.length-x.length).find(o=>t.replace(/\s+/g," ").includes(o));if(dir)return dir;const m=t.match(/(?:maddə\s*)?(6[89]|7[0-5])(?:[.\s]*(\d))?\b[^«a-zəçğıöşü]*(?:«\s*([a-zəçğıöşü])\s*»|\b([a-zəçğıöşü])\s*bənd)?/);if(!m)return"";
+  const n=m[1],sub=m[2],L=m[3]||m[4]||"";const C=[];
+  if(n==="70"&&L)C.push("70."+L);if(sub&&L)C.push(`${n}.${sub} ${L}`);if(sub&&!L)C.push(`${n}.${sub}`);
+  const f=C.find(c=>OUT_EM.includes(c));return f||""}
+function outWhy(b){const t=lc(b);if(!t)return"";if(/ixtisar|ştat/.test(t))return"işçilərin sayı və ya ştatları ixtisar edildikdə";if(/müddət/.test(t)||/maddə 73\b/.test(t))return"əmək müqaviləsinin müddətinin qurtarması;";
+  if(/yaş həddi/.test(t))return"İşçi çalışmanın yaş həddinə çatdıqda";if(/maddə 69\b|işçinin təşəbbüsü|öz ərizəsi ilə \(|öz ərizəsi\)/.test(t))return"İşçi tərəfindən";if(/maddə 70\b|işəgötürənin təşəbbüsü/.test(t))return"İşəgötürən tərəfindən";
+  if(/vəfat|üzvlüyündən|pensiya/.test(t))return"Digər";return""}
+function outEdu(e){const t=lc(e);if(!t)return"";if(/doktor/.test(t))return"Doktorantura";if(/magistr/.test(t))return"Magistr";if(/bakalavr/.test(t))return"Bakalavr";
+  const l=eduLevel(e);return l==="Ali"?"Ali":l==="Orta ixtisas"?"Orta ixtisas":l==="Ümumi orta"?"Orta":l==="Qeyd olunmayıb"?"":"Digər"}
+const outYN=v=>v==="Bəli"||v==="Xeyr"?v:"";
+function outItems(){return outList().map(m=>{const g=String(m.gender||"").toLocaleLowerCase("az"),work=orgName(m)!=="Digər"?orgName(m):normName(String(m.unit||"").split(/[,\n]/)[0]);
+  const P=[[1485710170,""],[2106465526,"Bəli"],[1074532478,m.name],[569713268,/^q/.test(g)?"Qadın":/^k/.test(g)?"Kişi":""],[820653553,m.birth||""],[943420655,outEdu(m.edu)],
+    [1857317640,work],[2977097,m.pos||""],[1217131807,m.outDate||""],[1077147940,outEm(m.outBasis)],[1854375669,outWhy(m.outBasis)],
+    [360181523,outYN(m.dis)],[1670277439,outYN(m.shehid)],[808841329,outYN(m.vet)],[952171479,outYN(m.poor)],[1539225008,outYN(m.war)],[773772041,outYN(m.aid)],[651370814,outYN(m.pens)]];
+  const lack=[];if(!m.outDate)lack.push("xaric tarixi");if(!m.birth)lack.push("doğum tarixi");if(!work)lack.push("iş yeri");if(!m.pos)lack.push("vəzifə");
+  return{key:m.id,label:m.name,date:m.outDate,P,miss:[],lack,sent:m.rbOut||""}})}
+/* komitə / iqtisadi rayon / rayon / cavabdeh şəxs həmişə buradakı ayarlardan */
+const RBX_OVR={out:{1485710170:"kom"},aid:{1939611843:"kom"},sd:{787747936:"kom",332334897:"iqt",2113315567:"ray",1272960173:"resp"}};
+function rbxUrl(k,P){const g=gfCfg(),o=gfxGet(k),map=o&&o.map,p=new URLSearchParams();p.set("usp","pp_url");
+  for(let[e,v]of P||[]){const ov=RBX_OVR[k][e];if(ov&&g[ov])v=g[ov];if(v===""||v==null)continue;if(map){e=map[e];if(!e)continue}p.append("entry."+e,String(v))}
+  return`https://docs.google.com/forms/d/${gfxId(k)}/viewform?${p}`}
+function ghUrl(pairs){const o=gfxGet("gh"),map=o&&o.map;if(!map)return null;const p=new URLSearchParams();p.set("usp","pp_url");
+  for(const[k,v]of pairs){const e=map[k];if(!e||v===""||v==null)continue;p.append("entry."+e,String(v))}
+  return`https://docs.google.com/forms/d/${gfxId("gh")}/viewform?${p}`}
+function hesGo(pg){try{localStorage.setItem("hm_go",pg+"|"+Date.now())}catch(e){}if(HAS_API&&window.api.openHesabat)window.api.openHesabat();else toast("Hesabat yalnız kompüter proqramında açılır")}
+/* Maddi yardım / Sosial dəstək növbəsi */
+const XQ={on:false,k:"",keys:[],i:0,done:0,skip:[],busy:false,closed:false};
+const XQ_T={aid:"Maddi yardım",sd:"Sosial dəstək",out:"İşdən azad olunanlar"};
+const xqCur=()=>XQ.on?(rbxItems(XQ.k)||[]).find(x=>x.key===XQ.keys[XQ.i])||null:null;
+function xqStart(k){if(!guard())return;if(!gfCfg().kom){toast("Əvvəlcə «RB forma ayarları»nda rayon komitəsini seçin");gfAyarOpen();return}
+  if(RQ.on)rqEnd(false);const L=(rbxItems(k)||[]).filter(x=>!x.sent);if(!L.length){toast("RB-yə göndəriləcək qeyd yoxdur");return}
+  Object.assign(XQ,{on:true,k,keys:L.map(x=>x.key),i:0,done:0,skip:[],busy:false,closed:false});xqOpen()}
+function xqOpen(){XQ.busy=false;XQ.closed=false;
+  while(XQ.i<XQ.keys.length){const x=xqCur();if(!x||x.sent){XQ.i++;continue}
+    if(x.miss&&x.miss.length){XQ.skip.push(`${x.label} (${x.miss.join(", ")})`);XQ.i++;continue}
+    gfOpenUrl(rbxUrl(XQ.k,x.P));render();return}
+  xqEnd(true)}
+function xqSent(){const x=xqCur();if(!x||XQ.busy)return;XQ.busy=true;rbxMark(XQ.k,x.key);XQ.done++;XQ.i++;
+  const more=XQ.keys.slice(XQ.i).some(k=>{const z=(rbxItems(XQ.k)||[]).find(y=>y.key===k);return z&&!z.sent&&!(z.miss&&z.miss.length)});
+  if(more){toast("✓ Göndərildi — növbəti açılır…");render();setTimeout(()=>{if(XQ.on)xqOpen()},1300)}else xqEnd(true)}
+function xqEnd(fin){if(!XQ.on)return;XQ.on=false;XQ.busy=false;
+  const m=fin?`RB növbəsi (${XQ_T[XQ.k]}) bitdi: ${XQ.done} göndərildi`+(XQ.skip.length?`. Ötürüldü (məlumat çatmır): ${XQ.skip.join("; ")}`:""):`RB növbəsi dayandırıldı (${XQ.done} göndərildi)`;
+  render();toast(m);if(fin&&XQ.skip.length)setTimeout(()=>alert(m),400);
+  if(HAS_FW()&&window.api.formWinClose)setTimeout(()=>{if(!XQ.on&&!RQ.on)window.api.formWinClose()},fin?2500:0)}
+function xqBarHTML(){if(!XQ.on)return"";const x=xqCur(),tot=XQ.keys.length;
+  return`<div class="gf-bar ask" style="margin:6px 0"><b>RB növbəsi (${XQ_T[XQ.k]}): ${Math.min(XQ.i+1,tot)} / ${tot}</b>${x?` — ${esc(x.label)}`:""} <span class="mut">(göndərildi: ${XQ.done})</span>
+    <div class="mut" style="margin-top:4px">${HAS_FW()?"Formada sonda «Göndər / Отправить» basın — özü «RB ✓» olacaq və növbəti həmin pəncərədə açılacaq. Pəncərəni bağlamaq növbəni dayandırır.":"Brauzerdə formanı göndərin, sonra burada «Göndərdim → növbəti» basın."}</div>
+    <div class="form-actions" style="margin-top:8px"><button class="btn primary" type="button" id="xqSent">Göndərdim → növbəti</button><button class="btn" type="button" id="xqRe">Formanı yenidən aç</button><button class="btn" type="button" id="xqSkip">Atla</button><button class="btn ghost" type="button" id="xqStop">Dayandır</button></div></div>`}
+/* vəziyyət nişanları */
+const RBX_ST={open:["açıqdır","#2e7d32","#e8f5e9"],closed:["bağlıdır","#8a5300","#fff4e5"],login:["giriş tələb edir","#b3261e","#fdecea"],net:["yoxlanmadı (internet)","#555","#eee"]};
+let rbxBusy=false;
+const rbxSt=k=>{const S=lsJ("ht_gfstat",null);return S&&S.f&&S.f[k]?S.f[k].st:""};
+function rbxChip(k){const st=rbxSt(k);const c=RBX_ST[st];if(!c)return`<span class="st" style="background:#eee;color:#555;padding:2px 8px;border-radius:10px;font-size:12px">${rbxBusy?"yoxlanır…":"yoxlanmayıb"}</span>`;
+  return`<span style="background:${c[2]};color:${c[1]};padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap">${c[0]}</span>`}
+async function rbxCheck(){if(rbxBusy||!HAS_API||!window.api.formRead)return;rbxBusy=true;if(UI.tab==="rbf")render();try{await gfStatCheck()}finally{rbxBusy=false;if(UI.tab==="rbf")render()}}
+function rbfHTML(){const g=gfCfg(),S=lsJ("ht_gfstat",null),A=rbxItems("aid"),D=rbxItems("sd");
+  const lU=letAll().filter(x=>!x.gfSent).length,bU=DB.bodies.reduce((a,b)=>a+b.people.filter(p=>!p.rbSent).length,0);
+  const aU=A?A.filter(x=>!x.sent).length:0,dU=D?D.filter(x=>!x.sent).length:0,dM=D?D.filter(x=>!x.sent&&x.miss&&x.miss.length).length:0;
+  const go=(k,n,fn)=>{if((k==="let"&&RQ.on)||(XQ.on&&XQ.k===k))return`<span class="mut">növbə gedir…</span>`;if(!n)return`<span style="color:#2e7d32">hamısı göndərilib ✓</span>`;
+    const st=rbxSt(k);if(st==="closed")return`<button class="btn sm" type="button" disabled title="Forma bağlıdır">▶ Göndər (${n})</button> <button class="btn ghost sm" type="button" data-rbx-go="${k}" title="Forma bağlı görünür — yenə də açmağa cəhd et">yenə də aç</button>`;
+    return`<button class="btn primary sm" type="button" data-rbx-go="${k}" title="Göndərilməmiş qeydlər bir-birinin ardınca açılır">▶ Göndər (${n})</button>`};
+  const noHes=`<span class="mut">məlumat Hesabatdan gəlir — Hesabatı bir dəfə açın</span>`;
+  const row=(n,t,chip,info,act)=>`<tr><td class="num">${n}</td><td><b>${t}</b></td><td>${chip}</td><td style="font-size:13px">${info}</td><td style="text-align:right;white-space:nowrap">${act}</td></tr>`;
+  const dash=`<span class="mut">—</span>`;
+  const login=["aid","sd","let"].some(k=>rbxSt(k)==="login")?`<div class="gf-bar" style="display:block;margin:8px 0">«Giriş tələb edir» — RB formanı yalnız icazəli Google hesablarına açıb. Öz gmail-inizi icazəli siyahıya əlavə etmələrini RB-dən xahiş edin; sonra «RB forması» pəncərəsində həmin hesabla bir dəfə daxil olun (giriş yadda qalır).</div>`:"";
+  const fx=gfxGet("aid")||gfxGet("sd")||gfxGet("let");
+  const setOk=!!(g.kom&&g.iqt&&g.ray&&g.resp);
+  return`<div class="card"><h2 style="margin:0 0 4px">📤 RB formaları — hamısı bir yerdə</h2>
+    <p class="mut" style="margin:0 0 6px;font-size:13px">Qeydlər proqramın «RB forması» pəncərəsində doldurulmuş, bir-birinin ardınca açılır; «Göndər»dən sonra özü «RB ✓» olur.
+      Formaların vəziyyəti: ${S?`yoxlanıb ${(d=>`${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`)(new Date(S.at))}`:"hələ yoxlanmayıb"}
+      <button class="btn sm" type="button" id="rbxChk"${rbxBusy?" disabled":""}>${rbxBusy?"Yoxlanır…":"⟳ Vəziyyəti yoxla"}</button></p>
+    ${xqBarHTML()}${RQ.on?rqBarHTML():""}${login}
+    <div class="tbl-wrap"><table class="reg"><thead><tr><th class="num">№</th><th>Hesabat</th><th>Forma</th><th>Qeydlər</th><th></th></tr></thead><tbody>
+    ${row(1,"Təlim, kurs, seminarlarda iştirak",dash,"proqramda hələ yoxdur","")}
+    ${row(2,"Sosial Dəstək reyestri",rbxChip("sd"),D?`${D.length} tədbir · göndərilməyib: <b>${dU}</b>${dM?` · <span style="color:#b3261e">şəxs sayı yoxdur: ${dM}</span>`:""}`:noHes,
+      `${dM?`<button class="btn sm" type="button" id="rbxSdFix" title="Hesabatda açılır">✎ Şəxs sayını yaz (${dM})</button> `:""}${D?go("sd",dU):""} <button class="btn sm" type="button" data-rbx-hes="sd">Siyahı</button>`)}
+    ${row(3,"Ümumi hesabatlıq reyestri",rbxChip("gh"),`komitə + «tanış oldum» + dəyişiklik cavabı · ${DB.ghSent?`<span style="color:#2e7d32">RB ✓ ${dmy(DB.ghSent)}</span>`:"göndərilməyib"}`,
+      `<button class="btn primary sm" type="button" id="rbxGhNo" title="Komitə, «tanış oldum — Bəli», «dəyişiklik — Xeyr» əvvəlcədən seçilir">▶ Dəyişiklik yoxdur</button> <button class="btn sm" type="button" id="rbxGhYes" title="Komitə, «tanış oldum — Bəli», «dəyişiklik — Bəli» seçilir; izahı formada yazırsınız">Dəyişiklik var</button> <button class="btn ghost sm" type="button" id="rbxGhDone" title="Formada «Göndər» basdıqdan sonra">✓ Göndərdim</button>`)}
+    ${(()=>{const O=outItems(),oU=O.filter(x=>!x.sent).length,oL=O.filter(x=>!x.sent&&x.lack.length).length,nd=outNoDate();
+      return row(4,"İşdən azad edilmiş Hİ üzvlərinin reyestri",rbxChip("out"),`xaric olunan (${outYearOf()} və tarixsiz): ${O.length} nəfər · göndərilməyib: <b>${oU}</b>${oL?` · <span style="color:#8a5300" title="Formada əl ilə yazılacaq">məlumatı natamam: ${oL}</span>`:""}${nd?` · <span class="mut" title="Xaric tarixi yazılmayıb — formada əl ilə yazın (və ya Üzvlər kartında)">tarixi yoxdur: ${nd}</span>`:""}`,
+        `${go("out",oU)} <button class="btn sm" type="button" id="rbxOutNo" title="Bu il heç kim işdən azad olunmayıbsa">«Xeyr» cavabı</button> <button class="btn sm" type="button" id="rbxOutList">Siyahı</button>`)})()}
+    ${row(5,"Təşkilat və Vətəndaş müraciətləri",rbxChip("let"),`${letAll().length} sənəd · göndərilməyib: <b>${lU}</b>`,`${go("let",lU)} <button class="btn sm" type="button" id="rbxLetNo" title="Hesabat dövründə heç bir sənəd daxil olmayıbsa">«Xeyr» cavabı</button>`)}
+    ${row(6,"Maddi yardım hesabatı",rbxChip("aid"),A?`${A.length} nəfər · göndərilməyib: <b>${aU}</b>`:noHes,`${A?go("aid",aU):""} <button class="btn sm" type="button" data-rbx-hes="aid">Siyahı</button>`)}
+    ${row("+","Seçkili Orqanların Reyestri",rbxChip("rb"),`göndərilməyib: <b>${bU}</b> nəfər`,`<button class="btn sm" type="button" id="rbxBodies" title="Komitə/komissiyanı açın → «RB formasında»">Komitə və komissiyalar</button>`)}
+    </tbody></table></div>
+    <div style="margin-top:10px;font-size:13px"><b>Digər formalar:</b> MİHİ — Vahid Hesabat Forması ${rbxChip("vahid")} <button class="btn sm" type="button" id="rbxVahid">Formanı aç</button>
+      · Facebook (fəaliyyət) forması <button class="btn sm" type="button" id="rbxFb">Formanı aç</button></div></div>
+  <div class="card"><details class="gf" id="gfAyar"${setOk?"":" open"}><summary><b>RB forma ayarları</b> — komitə, iqtisadi rayon, rayon, cavabdeh şəxs ${setOk?`<span style="color:#2e7d32">✓</span>`:`<span style="color:#b3261e">(doldurun)</span>`}</summary>
+      <div class="fld"><label for="g-kom">Rayon / şəhər komitəsi</label><select id="g-kom">${gopt(GFO.KOM,g.kom)}</select></div>
+      <div class="row2"><div class="fld"><label for="g-iqt">İqtisadi rayon</label><select id="g-iqt">${gopt(GFO.IQT,g.iqt)}</select></div>
+        <div class="fld"><label for="g-ray">Rayon / şəhər</label><select id="g-ray">${gopt(GFO.RAY,g.ray)}</select></div></div>
+      <div class="fld"><label for="g-resp">Cavabdeh şəxs / icraçı (A.S.A.)</label><input id="g-resp" value="${esc(g.resp)}"></div>
+      <div class="form-actions"><button class="btn primary" type="button" id="gSave">Yadda saxla</button></div></details>
+    <details class="gf" id="gfxBox"${GXS.open?" open":""} style="margin-top:10px"><summary><b>Formaların linkləri</b> — Vahid Hesabat Formasından avtomatik götürülür ${GXV.at?`<span class="mut">(son yoxlama ${dmy(GXV.at)})</span>`:""}</summary>${gxVahidHTML()}</details></div>`}
+function bindRbf(){const S=lsJ("ht_gfstat",null);if(HAS_API&&window.api.formRead&&!rbxBusy&&(!S||Date.now()-Date.parse(S.at)>3600e3))setTimeout(rbxCheck,50);
+  /* yeniləmə 73: Vahid formadan linklər 6 saatda bir özü yoxlanır */
+  try{const T=+(localStorage.getItem("ht_gxauto")||0);if(HAS_API&&window.api.formRead&&!GXV.busy&&Date.now()-T>6*3600e3){localStorage.setItem("ht_gxauto",String(Date.now()));setTimeout(()=>gxVahidCheck(true),400)}}catch(e){}
+  const ghGo=v=>{if(!guard())return;if(!gfCfg().kom){toast("Əvvəlcə «RB forma ayarları»nda rayon komitəsini seçin");return}
+    const u=ghUrl([[9100001,gfCfg().kom],[9100002,"Bəli"],[9100003,v]]);
+    if(!u){toast("Əvvəlcə «Linkləri yoxla» basın — formanın xanaları tanınsın");gfOpenUrl(`https://docs.google.com/forms/d/${gfxId("gh")}/viewform`);return}
+    gfOpenUrl(u)};
+  $("#rbxGhNo")?.addEventListener("click",()=>ghGo("Xeyr"));$("#rbxGhYes")?.addEventListener("click",()=>ghGo("Bəli"));
+  $("#rbxGhDone")?.addEventListener("click",()=>{DB.ghSent=todayISO();commit("«Ümumi hesabatlıq reyestri» RB-yə göndərilib kimi qeyd olundu")});
+  $("#rbxChk")?.addEventListener("click",rbxCheck);
+  $("#rbxOutNo")?.addEventListener("click",()=>{if(!gfCfg().kom){toast("Əvvəlcə «RB forma ayarları»nda rayon komitəsini seçin");return}
+    if(outList().length&&!confirm(`Bu il ${outList().length} nəfər xaric olunub. Yenə də «Xeyr» cavabı ilə açılsın?`))return;gfOpenUrl(rbxUrl("out",[[1485710170,""],[2106465526,"Xeyr"]]))});
+  $("#rbxOutList")?.addEventListener("click",()=>{UI.tab="mem";if(UI.mem)UI.mem.view="out";render();window.scrollTo(0,0)});
+  $$("[data-rbx-go]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.rbxGo;if(k==="let"){if(XQ.on)xqEnd(false);LS.st="";LS.q="";rqStart()}else xqStart(k)}));
+  $$("[data-rbx-hes]").forEach(b=>b.addEventListener("click",()=>hesGo(b.dataset.rbxHes)));
+  $("#rbxSdFix")?.addEventListener("click",()=>hesGo("sdfix"));
+  $("#rbxBodies")?.addEventListener("click",()=>{UI.tab="bodies";render();window.scrollTo(0,0)});
+  $("#rbxVahid")?.addEventListener("click",()=>gfOpenUrl(gxVahid().replace(/\?.*$/,"")+"?usp=pp_url"));
+  $("#rbxFb")?.addEventListener("click",()=>gfOpenUrl(RBX_FB));
+  $("#rbxLetNo")?.addEventListener("click",()=>{const d=new Date(),m0=new Date(d.getFullYear(),d.getMonth()-1,1),iso=`${m0.getFullYear()}-${String(m0.getMonth()+1).padStart(2,"0")}-01`;
+    if(letAll().some(x=>(x.date||"")>=iso)&&!confirm("Bu və keçən ay qeydə alınmış sənədlər var. Yenə də «Xeyr» cavabı ilə açılsın?"))return;
+    gfOpenUrl(gfLink([[1261436718,gfCfg().kom],[541207369,"Xeyr"]]))});
+  $("#xqSent")?.addEventListener("click",xqSent);$("#xqRe")?.addEventListener("click",xqOpen);$("#xqSkip")?.addEventListener("click",()=>{XQ.i++;xqOpen()});$("#xqStop")?.addEventListener("click",()=>xqEnd(false));
+  $("#rqSent")?.addEventListener("click",rqSent);$("#rqRe")?.addEventListener("click",()=>{RQ.i=Math.min(RQ.i,RQ.ids.length);rqOpen()});
+  $("#rqSkip")?.addEventListener("click",()=>{RQ.i++;rqOpen()});$("#rqStop")?.addEventListener("click",()=>rqEnd(false));
+  gfxBind();$("#gSave").onclick=()=>{DB.gf={kom:$("#g-kom").value,iqt:$("#g-iqt").value,ray:$("#g-ray").value,resp:normName($("#g-resp").value)};commit("RB forma ayarları yadda saxlandı")}}
+window.addEventListener("storage",e=>{if((e.key==="hm_rbq"||e.key==="ht_gfstat")&&UI.tab==="rbf"&&!XQ.on&&!RQ.on)render()});
+/* ---- yeniləmə 68: RB formalarının vəziyyəti (açıq / bağlı / giriş tələb edir) — Hesabatın «RB hesabat formaları» mərkəzi üçün.
+   Hesabat localStorage «ht_gfstat_req» yazır → burada yoxlanır (formRead yalnız əsas pəncərədədir) → nəticə «ht_gfstat». EXE lazım deyil. */
+let gfStatBusy=false;
+async function gfStatCheck(){if(gfStatBusy||!HAS_API||!window.api.formRead)return;gfStatBusy=true;
+  const U={vahid:gxVahid(),let:`https://docs.google.com/forms/d/${gfxId("let")}/viewform`,aid:`https://docs.google.com/forms/d/${gfxId("aid")}/viewform`,
+    sd:`https://docs.google.com/forms/d/${gfxId("sd")}/viewform`,gh:`https://docs.google.com/forms/d/${gfxId("gh")}/viewform`,out:`https://docs.google.com/forms/d/${gfxId("out")}/viewform`,rb:(DB.rbForm&&DB.rbForm.url)||RB_FORM},f={};
+  try{for(const k of Object.keys(U)){const r=await window.api.formRead(U[k]).catch(()=>({ok:false,reason:"net"}));let st;
+      if(r&&r.ok){let d=null;try{d=JSON.parse(r.data)}catch(e){}st=gxItems(d).length||k==="vahid"&&gxLinks(d).length?"open":"closed"}
+      else st=!r?"net":r.reason==="login"?"login":r.reason==="net"?"net":"closed";
+      f[k]={st}}
+    localStorage.setItem("ht_gfstat",JSON.stringify({at:new Date().toISOString(),f}))}catch(e){}
+  finally{gfStatBusy=false}}
+window.addEventListener("storage",e=>{if(e.key==="ht_gfstat_req"&&e.newValue)gfStatCheck()});
+load();letMigrate46();letMigrate46b();if(letAidSync())persist();else letBridgeOut();letSyncMsg="";render();
+/* Hesabat pəncərəsindən qayıdanda maddi yardımlar ərizələrə köçürülür */
+window.addEventListener("focus",()=>{try{letSyncNow()}catch(e){}});
 /* yeniləmə hazır olanda zolaq göstərilir; düymə ilə proqram bağlanmadan yenilənir (yadda saxlanmamış forma itə bilər) */
 if(HAS_API&&window.api.onUiUpdated)window.api.onUiUpdated(v=>{let b=$("#updBar");if(!b){b=document.createElement("div");b.id="updBar";b.className="upd-bar";b.style.cssText="position:sticky;top:0;z-index:70;background:#B45309;color:#fff;border-bottom:0;padding:10px 14px;font-size:15px;font-weight:600;box-shadow:0 3px 12px rgba(0,0,0,.3)";document.body.prepend(b)}
   b.innerHTML=`Proqramın yeni versiyası hazırdır. Formada yazdıqlarınızı yadda saxlayın və <button class="btn" type="button" id="updGo" style="background:#fff;color:#B45309;border-color:#fff;font-weight:700">Yenilə</button>`;$("#updGo").onclick=()=>window.api.uiReload()});

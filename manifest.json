@@ -1,22 +1,22 @@
 {
  "product": "hik-teskilat",
- "ui": 38,
- "minMain": 1,
+ "ui": 75,
+ "minMain": 5,
  "files": [
   {
    "path": "index.html",
-   "size": 33485,
-   "sha256": "a20048ebb92188145d5f2d47774ae0bb0b75d3cdc7ee0d59c21d10f65654c793"
+   "size": 33862,
+   "sha256": "fa427e5acd46e0311f7da7f300a615d332a607f52fb0427a7d6cc5f108070b6c"
   },
   {
    "path": "app.js",
-   "size": 214081,
-   "sha256": "1aa33a0d2a6f8df1a53a1f310694ebecde7d0e5c3b3656ce200f4b2462e651c6"
+   "size": 311171,
+   "sha256": "ce34f502400826c8c48b0a1e3b751af16d6622a067c08d93b85743dcf9ed5ec5"
   },
   {
    "path": "autofill.js",
-   "size": 18567,
-   "sha256": "c8685837a6ad4caabb0eb95dc40e21e7468a554499dd12447d35d24ac79ded2e"
+   "size": 26785,
+   "sha256": "c95862a077716a3280832863e0c185be8ebcd919648e5abd8e2b29c006538894"
   },
   {
    "path": "icon.png",

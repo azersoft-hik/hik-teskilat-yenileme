@@ -1,5 +1,5 @@
 <!doctype html><html data-theme="light" lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HİK-təşkilat</title>
+<title>MİHİ RK-idarəetmə</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; img-src 'self' data:">
 <style>
 :root{
@@ -112,14 +112,16 @@ table.reg tr.out td{color:var(--muted)}
   body.printing .print-target .reg-tools,body.printing .print-target #aCopyBox,body.printing .print-target .form-actions{display:none!important}
   body.printing .print-target>p.mut,body.printing .print-target>.hint{display:none!important}
   body.printing .print-target .tbl-wrap{overflow:visible}
-  body.printing .print-target table{font-size:12px}
+  body.printing .print-target table{font-size:13.5px}
+  body.printing .print-target{font-size:14px}
+  body.printing .print-target :is(td,th){padding:4px 6px}
   body.printing .print-target tr{break-inside:avoid}
   body.printing .print-target thead{display:table-header-group}
   body.printing .print-target tr.sel{background:none}
   body.printing .print-target input{border:0;padding:0;background:none}
   body.printing .print-head{display:block;margin-bottom:10px;font-size:13px;color:var(--muted)}
   body.printing .print-head b{color:var(--ink);font-size:14px}
-  @page{size:A4;margin:12mm}
+  @page{size:A4;margin:7mm 6mm} /* yeniləmə 50: kənar boşluqlar azaldıldı, yazı böyüdüldü — vərəq daha dolu */
 }
 
 
@@ -344,7 +346,7 @@ details.gf[open]{padding-bottom:14px;display:grid;gap:14px}
 </style></head><body>
 <header class="top"><div class="wrap">
   <div class="top-row"><img class="mark logo" src="logo.png" alt="">
-    <div class="titles"><h1>Təşkilati iş</h1><div class="org" id="hdrOrg"></div></div></div>
+    <div class="titles"><h1>MİHİ RK-idarəetmə</h1><div class="org" id="hdrOrg"></div></div></div>
   <nav class="tabs" id="tabs" role="tablist"></nav></div></header>
 <main class="wrap"><div id="view"></div></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -353,5 +355,5 @@ details.gf[open]{padding-bottom:14px;display:grid;gap:14px}
 <script src="pdf.min.js"></script>
 <script src="pdf.worker.min.js"></script>
 <script src="autofill.js"></script>
-<script src="app.js"></script>
+<script>/* app.js hər açılışda yenidən oxunur (köhnə tərtib olunmuş nüsxə yaddaşdan götürülməsin) */document.write('<script src="app.js?t='+Date.now()+'"><\/script>')</script>
 </body></html>
