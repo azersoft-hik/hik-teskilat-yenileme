@@ -1,5 +1,5 @@
 "use strict";
-const UI_VER=79; /* ekran hissəsinin versiyası — hər yeniləmədə artırılır */
+const UI_VER=80; /* ekran hissəsinin versiyası — hər yeniləmədə artırılır */
 /* ================= MİHİ RK-idarəetmə — Həmkarlar İttifaqı rayon komitəsinin təşkilati işi ================= */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1638,7 +1638,9 @@ function settingsHTML(){const bi=HAS_API?window.api.backupInfo():null;
     <button class="btn primary" id="allExp">Hamısını Excel-ə çıxar</button></section>
   ${HAS_API?`<section class="card"><h2>Ehtiyat nüsxə</h2><p class="hint">Məlumatlar: <code>${esc(window.api.dataPath())}</code>. Hər gün avtomatik nüsxə saxlanılır. Fləş və ya OneDrive qovluğu seçsəniz, proqram bağlananda məlumatlar və bütün fayllar ora da köçürülür.</p>
     <p>${bi.dir?`Qovluq: <b>${esc(bi.dir)}</b>${bi.exists?"":' <span class="st rej">tapılmadı</span>'}${bi.last?` · son nüsxə: ${dmy(bi.last.slice(0,10))}`:""}`:'<span class="mut">Xarici qovluq seçilməyib.</span>'}</p>
-    <div class="form-actions"><button class="btn" id="bkChoose">${bi.dir?"Qovluğu dəyiş":"Qovluq seç"}</button>${bi.dir?`<button class="btn" id="bkNow">İndi nüsxə çıxar</button><button class="btn ghost" id="bkClear">Ləğv et</button>`:""}<button class="btn ghost" id="bkOpen">Nüsxələrə bax</button><button class="btn ghost" id="fDir">Fayllar qovluğu</button><button class="btn ghost" id="restore">Nüsxədən bərpa et…</button><button class="btn ghost" id="bkJson" title="Telefona köçürmək üçün">Ehtiyat nüsxə çıxar (.json)</button></div></section>`:`<section class="card"><h2>Məlumatlar (telefon)</h2>
+    <div class="form-actions"><button class="btn" id="bkChoose">${bi.dir?"Qovluğu dəyiş":"Qovluq seç"}</button>${bi.dir?`<button class="btn" id="bkNow">İndi nüsxə çıxar</button><button class="btn ghost" id="bkClear">Ləğv et</button>`:""}<button class="btn ghost" id="bkOpen">Nüsxələrə bax</button><button class="btn ghost" id="fDir">Fayllar qovluğu</button><button class="btn ghost" id="restore">Nüsxədən bərpa et…</button><button class="btn ghost" id="bkJson" title="Telefona köçürmək üçün">Ehtiyat nüsxə çıxar (.json)</button></div>${window.api.syncGet?(()=>{const sg=window.api.syncGet();return`<div style="margin-top:12px;padding:10px 12px;border:1px dashed var(--line);border-radius:8px">
+      <label style="display:flex;gap:8px;align-items:center;font-weight:600;cursor:pointer"><input type="checkbox" id="bkSync"${sg.on?" checked":""}${bi.dir?"":" disabled"}> İki kompüterdə işləyirəm (məs. iş və ev)</label>
+      <p class="hint" style="margin:6px 0 0">Proqram bağlananda məlumat yuxarıdakı qovluğa (Google Drive) yazılır. O biri kompüterdə proqram açılanda daha yeni məlumat varsa, soruşur: «Götürülsün?» — məlumat da, əlavə fayllar da gəlir. Hər iki kompüterdə <b>eyni Drive qovluğu</b> seçilməli və bu işarə qoyulmalıdır; «Hesabat»da da ehtiyat qovluğu seçilməlidir. Bu kompüter: <b>${esc(sg.host||"")}</b>${sg.at?` · son sinxron: ${(()=>{try{const t=new Date(sg.at),p=n=>String(n).padStart(2,"0");return`${p(t.getDate())}.${p(t.getMonth()+1)}.${t.getFullYear()} ${p(t.getHours())}:${p(t.getMinutes())}`}catch(e){return""}})()}`:""}${sg.from?` · son götürülən: ${esc(sg.from)}`:""}${bi.dir?"":" · <b>Əvvəlcə qovluq seçin.</b>"}</p></div>`})():""}</section>`:`<section class="card"><h2>Məlumatlar (telefon)</h2>
     <p class="hint">Məlumatlar yalnız bu telefonun brauzerində saxlanılır. Kompüterdəki məlumatları köçürmək üçün: kompüterdə <b>Parametrlər → Ehtiyat nüsxə → «Ehtiyat nüsxə çıxar (.json)»</b>, alınan <b>HT_ehtiyat_….json</b> faylını telefona göndərin (Telegram, WhatsApp, e-poçt) və aşağıdan yükləyin.</p>
     <div class="form-actions"><button class="btn primary" type="button" id="wbIn">Ehtiyat nüsxəni yüklə (.json)</button><input type="file" id="wbFile" accept=".json,application/json" hidden></div>
     <div id="wbAsk" class="notice" hidden style="margin-top:12px"></div></section>`}
@@ -1666,6 +1668,7 @@ function bindSettings(){
   $("#bkChoose").onclick=async()=>after(await window.api.chooseBackupDir());
   $("#bkNow")?.addEventListener("click",async()=>after(await window.api.backupNow()));
   $("#bkClear")?.addEventListener("click",async()=>{await window.api.clearBackupDir();render()});
+  $("#bkSync")?.addEventListener("change",async e=>{const r=await window.api.syncSet(e.target.checked),on=r&&typeof r==="object"?r.on:!!r;toast(on?(r&&r.pulled?"Sinxron açıldı — o biri kompüterin məlumatı götürüldü":"Sinxron açıldı — proqram bağlananda məlumat Drive-a yazılacaq"):"Sinxron söndürüldü");if(!(r&&r.pulled))render()});
   $("#bkOpen").onclick=()=>window.api.openBackupDir();$("#fDir").onclick=()=>window.api.filesDir();
   $("#restore").onclick=async()=>{const t=await window.api.openFile();if(!t)return;let d;try{d=JSON.parse(t)}catch(e){toast("Fayl oxunmadı");return}
     if(!d||!Array.isArray(d.mem)){toast("Bu MİHİ RK-idarəetmə nüsxəsi deyil");return}
