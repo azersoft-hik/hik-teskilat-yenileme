@@ -1,5 +1,5 @@
 "use strict";
-const UI_VER=80; /* ekran hissəsinin versiyası — hər yeniləmədə artırılır */
+const UI_VER=85; /* ekran hissəsinin versiyası — hər yeniləmədə artırılır */
 /* ================= MİHİ RK-idarəetmə — Həmkarlar İttifaqı rayon komitəsinin təşkilati işi ================= */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -142,7 +142,7 @@ function bindArc(){$("#arcExit")?.addEventListener("click",arcClose);$("#arcDo")
   $("#arcLater")?.addEventListener("click",()=>{if(!guard())return;const d=new Date();d.setDate(d.getDate()+7);DB.arcSnooze=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;commit("7 gündən sonra yenə xatırladılacaq")});
   $$("[data-arcv]").forEach(b=>b.onclick=()=>arcOpen(b.dataset.arcv));$$("[data-arcu]").forEach(b=>b.onclick=()=>arcUndo(b.dataset.arcu))}
 /* Hesabata: maddi yardımla bağlı ərizələrin RB statusu («göndərildi» orada özü işarələnir) */
-function letBridgeOut(){try{localStorage.setItem("ht_gf",JSON.stringify(gfCfg()))}catch(e){}try{const F=DB.gfForms||{},o={};for(const k of["aid","sd"])if(F[k]&&F[k].id)o[k]={id:F[k].id,map:F[k].map};localStorage.setItem("ht_gfforms",JSON.stringify(o))}catch(e){}try{localStorage.setItem("ht_letrb",JSON.stringify((DB.letters||[]).filter(x=>x.aidKey).map(x=>({aidKey:x.aidKey,gfSent:x.gfSent||""}))))}catch(e){}try{localStorage.setItem("ht_mem",JSON.stringify({t:Date.now(),list:(DB.mem||[]).filter(m=>m&&m.name).map(m=>({id:m.id||("n:"+m.name),name:m.name||"",unit:m.unit||"",pos:m.pos||"",fin:m.fin||"",birth:m.birth||"",hired:m.hired||"",edu:m.edu||"",st:m.status||"",out:!!m.out,od:m.outDate||""}))}))}catch(e){} /* yeniləmə 78: Hesabat üzvləri buradan götürür */try{localStorage.setItem("ht_letn",JSON.stringify({let:(DB.letters||[]).filter(x=>!x.gfSent).length,rb:(DB.bodies||[]).reduce((a,b)=>a+(b.people||[]).filter(p=>!p.rbSent).length,0)}))}catch(e){}}
+function letBridgeOut(){try{localStorage.setItem("ht_gf",JSON.stringify(gfCfg()))}catch(e){}try{const F=DB.gfForms||{},o={};for(const k of["aid","sd"])if(F[k]&&F[k].id)o[k]={id:F[k].id,map:F[k].map};localStorage.setItem("ht_gfforms",JSON.stringify(o))}catch(e){}try{localStorage.setItem("ht_letrb",JSON.stringify((DB.letters||[]).filter(x=>x.aidKey).map(x=>({aidKey:x.aidKey,gfSent:x.gfSent||""}))))}catch(e){}try{localStorage.setItem("ht_mem",JSON.stringify({t:Date.now(),list:(DB.mem||[]).filter(m=>m&&m.name).map(m=>({id:m.id||("n:"+m.name),name:m.name||"",unit:m.unit||"",pos:m.pos||"",fin:m.fin||"",birth:m.birth||"",hired:m.hired||"",edu:m.edu||"",st:m.status||"",out:!!m.out,od:m.outDate||""}))}))}catch(e){} /* yeniləmə 78: Hesabat üzvləri buradan götürür */try{localStorage.setItem("ht_letn",JSON.stringify({let:(DB.letters||[]).filter(x=>!letRbOk(x)).length,rb:(DB.bodies||[]).reduce((a,b)=>a+(b.people||[]).filter(p=>rbNeed(b,p)).length,0)}))}catch(e){}}
 
 /* ---------- lisenziya ---------- */
 /* Telefon / brauzer versiyası (WEB): lisenziya açarı brauzerdə yoxlanılır, cihaz kodu brauzerdə saxlanılır */
@@ -263,13 +263,13 @@ function parseMembers(wb){const out=[];
       const gen=lc(g("g"));
       /* yalnız doldurulmuş xanalar: boş xana əl ilə yazılmış məlumatı silmir */
       const extra={};for(const[k]of MEM_YN){const v=ynVal(g(k));if(v)extra[k]=v;else if(normName(g(k)))out.rbBad=(out.rbBad||0)+1}const tel=normName(g("phone"));if(tel)extra.phone=tel;const el=elDate(g("el"));if(el)extra.elected=el;const tm=normName(g("term"));if(tm)extra.term=/^\d+$/.test(tm)?tm+" il":tm;
-      out.push({...extra,no:Number(g("no"))||"",unit:normName(g("unit")),pos:normName(g("pos")),name,gender:/^q/.test(gen)?"qadın":/^k/.test(gen)?"kişi":"",fin:normFin(g("fin")),
+      out.push({...extra,_yn:Object.keys(extra).filter(k=>MEM_YN.some(x=>x[0]===k)),no:Number(g("no"))||"",unit:normName(g("unit")),pos:normName(g("pos")),name,gender:/^q/.test(gen)?"qadın":/^k/.test(gen)?"kişi":"",fin:normFin(g("fin")),
         birth:xlDate(g("birth")),edu:normName(g("edu")),hired:xlDate(g("hired")),status:normName(g("st")),out:isOut,outDate:"",outNote:isOut?"Excel: «"+sn+"» vərəqi":""})}}
   out.forEach(memDerive);return out}
 const BODY_MAP=[[/komitə/i,0],[/rəyasət|icrayə/i,1],[/təftiş/i,2],[/maddi/i,3],[/gender/i,4],[/əməyin|mühafiz/i,5],[/gənc/i,6],[/fərdi|mübahisə/i,7],[/məd|kütl/i,8],[/hüquq/i,9]];
 /* Seçilmə tarixi müxtəlif yazıla bilər: «15.03.2024», «15.03.2024-cü il», «15 mart 2024», «SEÇİLMƏ TARIXI» başlığı və s. */
 const azFold=s=>lc(s).replace(/ı/g,"i").replace(/ə/g,"e").replace(/ş/g,"s").replace(/ç/g,"c").replace(/ğ/g,"g").replace(/ö/g,"o").replace(/ü/g,"u");
-const isElHead=s=>{const t=azFold(s);return t.length<45&&(/tarix/.test(t)||/^secilib/.test(t))&&!/tevell|dogum|teyinat|qebul|bitme|bitdiyi|ise /.test(t)};
+const isElHead=s=>{const t=azFold(s);return t.length<45&&(/tarix/.test(t)||/^secilib/.test(t))&&!/tevell|dogum|teyinat|qebul|bitme|bitdiyi|ise |xaric|cixma/.test(t)};
 function elDate(v){if(v==null||v==="")return"";let d=xlDate(v);if(!d){const s=String(v);let m=s.match(/(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})/);if(m)d=xlDate(m[0]);else{m=lc(s).match(/(\d{1,2})\s+([a-zəöüğışç]+)\s+(\d{4})/);if(m){const mi=MONTHS.findIndex(x=>m[2].startsWith(x.slice(0,3)));if(mi>=0)d=`${m[3]}-${String(mi+1).padStart(2,"0")}-${m[1].padStart(2,"0")}`}}}return d&&okYear(d)?d:""}
 function parseBodies(wb){const res=[];
   for(const sn of wb.SheetNames){const rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:true,defval:""});
@@ -303,7 +303,7 @@ function parseBodies(wb){const res=[];
       return p});
     const prev=DB.bodies.find(b=>b.name===name);
     if(!elected)elected=topEl||(people.find(p=>p.elected)||{}).elected||"";const fileTerm=termOf(topTerm)||(people.find(p=>p.term)||{}).term||"";
-    if(prev)for(const p of people){const q=prev.people.find(x=>nkey(x.name)===nkey(p.name));if(q&&q.rbSent)p.rbSent=q.rbSent}
+    if(prev)for(const p of people){const q=prev.people.find(x=>nkey(x.name)===nkey(p.name));if(q&&q.rbSent){p.rbSent=q.rbSent;if(q.rbSig)p.rbSig=q.rbSig}}
     res.push({id:prev?prev.id:newId(),name,elected:elected||(prev&&prev.elected)||"",note:"",people,...(prev&&prev.rbOrgan?{rbOrgan:prev.rbOrgan}:{}),...(fileTerm||(prev&&prev.rbTerm)?{rbTerm:fileTerm||prev.rbTerm}:{}),...(Object.keys(X).length?{xlCols:Object.keys(X)}:{})})}
   res.sort((a,b)=>{const i=BODY_ORDER.indexOf(a.name),j=BODY_ORDER.indexOf(b.name);return(i<0?99:i)-(j<0?99:j)});
   return res}
@@ -646,8 +646,12 @@ function gfxBind(){gxVahidBind();
   const d=$("#gfxBox");if(d)d.addEventListener("toggle",()=>{GXS.open=d.open})}
 
 function gfOpenUrl(url){try{if(window.api&&window.api.formWin){window.api.formWin(url);return}}catch(e){}try{if(window.api&&window.api.openForm){window.api.openForm(url);return}}catch(e){}window.open(url,"_blank","noopener")}
-const gfBadge=x=>x.gfSent?`<span class="st done" title="RB formasına göndərilib">RB ✓ ${dmy(x.gfSent)}</span>`:`<span class="st pend" title="RB formasına hələ göndərilməyib">RB —</span>`;
-const gfMatch=(x,f)=>!f||(f==="sent"?!!x.gfSent:!x.gfSent);
+/* yeniləmə 81 (28.11 istifadəçi): 01.10.2026-dan əvvəlki bütün qeydlər RB formalarına artıq göndərilib — növbəyə və saylara düşmür */
+const RB_FROM="2026-10-01";
+const rbOld=d=>!!d&&String(d).slice(0,10)<RB_FROM;
+const letRbOk=x=>!!x.gfSent||rbOld(x.date);
+const gfBadge=x=>!x.gfSent&&rbOld(x.date)?`<span class="st done" title="01.10.2026-dan əvvəlki qeydlər RB-yə göndərilib">RB ✓ 01.10-dək</span>`:x.gfSent?`<span class="st done" title="RB formasına göndərilib">RB ✓ ${dmy(x.gfSent)}</span>`:`<span class="st pend" title="RB formasına hələ göndərilməyib">RB —</span>`;
+const gfMatch=(x,f)=>!f||(f==="sent"?letRbOk(x):!letRbOk(x));
 function gfToggle(f){if(!f)return;f.querySelectorAll("[data-show]").forEach(el=>{const[k,v]=el.dataset.show.split("=");const inp=f.elements[k];el.hidden=!inp||!v.split("|").includes(inp.value)})}
 function gfNeed(m){return(v,l)=>{if(v===""||v===undefined||v===null)m.push(l)}}
 /* Nəticə → RB «İcra nəticəsi». Siyahıdakı ad (2-ci) yalnız ekranda göstərilir */
@@ -734,7 +738,7 @@ const LS={noAuto:true,edit:null,confirm:null,draft:null,q:"",st:"",rb:"",pend:fa
    Köhnə EXE-də forma brauzerdə açılır, «Göndərdim → növbəti» düyməsi ilə keçilir. */
 const RQ={on:false,ids:[],i:0,done:0,skip:[],closed:false,busy:false};
 const HAS_FW=()=>HAS_API&&!!(window.api&&window.api.formWin);
-const rqList=()=>{let L=letAll().filter(x=>!x.gfSent);if(LS.st)L=L.filter(x=>x.status===LS.st);
+const rqList=()=>{let L=letAll().filter(x=>!letRbOk(x));if(LS.st)L=L.filter(x=>x.status===LS.st);
   if(LS.q){const s=lc(LS.q);L=L.filter(x=>lc([x.no,x.from,x.name,x.fin,x.work,x.pos,x.summary].join(" ")).includes(s))}
   return L.sort(letCmp("noA"))};
 const rqCur=()=>RQ.on?letAll().find(x=>x.id===RQ.ids[RQ.i]):null;
@@ -743,19 +747,19 @@ function rqStart(){if(!guard())return;const L=rqList();if(!L.length){toast("RB-y
   Object.assign(RQ,{on:true,ids:L.map(x=>x.id),i:0,done:0,skip:[],closed:false,busy:false});LS.pend=false;rqOpen()}
 function gfAyarOpen(){const d=document.getElementById("gfAyar");if(!d)return;d.open=true;d.scrollIntoView({block:"center"});const i=document.getElementById("g-resp");if(i){i.focus();i.style.outline="3px solid #d9822b"}}
 function rqOpen(){RQ.busy=false;
-  while(RQ.i<RQ.ids.length){const rec=rqCur();if(!rec||rec.gfSent){RQ.i++;continue}
+  while(RQ.i<RQ.ids.length){const rec=rqCur();if(!rec||letRbOk(rec)){RQ.i++;continue}
     const r=letBuild(rec);if(r.miss.length){RQ.skip.push(`${rec.no||"—"} (${r.miss.join(", ")})`);RQ.i++;continue}
     RQ.closed=false;LS.edit=rec.id;LS.confirm=null;LS.draft=null;gfOpenUrl(r.url);render();return}
   rqEnd(true)}
 function rqSent(){const rec=rqCur();if(!rec||RQ.busy)return;RQ.busy=true;
   letPut({...rec,gfSent:todayISO()});persist();RQ.done++;RQ.i++;
-  const more=RQ.ids.slice(RQ.i).some(id=>{const x=letAll().find(y=>y.id===id);return x&&!x.gfSent});
+  const more=RQ.ids.slice(RQ.i).some(id=>{const x=letAll().find(y=>y.id===id);return x&&!letRbOk(x)});
   if(more){toast(`✓ ${rec.no} göndərildi — növbəti açılır…`);render();setTimeout(()=>{if(RQ.on)rqOpen()},1300)}else rqEnd(true)}
 function rqEnd(fin){if(!RQ.on)return;RQ.on=false;RQ.busy=false;
   const m=fin?`RB növbəsi bitdi: ${RQ.done} ərizə göndərildi`+(RQ.skip.length?`. Ötürüldü (məlumat çatmır): ${RQ.skip.join("; ")}`:""):`RB növbəsi dayandırıldı (${RQ.done} göndərildi)`;
   render();toast(m);if(RQ.skip.length&&fin)setTimeout(()=>alert(m),400);
   if(HAS_FW()&&window.api.formWinClose)setTimeout(()=>{if(!RQ.on)window.api.formWinClose()},fin?2500:0)}
-function rqBarHTML(){if(!RQ.on){const n=letAll().filter(x=>!x.gfSent).length;
+function rqBarHTML(){if(!RQ.on){const n=letAll().filter(x=>!letRbOk(x)).length;
     return n?`<div class="form-actions" style="margin:6px 0;align-items:center"><span class="mut">RB-yə göndərilməyib: <b>${n}</b></span><button class="btn" type="button" id="rqGoHub" title="Bütün RB formaları bir yerdə">📤 RB formalarına keç</button></div>`:""}
   const rec=rqCur(),tot=RQ.ids.length;
   const hint=RQ.closed?"Forma pəncərəsi bağlandı. Davam etmək üçün «Formanı yenidən aç» basın.":HAS_FW()?"Formada sonda «Göndər / Отправить» basın — ərizə özü «RB ✓» olacaq və növbəti ərizə həmin pəncərədə açılacaq.":"Brauzerdə formanı göndərin, sonra burada «Göndərdim → növbəti» basın.";
@@ -1132,6 +1136,13 @@ function readMemForm(){const f=new FormData($("#mForm"));const g=k=>String(f.get
 function rbStFix(m){const s=lc(m.status);for(const[k,re]of MEM_ST)if(re.test(s))m[k]="Bəli";return memDerive(m)}
 function bindMem(){const S=UI.mem;const f=$("#mForm");
   bindRows(id=>{S.sel=id;S.draft=null;render()});
+  /* yeniləmə 84: «Statusu» yazılanda/silinəndə reyestr xanaları (Şəhid ailəsi, Veteran, Müharibə əlilliyi, Əlillik) da dərhal dəyişir:
+     status əlavə olunanda «Bəli», statusdan silinəndə «Xeyr» (əl ilə ayrıca seçilibsə, status ona toxunmayana qədər dəyişmir) */
+  let stPrev=lc($("#m-status")?.value||"");
+  const stSync=()=>{const now=lc($("#m-status").value),ch=[];for(const[k,re]of MEM_ST){const el=$("#m-"+k);if(!el)continue;const was=re.test(stPrev),is=re.test(now);
+      if(is&&!was&&el.value!=="Bəli"){el.value="Bəli";ch.push(k)}else if(was&&!is&&el.value==="Bəli"){el.value="Xeyr";ch.push(k)}}
+    stPrev=now;if(ch.length){const d=f.querySelector("details.m-rb");if(d)d.open=true;ch.forEach(k=>{const el=$("#m-"+k);el.style.outline="2px solid #d9822b";setTimeout(()=>el.style.outline="",1600)})}};
+  $("#m-status")?.addEventListener("input",stSync);
   f.oninput=e=>{if(!S.sel)S.draft=readMemForm();if(e.target.name==="out"){$("#m-outBox").hidden=!e.target.checked;if(e.target.checked&&!$("#m-outDate").value)$("#m-outDate").value=todayISO()}
     if(e.target.name==="outBasisSel"){const x=e.target.value==="__other";$("#m-outOther").hidden=!x;if(x)$("#m-outOther").focus()}if(e.target.name==="fin")e.target.value=normFin(e.target.value)};
   f.onsubmit=e=>{e.preventDefault();const o=readMemForm(),msg=$("#mMsg");
@@ -1155,7 +1166,12 @@ function bindMem(){const S=UI.mem;const f=$("#mForm");
     let L;try{L=parseMembers(await readWb(file))}catch(x){toast("Excel faylı oxunmadı");return}
     if(!L.length){toast("Faylda «Soyadı, adı, ata adı» və «FİN» sütunları tapılmadı");return}
     const old=new Map(DB.mem.map(m=>[memKey(m),m]));let same=0;
-    const next=L.map(r=>{const ex=old.get(memKey(r));if(ex){same++;return{...ex,...r,id:ex.id,out:r.out||ex.out,outDate:r.out?ex.outDate:(ex.out?ex.outDate:""),outNote:r.out?(ex.outNote||r.outNote):(ex.out?ex.outNote:"")}}return{...r,id:newId()}});
+    /* yeniləmə 85: Excel-dəki BOŞ xana proqramdakı məlumatı silmir — yalnız doldurulmuş xanalar yenilənir. «Bəli/Xeyr» xanaları yalnız Excel-də açıq yazılıbsa dəyişir */
+    const YNK=new Set(MEM_YN.map(x=>x[0]));
+    const next=L.map(r0=>{const{_yn,...r}=r0;const ex=old.get(memKey(r));if(!ex)return{...r,id:newId()};same++;
+      const put=Object.fromEntries(Object.entries(r).filter(([k,v])=>!YNK.has(k)&&k!=="out"&&k!=="outDate"&&k!=="outNote"&&v!==""&&v!=null));
+      for(const k of _yn||[])put[k]=r[k];
+      return rbStFix({...ex,...put,id:ex.id,out:r.out||ex.out,outDate:r.out?ex.outDate:(ex.out?ex.outDate:""),outNote:r.out?(ex.outNote||r.outNote):(ex.out?ex.outNote:"")})});
     const inFile=new Set(next.map(m=>m.id));const kept=DB.mem.filter(m=>!inFile.has(m.id)&&(m.orgId||m.ptRed));next.push(...kept);
     const inN=next.filter(m=>!m.out).length-kept.filter(m=>!m.out).length,outN=next.length-kept.length-inN,gone=DB.mem.length-same-kept.length;
     if(!confirm(`Faylda: ${inN} üzv${outN?` və ${outN} xaric olunan («Ləğv edilənlər»)`:""}.\n${L.rbSkip?`Yüklənməyən vərəq: ${L.rbSkip.join(", ")}.\n`:""}${L.rbCols&&L.rbCols.length?`Reyestr sütunları tapıldı: ${L.rbCols.join(", ")}.\n`:"Reyestr sütunları tapılmadı.\n"}${L.rbBad?`DİQQƏT: ${L.rbBad} xanada «Bəli»/«Xeyr» yazılmayıb, onlar boş qalacaq.\n`:""}${DB.mem.length?`Hazırkı siyahı (${DB.mem.length}) bu faylla əvəz olunacaq; ${same} nəfər tanındı${gone>0?`, ${gone} nəfər siyahıdan çıxacaq`:""}.\nƏl ilə qeyd etdiyiniz xaric məlumatları saxlanılır.\n${kept.length?`Ayrıca yüklənmiş ilk təşkilat üzvləri (${kept.length}) saxlanılır.\n`:""}`:""}Davam edilsin?`))return;
@@ -1230,6 +1246,38 @@ function rbValues(b,p){const v=personView(p),m=v.m,st=m?lc(m.status):null,yn=(k,
     work:p.work||(m?(orgName(m)!=="Digər"?orgName(m):normName(String(m.unit||"").split(/[,\n]/)[0])):""),pos:v.pos,role:rbRole(p.role),elected:p.elected||b.elected||(m&&m.elected)||"",term:p.term||b.rbTerm||(m&&m.term)||"",
     dis:st2("dis")||yn("dis",/əlil/),shehid:st2("shehid")||yn("shehid",/şəhid/),vet:st2("vet")||yn("vet",/veteran|qazi|müharibə iştirak/),poor:st2("poor")||ex("poor"),war:st2("war")||yn("war",/müharibə əlil/),aid:st2("aid")||ex("aid"),pens:st2("pens")||(m&&m.pens)||(isRet(v.birth)?"":unk),fin:v.fin,phone:p.phone||(m&&m.phone)||""}}
 function rbUrl(vals){const F=rbF(),u=new URLSearchParams();u.set("usp","pp_url");for(const k of Object.keys(F.fields)){const v=rbFit(k,vals[k]);if(v)u.append("entry."+F.fields[k].id,v)}return F.url+"?"+u.toString()}
+/* yeniləmə 82: Seçkili Orqanlar — göndəriləndə formanın dəyərləri (rbSig) yadda qalır. Sonra şəxsin məlumatı (və ya orqanın seçki tarixi/müddəti) dəyişsə,
+   o şəxs yenidən «göndərilməyib» sayılır: «dəyişib — yenidən göndərin». İşarə məlumatı silmir. */
+const rbSigOf=(b,p)=>{try{const v=rbValues(b,p);delete v.kom;return JSON.stringify(v)}catch(e){return""}};
+const rbChanged=(b,p)=>!!(p.rbSent&&p.rbSig&&p.rbSig!==rbSigOf(b,p));
+const rbNeed=(b,p)=>!p.rbSent||rbChanged(b,p);
+const rbMarkSent=(b,p)=>{p.rbSent=todayISO();p.rbSig=rbSigOf(b,p)};
+/* bir dəfəlik (28.11 istifadəçi): bütün seçkili orqan üzvləri RB-yə əl ilə göndərilib */
+function rbMig82(){if(DB.rbMig82||ARCV||!licOk())return;let n=0;
+  for(const b of DB.bodies||[])for(const p of b.people||[]){if(!p.rbSent){p.rbSent=todayISO();n++}if(!p.rbSig)p.rbSig=rbSigOf(b,p)}
+  DB.rbMig82=todayISO();persist();if(n)setTimeout(()=>toast(`Seçkili Orqanların Reyestri: ${n} nəfər «əl ilə göndərilib» kimi işarələndi`),1600)}
+/* yeniləmə 83: «Ümumi hesabatlıq reyestri» üçün dəyişikliklərin izlənməsi — ilk təşkilat sədrləri və komitə/komissiya tərkibi.
+   RB-yə göndəriləndə («✓ Göndərdim») vəziyyət DB.chSnap-da yadda qalır; sonrakı fərq «dəyişiklik var — RB-yə bildirin» kimi göstərilir və izah mətni özü yazılır. */
+function chSnap(){return{chairs:(DB.orgs||[]).filter(o=>(o.state||"Fəaliyyətdədir")!=="Qoşulacaq").map(o=>({id:o.id,n:o.name,c:String(orgChair(o)||"").split(/\s*,\s*/).filter(Boolean)})),
+  bodies:(DB.bodies||[]).map(b=>({id:b.id,n:b.name,p:(b.people||[]).map(x=>({n:x.name,r:x.role||""}))}))}}
+function chDiff(){const S=DB.chSnap;if(!S)return[];const C=chSnap(),L=[],K=n=>nkey(n);
+  const outOf=n=>{const m=DB.mem.find(x=>x.out&&K(x.name)===K(n));return m?` — üzvlükdən xaric olunub${m.outDate?" "+dmy(m.outDate):""}`:""};
+  for(const o of C.chairs){const s=S.chairs.find(x=>x.id===o.id)||S.chairs.find(x=>K(x.n)===K(o.n));const was=s?s.c:[];
+    const rm=was.filter(n=>!o.c.some(x=>K(x)===K(n))),ad=o.c.filter(n=>!was.some(x=>K(x)===K(n)));
+    if(rm.length&&ad.length)L.push(`«${o.n}»: ilk təşkilatın sədri dəyişib — ${rm.join(", ")}${rm.map(outOf).join("")} → yeni sədr ${ad.join(", ")}`);
+    else if(rm.length)L.push(`«${o.n}»: sədr ${rm.join(", ")} vəzifədən çıxıb${rm.map(outOf).join("")}; yeni sədr hələ seçilməyib`);
+    else if(ad.length)L.push(`«${o.n}»: yeni ilk təşkilat sədri — ${ad.join(", ")}`)}
+  for(const b of C.bodies){const s=S.bodies.find(x=>x.id===b.id)||S.bodies.find(x=>K(x.n)===K(b.n));
+    if(!s){if(b.p.length)L.push(`«${b.n}» yaradılıb: ${b.p.map(x=>x.n+(x.r?` (${x.r})`:"")).join(", ")}`);continue}
+    const rm=s.p.filter(x=>!b.p.some(y=>K(y.n)===K(x.n))),ad=b.p.filter(x=>!s.p.some(y=>K(y.n)===K(x.n)));
+    const rc=b.p.filter(x=>{const y=s.p.find(z=>K(z.n)===K(x.n));return y&&lc(y.r)!==lc(x.r)});
+    if(rm.length)L.push(`«${b.n}»: tərkibdən çıxıb — ${rm.map(x=>x.n+outOf(x.n)).join(", ")}`);
+    if(ad.length)L.push(`«${b.n}»: tərkibə daxil olub — ${ad.map(x=>x.n+(x.r?` (${x.r})`:"")).join(", ")}`);
+    for(const x of rc){const y=s.p.find(z=>K(z.n)===K(x.n));L.push(`«${b.n}»: ${x.n} — vəzifəsi «${y.r||"Üzv"}» → «${x.r||"Üzv"}»`)}}
+  for(const s of S.bodies)if(!C.bodies.some(b=>b.id===s.id||K(b.n)===K(s.n)))L.push(`«${s.n}» ləğv edilib`);
+  return L}
+const chText=L=>`${DB.chSnap&&DB.chSnap.at?`${dmy(DB.chSnap.at)}-dən sonrakı dəyişikliklər`:"Dəyişikliklər"}:\n${L.map((x,i)=>`${i+1}) ${x}`).join("\n")}`;
+function chMig83(){if(DB.chSnap||ARCV||!licOk())return;DB.chSnap={...chSnap(),at:DB.ghSent||todayISO()};persist()}
 async function rbOpen(url){
   try{if(HAS_API&&window.api.openForm){if(await window.api.openForm(url))return true}
     else if(!HAS_API&&window.open(url,"_blank","noopener"))return true}catch(e){}
@@ -1242,7 +1290,7 @@ function rbDialog(b){let pend=null,prev=null,linkMsg="";const md=document.create
   const rbMiss=p=>{const vals=rbValues(b,p),miss=Object.keys(rbF().fields).filter(k=>!rbFit(k,vals[k])).map(k=>RB_LABEL[k]);return miss.length?"Formada özünüz doldurun: "+miss.join(", "):"Bütün suallar doldurulacaq"};
   /* Parametr dəyişəndə düymələr yenidən yaradılmır, yoxsa eyni anda basılan düymə işləməz */
   const upd=()=>{save();md.querySelectorAll("[data-rb-miss]").forEach(el=>{const p=b.people.find(y=>y.id===el.dataset.rbMiss);if(p)el.textContent=rbMiss(p)})};
-  const draw=()=>{const L=sortPeople(b.people),done=L.filter(p=>p.rbSent).length,next=L.find(p=>!p.rbSent);
+  const draw=()=>{const L=sortPeople(b.people),done=L.filter(p=>!rbNeed(b,p)).length,next=L.find(p=>rbNeed(b,p));
     md.innerHTML=`<div class="lic-box rb-box" role="dialog" aria-modal="true" aria-label="Seçkili Orqanların Reyestri">
       <div class="rb-head"><div><h2>Seçkili Orqanların Reyestri</h2><p class="mut">${esc(b.name)} · ${done} / ${L.length} göndərilib</p></div><button class="btn ghost" type="button" id="rbClose">Bağla</button></div>
       <details class="rb-link"${prev||linkMsg?" open":""}><summary>Forma linki${DB.rbForm?` · yenilənib ${dmy(DB.rbForm.read)}`:""}</summary>
@@ -1261,7 +1309,7 @@ function rbDialog(b){let pend=null,prev=null,linkMsg="";const md=document.create
       </div>
       <p class="hint">Forma brauzerdə açılır. Səhifələri «Далее» ilə keçin, məlumatı yoxlayın, sonda «Отправить» düyməsini özünüz basın. Proqram heç nəyi özü göndərmir.</p>
       ${next?`<button class="btn primary" type="button" data-rb-open="${next.id}">Növbəti: ${esc(next.name)}</button>`:L.length?`<div class="st done">Hamısı göndərilib</div>`:`<div class="empty"><b>Bu orqanda hələ heç kim yoxdur</b></div>`}
-      <div class="rb-list">${L.map((p,i)=>{return`<div class="rb-row${pend===p.id?" on":""}"><span class="num">${i+1}</span><div class="rb-who"><b>${esc(p.name)}</b> ${p.rbSent?`<span class="st done">göndərilib ${dmy(p.rbSent)}</span>`:""}
+      <div class="rb-list">${L.map((p,i)=>{return`<div class="rb-row${pend===p.id?" on":""}"><span class="num">${i+1}</span><div class="rb-who"><b>${esc(p.name)}</b> ${rbChanged(b,p)?`<span class="st pend" title="Göndəriləndən sonra məlumatı dəyişib — formanı yenidən göndərin">dəyişib — yenidən göndərin</span> <span class="mut">(əvvəl ${dmy(p.rbSent)})</span>`:p.rbSent?`<span class="st done">göndərilib ${dmy(p.rbSent)}</span>`:""}
           <div class="mut rb-miss" data-rb-miss="${p.id}">${esc(rbMiss(p))}</div>
           ${pend===p.id?`<div class="rb-ask"><b>Forma açıldı. Göndərdinizmi?</b> <button class="btn primary sm" type="button" data-rb-yes="${p.id}">Bəli, göndərdim</button> <button class="btn sm" type="button" data-rb-no>Hələ yox</button></div>`:""}</div>
           <div class="rb-act"><button class="btn sm" type="button" data-rb-open="${p.id}">${p.rbSent||pend===p.id?"Yenidən aç":"Formanı aç"}</button>${p.rbSent?`<button class="btn ghost sm" type="button" data-rb-undo="${p.id}">İşarəni götür</button>`:""}</div></div>`}).join("")}</div></div>`;
@@ -1285,9 +1333,9 @@ function rbDialog(b){let pend=null,prev=null,linkMsg="";const md=document.create
     q("#rbTerm").oninput=e=>{b.rbTerm=normName(e.target.value)};q("#rbTerm").onchange=upd;
     q("#rbUnk").onchange=e=>{DB.rbUnk=e.target.value;upd()};
     all("[data-rb-open]").forEach(x=>x.onclick=async()=>{const p=b.people.find(y=>y.id===x.dataset.rbOpen);if(p&&await rbOpen(rbUrl(rbValues(b,p)))){pend=p.id;draw()}});
-    all("[data-rb-yes]").forEach(x=>x.onclick=()=>{if(!guard())return;const p=b.people.find(y=>y.id===x.dataset.rbYes);if(p){p.rbSent=todayISO();persist()}pend=null;draw()});
+    all("[data-rb-yes]").forEach(x=>x.onclick=()=>{if(!guard())return;const p=b.people.find(y=>y.id===x.dataset.rbYes);if(p){rbMarkSent(b,p);persist()}pend=null;draw()});
     all("[data-rb-no]").forEach(x=>x.onclick=()=>{pend=null;draw()});
-    all("[data-rb-undo]").forEach(x=>x.onclick=()=>{if(!guard())return;const p=b.people.find(y=>y.id===x.dataset.rbUndo);if(p){delete p.rbSent;persist()}draw()});
+    all("[data-rb-undo]").forEach(x=>x.onclick=()=>{if(!guard())return;const p=b.people.find(y=>y.id===x.dataset.rbUndo);if(p){delete p.rbSent;delete p.rbSig;persist()}draw()});
   };draw()}
 try{const st=document.createElement("style");st.textContent=`.rb-modal{align-items:start;overflow:auto}.rb-box{max-width:820px;justify-items:stretch;padding:22px}.rb-head{display:flex;justify-content:space-between;gap:12px;align-items:start}.rb-set{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rb-set select,.rb-set input{width:100%}.rb-wide{grid-column:1/-1}.rb-list{display:grid;gap:0;border-top:1px solid var(--line)}.rb-row{display:grid;grid-template-columns:28px 1fr auto;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line);align-items:start}.rb-row.on{background:var(--gold-soft)}.rb-miss{font-size:12px;margin-top:2px}.rb-ask{margin-top:6px}.ask-term{width:110px;font:inherit;padding:7px 10px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink)}.body-meta .pterm{display:none}@media print{.ask-term{display:none!important}.body-meta .pterm{display:inline}}.m-rb{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0}.m-rb summary{cursor:pointer;font-weight:600}.m-rb-g{grid-template-columns:1fr 1fr;margin-top:8px}.rb-link{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.rb-link summary{cursor:pointer;font-weight:600}.rb-link .fld{margin-top:8px}.rb-link input{width:100%}.rb-prev{display:grid;gap:4px;margin-top:10px}.rb-act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}@media(max-width:600px){.rb-set{grid-template-columns:1fr}.rb-row{grid-template-columns:24px 1fr}.rb-act{grid-column:2;justify-content:flex-start}}`;document.head.append(st)}catch(e){}
 
@@ -1604,7 +1652,7 @@ function guessOrgName(L,file){const c=new Map();for(const m of L){const h=normNa
 async function importOrgFile(file,org){
   if(!file||!guard())return;
   let L;try{L=parseMembers(await readWb(file))}catch(x){toast("Excel faylı oxunmadı");return}
-  L=L.filter(m=>!m.out);
+  L=L.filter(m=>!m.out).map(({_yn,...r})=>r);
   if(!L.length){toast("Faylda «Soyadı, adı, ata adı» və «FİN» sütunları tapılmadı");return}
   let isNew=false;
   if(!org){const typed=normName($("#r-name")?.value||"");let name=typed||guessOrgName(L,file);
@@ -1952,13 +2000,13 @@ setTimeout(evAlertDialog,1500);
 const RBX_FB="https://docs.google.com/forms/d/e/1FAIpQLSeI8XRrdEOpQLm-PLA3dBzxvFDefYX9u2VjK2Es1TI3mWlOlw/viewform?usp=pp_url";
 const lsJ=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v}catch(e){return d}};
 function rbxItems(k){if(k==="out")return outItems();const Q=lsJ("hm_rbq",null);if(!Q||!Array.isArray(Q.items))return null;const S=new Map(lsJ("ht_rbsent",[]).filter(e=>e).map(e=>[e.k+"|"+e.key,e.d]));
-  return Q.items.filter(x=>x.k===k).map(x=>({...x,sent:x.sent||S.get(k+"|"+x.key)||""}))}
+  return Q.items.filter(x=>x.k===k).map(x=>({...x,sent:x.sent||S.get(k+"|"+x.key)||(rbOld(x.date)?"01.10-dək":"")}))}
 function rbxMark(k,key){if(k==="out"){const m=DB.mem.find(x=>x.id===key);if(m){m.rbOut=todayISO();memVer++;persist()}return}const done=+(localStorage.getItem("hm_rbsent_done")||0),L=lsJ("ht_rbsent",[]).filter(e=>e&&e.ts>done);L.push({k,key,d:todayISO(),ts:Date.now()});try{localStorage.setItem("ht_rbsent",JSON.stringify(L))}catch(e){}}
-const rbxUnsent=()=>{let n=letAll().filter(x=>!x.gfSent).length;for(const k of["aid","sd","out"])n+=(rbxItems(k)||[]).filter(x=>!x.sent).length;return n};
+const rbxUnsent=()=>{let n=letAll().filter(x=>!letRbOk(x)).length+(chDiff().length?1:0);for(const k of["aid","sd","out"])n+=(rbxItems(k)||[]).filter(x=>!x.sent).length;return n};
 /* ---- yeniləmə 75: İşdən azad edilmiş üzvlər → RB forması. Cari ildə xaric olunanlar (outDate). Göndəriləndə m.rbOut = tarix ---- */
 const outYearOf=()=>String(new Date().getFullYear());
-/* 25.11 istifadəçi: xaric tarixi olmayanlar da göndərilsin (tarix formada əl ilə yazılır) */
-const outList=()=>DB.mem.filter(m=>m.out&&(!m.outDate||String(m.outDate).slice(0,4)===outYearOf()));
+/* yeniləmə 81 (28.11 istifadəçi): yalnız cari ildə xaric tarixi yazılmış üzvlər. Tarixsizlər (11.11-də ümumi siyahıdan gələn köhnə 73 nəfər) RB-yə artıq göndərilib — növbəyə düşmür */
+const outList=()=>DB.mem.filter(m=>m.out&&m.outDate&&String(m.outDate).slice(0,4)===outYearOf()&&!rbOld(m.outDate));
 const outNoDate=()=>DB.mem.filter(m=>m.out&&!m.outDate).length;
 const OUT_EM=["68.2 a","68.2 b","68.2 c","68.2 ç","68.2 d","68.2 e","69.3","69.3 -1","69.6","70.a","70.b","70.c","70.ç","70.d","70.e","73.1","73.2","74.1 a","74.1 b","74.1 c","74.1 ç","74.1 d","74.1 e","74.1 ə","74.1 f","75.2 b","75.2 c","75.2 ç","75.2 d"];
 /* ƏM bəndi: yalnız mətndən birmənalı tanınanda (məs. «maddə 70, «b» bəndi» → 70.b); qalanını istifadəçi formada seçir */
@@ -2018,7 +2066,7 @@ function rbxChip(k){const st=rbxSt(k);const c=RBX_ST[st];if(!c)return`<span clas
   return`<span style="background:${c[2]};color:${c[1]};padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap">${c[0]}</span>`}
 async function rbxCheck(){if(rbxBusy||!HAS_API||!window.api.formRead)return;rbxBusy=true;if(UI.tab==="rbf")render();try{await gfStatCheck()}finally{rbxBusy=false;if(UI.tab==="rbf")render()}}
 function rbfHTML(){const g=gfCfg(),S=lsJ("ht_gfstat",null),A=rbxItems("aid"),D=rbxItems("sd");
-  const lU=letAll().filter(x=>!x.gfSent).length,bU=DB.bodies.reduce((a,b)=>a+b.people.filter(p=>!p.rbSent).length,0);
+  const lU=letAll().filter(x=>!letRbOk(x)).length,bU=DB.bodies.reduce((a,b)=>a+b.people.filter(p=>rbNeed(b,p)).length,0);
   const aU=A?A.filter(x=>!x.sent).length:0,dU=D?D.filter(x=>!x.sent).length:0,dM=D?D.filter(x=>!x.sent&&x.miss&&x.miss.length).length:0;
   const go=(k,n,fn)=>{if((k==="let"&&RQ.on)||(XQ.on&&XQ.k===k))return`<span class="mut">növbə gedir…</span>`;if(!n)return`<span style="color:#2e7d32">hamısı göndərilib ✓</span>`;
     const st=rbxSt(k);if(st==="closed")return`<button class="btn sm" type="button" disabled title="Forma bağlıdır">▶ Göndər (${n})</button> <button class="btn ghost sm" type="button" data-rbx-go="${k}" title="Forma bağlı görünür — yenə də açmağa cəhd et">yenə də aç</button>`;
@@ -2038,10 +2086,11 @@ function rbfHTML(){const g=gfCfg(),S=lsJ("ht_gfstat",null),A=rbxItems("aid"),D=r
     ${row(1,"Təlim, kurs, seminarlarda iştirak",dash,"proqramda hələ yoxdur","")}
     ${row(2,"Sosial Dəstək reyestri",rbxChip("sd"),D?`${D.length} tədbir · göndərilməyib: <b>${dU}</b>${dM?` · <span style="color:#b3261e">şəxs sayı yoxdur: ${dM}</span>`:""}`:noHes,
       `${dM?`<button class="btn sm" type="button" id="rbxSdFix" title="Hesabatda açılır">✎ Şəxs sayını yaz (${dM})</button> `:""}${D?go("sd",dU):""} <button class="btn sm" type="button" data-rbx-hes="sd">Siyahı</button>`)}
-    ${row(3,"Ümumi hesabatlıq reyestri",rbxChip("gh"),`komitə + «tanış oldum» + dəyişiklik cavabı · ${DB.ghSent?`<span style="color:#2e7d32">RB ✓ ${dmy(DB.ghSent)}</span>`:"göndərilməyib"}`,
-      `<button class="btn primary sm" type="button" id="rbxGhNo" title="Komitə, «tanış oldum — Bəli», «dəyişiklik — Xeyr» əvvəlcədən seçilir">▶ Dəyişiklik yoxdur</button> <button class="btn sm" type="button" id="rbxGhYes" title="Komitə, «tanış oldum — Bəli», «dəyişiklik — Bəli» seçilir; izahı formada yazırsınız">Dəyişiklik var</button> <button class="btn ghost sm" type="button" id="rbxGhDone" title="Formada «Göndər» basdıqdan sonra">✓ Göndərdim</button>`)}
+    ${(()=>{const CH=chDiff();return row(3,"Ümumi hesabatlıq reyestri",rbxChip("gh"),`${DB.ghSent?`<span style="color:#2e7d32">RB ✓ ${dmy(DB.ghSent)}</span>`:"göndərilməyib"}${CH.length?` · <b style="color:#b3261e">dəyişiklik var — RB-yə bildirin (${CH.length})</b><details style="margin-top:4px"><summary style="cursor:pointer">Nə dəyişib?</summary><ol style="margin:4px 0 0 18px;padding:0">${CH.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></details>`:` · <span class="mut">sədrlər və komitə/komissiya tərkibi dəyişməyib</span>`}`,
+      CH.length?`<button class="btn primary sm" type="button" id="rbxGhYes" title="Forma «dəyişiklik — Bəli» ilə açılır, izah mətni özü yazılır (həm də kopyalanır)">▶ Dəyişikliyi bildir</button> <button class="btn ghost sm" type="button" id="rbxGhDone" title="Formada «Göndər» basdıqdan sonra">✓ Göndərdim</button>`
+        :`<button class="btn primary sm" type="button" id="rbxGhNo" title="Komitə, «tanış oldum — Bəli», «dəyişiklik — Xeyr» əvvəlcədən seçilir">▶ Dəyişiklik yoxdur</button> <button class="btn sm" type="button" id="rbxGhYes" title="Başqa dəyişiklik (məs. üzv sayı) — izahı formada yazırsınız">Dəyişiklik var</button> <button class="btn ghost sm" type="button" id="rbxGhDone" title="Formada «Göndər» basdıqdan sonra">✓ Göndərdim</button>`)})()}
     ${(()=>{const O=outItems(),oU=O.filter(x=>!x.sent).length,oL=O.filter(x=>!x.sent&&x.lack.length).length,nd=outNoDate();
-      return row(4,"İşdən azad edilmiş Hİ üzvlərinin reyestri",rbxChip("out"),`xaric olunan (${outYearOf()} və tarixsiz): ${O.length} nəfər · göndərilməyib: <b>${oU}</b>${oL?` · <span style="color:#8a5300" title="Formada əl ilə yazılacaq">məlumatı natamam: ${oL}</span>`:""}${nd?` · <span class="mut" title="Xaric tarixi yazılmayıb — formada əl ilə yazın (və ya Üzvlər kartında)">tarixi yoxdur: ${nd}</span>`:""}`,
+      return row(4,"İşdən azad edilmiş Hİ üzvlərinin reyestri",rbxChip("out"),`01.10.2026-dan sonra xaric olunan: ${O.length} nəfər · göndərilməyib: <b>${oU}</b>${oL?` · <span style="color:#8a5300" title="Formada əl ilə yazılacaq">məlumatı natamam: ${oL}</span>`:""}${!O.length?` · <span class="mut" title="Yeni xaric olunan üzvün kartında «Xaric tarixi»ni yazın — burada görünəcək">yeni xaric olunan yoxdur</span>`:""}`,
         `${go("out",oU)} <button class="btn sm" type="button" id="rbxOutNo" title="Bu il heç kim işdən azad olunmayıbsa">«Xeyr» cavabı</button> <button class="btn sm" type="button" id="rbxOutList">Siyahı</button>`)})()}
     ${row(5,"Təşkilat və Vətəndaş müraciətləri",rbxChip("let"),`${letAll().length} sənəd · göndərilməyib: <b>${lU}</b>`,`${go("let",lU)} <button class="btn sm" type="button" id="rbxLetNo" title="Hesabat dövründə heç bir sənəd daxil olmayıbsa">«Xeyr» cavabı</button>`)}
     ${row(6,"Maddi yardım hesabatı",rbxChip("aid"),A?`${A.length} nəfər · göndərilməyib: <b>${aU}</b>`:noHes,`${A?go("aid",aU):""} <button class="btn sm" type="button" data-rbx-hes="aid">Siyahı</button>`)}
@@ -2060,11 +2109,12 @@ function bindRbf(){const S=lsJ("ht_gfstat",null);if(HAS_API&&window.api.formRead
   /* yeniləmə 73: Vahid formadan linklər 6 saatda bir özü yoxlanır */
   try{const T=+(localStorage.getItem("ht_gxauto")||0);if(HAS_API&&window.api.formRead&&!GXV.busy&&Date.now()-T>6*3600e3){localStorage.setItem("ht_gxauto",String(Date.now()));setTimeout(()=>gxVahidCheck(true),400)}}catch(e){}
   const ghGo=v=>{if(!guard())return;if(!gfCfg().kom){toast("Əvvəlcə «RB forma ayarları»nda rayon komitəsini seçin");return}
-    const u=ghUrl([[9100001,gfCfg().kom],[9100002,"Bəli"],[9100003,v]]);
+    const CH=v==="Bəli"?chDiff():[],txt=CH.length?chText(CH):"";if(txt)try{navigator.clipboard.writeText(txt)}catch(e){}
+    const u=ghUrl([[9100001,gfCfg().kom],[9100002,"Bəli"],[9100003,v],...(txt?[[9100004,txt]]:[])]);if(txt)toast("İzah formada yazılıb (həm də kopyalanıb — lazım olsa Ctrl+V). Yoxlayıb «Göndər» basın, sonra «✓ Göndərdim»");
     if(!u){toast("Əvvəlcə «Linkləri yoxla» basın — formanın xanaları tanınsın");gfOpenUrl(`https://docs.google.com/forms/d/${gfxId("gh")}/viewform`);return}
     gfOpenUrl(u)};
   $("#rbxGhNo")?.addEventListener("click",()=>ghGo("Xeyr"));$("#rbxGhYes")?.addEventListener("click",()=>ghGo("Bəli"));
-  $("#rbxGhDone")?.addEventListener("click",()=>{DB.ghSent=todayISO();commit("«Ümumi hesabatlıq reyestri» RB-yə göndərilib kimi qeyd olundu")});
+  $("#rbxGhDone")?.addEventListener("click",()=>{if(!guard())return;DB.ghSent=todayISO();DB.chSnap={...chSnap(),at:todayISO()};commit("«Ümumi hesabatlıq reyestri» RB-yə göndərilib kimi qeyd olundu — dəyişikliklər sıfırlandı")});
   $("#rbxChk")?.addEventListener("click",rbxCheck);
   $("#rbxOutNo")?.addEventListener("click",()=>{if(!gfCfg().kom){toast("Əvvəlcə «RB forma ayarları»nda rayon komitəsini seçin");return}
     if(outList().length&&!confirm(`Bu il ${outList().length} nəfər xaric olunub. Yenə də «Xeyr» cavabı ilə açılsın?`))return;gfOpenUrl(rbxUrl("out",[[1485710170,""],[2106465526,"Xeyr"]]))});
@@ -2096,7 +2146,7 @@ async function gfStatCheck(){if(gfStatBusy||!HAS_API||!window.api.formRead)retur
     localStorage.setItem("ht_gfstat",JSON.stringify({at:new Date().toISOString(),f}))}catch(e){}
   finally{gfStatBusy=false}}
 window.addEventListener("storage",e=>{if(e.key==="ht_gfstat_req"&&e.newValue)gfStatCheck()});
-load();letMigrate46();letMigrate46b();if(letAidSync())persist();else letBridgeOut();letSyncMsg="";render();
+load();letMigrate46();letMigrate46b();rbMig82();chMig83();if(letAidSync())persist();else letBridgeOut();letSyncMsg="";render();
 /* Hesabat pəncərəsindən qayıdanda maddi yardımlar ərizələrə köçürülür */
 window.addEventListener("focus",()=>{try{letSyncNow()}catch(e){}});
 /* yeniləmə hazır olanda zolaq göstərilir; düymə ilə proqram bağlanmadan yenilənir (yadda saxlanmamış forma itə bilər) */

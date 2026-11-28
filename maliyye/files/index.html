@@ -124,7 +124,9 @@ nav button{font-size:14.5px}
   body[data-page="rep"] th{font-size:11px}
   body[data-page="rep"] .doc h3{font-size:15px}
   #side,.top,.noprint,#toast{display:none!important}
-  #main{height:auto;overflow:visible}
+  html,body{height:auto!important;min-height:0!important} /* yeniləmə 27: body 100% hündürlük çapda artıq boş səhifə yaradırdı */
+  #main{height:auto!important;overflow:visible}
+  #view>:last-child,.doc:last-child{margin-bottom:0!important}
   .wrap{padding:0}
   .card,.doc{border:0;padding:0;margin:0 0 10px}
   .tbl{max-height:none;overflow:visible;border:0}
@@ -154,7 +156,7 @@ window.addEventListener("unhandledrejection",e=>__showErr("Promise: "+(e.reason&
 <script src="xlsx.full.min.js"></script>
 <script>
 "use strict";
-const UI_VER=26;
+const UI_VER=27;
 /* =================================================================
    HİK-maliyyə (AzerSoft LLC) — yalnız maliyyə: Bank, Biznes kart, Kassa,
    rəsmi hesabat (Cədvəl №1, №2), əlavə cədvəllər, Birlik hesabatı,
