@@ -156,7 +156,7 @@ window.addEventListener("unhandledrejection",e=>__showErr("Promise: "+(e.reason&
 <script src="xlsx.full.min.js"></script>
 <script>
 "use strict";
-const UI_VER=27;
+const UI_VER=28;
 /* =================================================================
    HİK-maliyyə (AzerSoft LLC) — yalnız maliyyə: Bank, Biznes kart, Kassa,
    rəsmi hesabat (Cədvəl №1, №2), əlavə cədvəllər, Birlik hesabatı,
@@ -394,7 +394,7 @@ function pTx(V){$("#ttl").textContent="Əməliyyatlar";
     <div><label for="fNote">Qeyd / təyinat</label><input id="fNote" list="noteDL" value="${esc(f.note)}" placeholder="Məs.: Maddi yardım (1 nəf.)"></div>
     <div class="row"><button class="btn pri" type="submit">${ed?"Yadda saxla":"Əlavə et"}</button>${ed?`<button class="btn" type="button" id="fCancel">Ləğv et</button><button class="btn del" type="button" id="fDel">Sil</button>`:""}</div>
     <div id="orgBox" style="grid-column:4/6;${f.cat==="1.1B"?"":"display:none"}"><label for="fOrg">Hansı təşkilatdan (ilk HİT)</label><input id="fOrg" list="orgDL" value="${esc(f.org||"")}" placeholder="Məs.: UGİM"></div>
-    <div id="anBox" style="grid-column:4/5;${f.cat==="2.4.1"?"":"display:none"}"><label for="fAN">Maddi yardım: neçə nəfər</label><input id="fAN" class="num" inputmode="numeric" value="${esc((ed&&ed.aid&&ed.aid.length)||f.an||"")}" placeholder="Adlar aşağıda yazılsa — özü"></div>
+    <div id="anBox" style="grid-column:4/6;display:${f.cat==="2.4.1"?"flex":"none"};gap:10px"><div style="flex:1"><label for="fAN">Maddi yardım: neçə nəfər</label><input id="fAN" class="num" inputmode="numeric" value="${esc((ed&&ed.aid&&ed.aid.length)||f.an||"")}" placeholder="Adlar aşağıda yazılsa — özü"></div><div style="flex:1"><label for="fQD">Qərar tarixi (protokol)</label><input id="fQD" type="date" value="${esc(f.qd||"")}"><div id="qdHint" class="small muted"></div></div></div>
     <div id="walkBox" style="grid-column:4/6;display:${isWalk(f.cat)?"flex":"none"};gap:10px"><div style="flex:1"><label for="fWN">Gəzinti: neçə nəfər</label><input id="fWN" class="num" inputmode="numeric" value="${esc(f.wn||"")}" placeholder="Məs.: 45"></div><div style="flex:1"><label for="fWD">Neçə gün</label><input id="fWD" class="num" inputmode="numeric" value="${esc(f.wd||"")}" placeholder="Məs.: 1"></div></div>
    </form><div id="aidBox" style="${f.cat==="2.4.1"?"":"display:none"}"></div><datalist id="noteDL">${noteList().map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
    <datalist id="orgDL">${[...new Set(db.tx.map(x=>x.org).filter(Boolean))].map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
@@ -409,14 +409,21 @@ function pTx(V){$("#ttl").textContent="Əməliyyatlar";
   V.querySelectorAll("[data-acc]").forEach(b=>b.onclick=()=>{acc=b.dataset.acc;editId=null;txFilter={m:"",cat:"",q:""};render()});
   const fc=$("#fCat"),fi=$("#fInc"),fe=$("#fExp");
   aidDraft=(ed&&Array.isArray(ed.aid))?ed.aid.map(r=>({...r})):[];renderAidBox();
-  fc.onchange=()=>{$("#orgBox").style.display=fc.value==="1.1B"?"":"none";$("#walkBox").style.display=isWalk(fc.value)?"flex":"none";$("#anBox").style.display=fc.value==="2.4.1"?"":"none";$("#aidBox").style.display=fc.value==="2.4.1"?"":"none";renderAidBox()};
+  fc.onchange=()=>{$("#orgBox").style.display=fc.value==="1.1B"?"":"none";$("#walkBox").style.display=isWalk(fc.value)?"flex":"none";$("#anBox").style.display=fc.value==="2.4.1"?"flex":"none";qdUpd();$("#aidBox").style.display=fc.value==="2.4.1"?"":"none";renderAidBox()};
+  /* yeniləmə 28: qərar tarixi — boşdursa Rəyasət Heyəti protokolundan təklif, ödəniş tarixindən sonra ola bilməz */
+  const qdUpd=()=>{const q=$("#fQD"),h=$("#qdHint"),d=$("#fDate").value;if(!q||!h)return;if(fc.value!=="2.4.1"){h.textContent="";return}
+    if(!q.value&&d){const p=protSug(d);if(p){q.value=p;q.dataset.sug="1"}}
+    if(q.value&&d&&q.value>d){h.innerHTML='<b style="color:#c0392b">Qərar tarixi ödəniş tarixindən sonra ola bilməz</b>';return}
+    h.textContent=q.dataset.sug==="1"&&q.value?"Protokoldan təklif — yoxlayın, lazımsa dəyişin":(q.value?"":"Boşdur — RB formasına göndərilməyəcək");};
+  $("#fQD").oninput=()=>{$("#fQD").dataset.sug="";qdUpd()};$("#fDate").addEventListener("change",()=>{const q=$("#fQD");if(q&&q.dataset.sug==="1"){q.value="";}qdUpd()});qdUpd();
   fi.oninput=()=>{if(fi.value)fe.value=""};fe.oninput=()=>{if(fe.value)fi.value=""};
   $("#fNote").onchange=()=>{const n=$("#fNote").value.trim();if(!fc.value&&n){const p=db.tx.slice().reverse().find(x=>x.note===n);if(p){fc.value=p.cat;fc.onchange();if(p.cat==="1.1B")$("#fOrg").value=p.org||""}}};
   $("#fTx").onsubmit=e=>{e.preventDefault();if(!guard())return;
-    const o={date:$("#fDate").value,inc:r2(num(fi.value)),exp:r2(num(fe.value)),cat:fc.value,note:$("#fNote").value.trim(),org:fc.value==="1.1B"?$("#fOrg").value.trim():"",aid:fc.value==="2.4.1"?aidDraft.filter(r=>r.name).map(({_auto,...r})=>r):[],an:fc.value==="2.4.1"?(num($("#fAN").value)||""):"",wn:isWalk(fc.value)?(num($("#fWN").value)||""):"",wd:isWalk(fc.value)?(num($("#fWD").value)||""):""};
+    const o={date:$("#fDate").value,inc:r2(num(fi.value)),exp:r2(num(fe.value)),cat:fc.value,note:$("#fNote").value.trim(),org:fc.value==="1.1B"?$("#fOrg").value.trim():"",aid:fc.value==="2.4.1"?aidDraft.filter(r=>r.name).map(({_auto,...r})=>r):[],an:fc.value==="2.4.1"?(num($("#fAN").value)||""):"",qd:fc.value==="2.4.1"?($("#fQD").value||""):"",wn:isWalk(fc.value)?(num($("#fWN").value)||""):"",wd:isWalk(fc.value)?(num($("#fWD").value)||""):""};
     if(!o.date)return toast("Tarixi seçin");if(o.date<`${db.year}-01-01`&&db.arch&&db.arch[o.date.slice(0,4)])return toast(`${o.date.slice(0,4)}-ci il bağlanıb (arxivdədir). O ilə əməliyyat yazmaq üçün Parametrlər → İl arxivi → «Geri aç»`);if((o.inc>0)===(o.exp>0))return toast("Məbləği ya Mədaxil, ya Məxaric xanasına yazın");if(!o.cat)return toast("Kateqoriyanı seçin");
     const c=CAT[o.cat];if(c.k==="inc"&&o.exp>0)return toast("Bu mədaxil kateqoriyasıdır — məbləği Mədaxil xanasına yazın");if(c.k==="exp"&&o.inc>0)return toast("Bu məxaric kateqoriyasıdır — məbləği Məxaric xanasına yazın");
     if(o.aid.length)o.an=o.aid.length;
+    if(o.qd&&o.qd>o.date)return toast("Qərar tarixi ödəniş tarixindən sonra ola bilməz");
     if(o.aid.length){const s=r2(o.aid.reduce((a,r)=>a+num(r.amount),0));if(s!==o.exp)return toast(`Alanların məbləği (${fmt0(s)}) əməliyyat məbləğinə (${fmt0(o.exp)}) bərabər olmalıdır`)}
     if(ed){Object.assign(ed,o,{upd:new Date().toISOString()});editId=null;toast("Düzəldildi")}else{db.tx.push({id:uid(),acc,seq:Date.now(),...o});toast("Əlavə edildi")}
     save();render();if(ed)txReturn(ed.id);else setTimeout(()=>{const d=$("#fDate");if(d)d.focus()},30)};
@@ -566,8 +573,8 @@ function gfC(){const g={...db.settings.gf},m=mainGf();if(m)for(const k of["kom",
 const HAS_FW=()=>!!(HM&&HM.formWin);
 const QQ={on:false,kind:"",keys:[],i:0,done:0,skip:[],busy:false};
 const QK={aid:{t:"Maddi yardım",list:()=>aidRecs(perStart(),perEnd("Q4")).filter(r=>!r.gfSent).map(r=>r.txId+"|"+r.idx),
-    get:k=>{const[t,i]=k.split("|");const x=db.tx.find(z=>z.id===t);if(!x||!x.aid||!x.aid[+i])return null;return{r:x.aid[+i],full:{...x.aid[+i],date:x.date,txId:x.id,idx:+i,note:x.note}}},
-    sent:o=>!!o.r.gfSent,mark:o=>{o.r.gfSent=todayISO();delete o.r.gfNo},url:o=>({url:aidFormUrl(o.full),miss:[]}),label:o=>o.r.name},
+    get:k=>{const[t,i]=k.split("|");const x=db.tx.find(z=>z.id===t);if(!x||!x.aid||!x.aid[+i])return null;return{r:x.aid[+i],full:{...x.aid[+i],date:x.date,txId:x.id,idx:+i,note:x.note,qd:x.qd||""}}},
+    sent:o=>!!o.r.gfSent,mark:o=>{o.r.gfSent=todayISO();delete o.r.gfNo},url:o=>({url:aidFormUrl(o.full),miss:aidQd(o.full)?[]:["qərar tarixi"]}),label:o=>o.r.name},
   sd:{t:"Sosial dəstək",list:()=>sdTx(perStart(),perEnd("Q4")).filter(x=>!(x.sd&&x.sd.sent)).map(x=>x.id),
     get:k=>{const x=db.tx.find(z=>z.id===k);return x?{x}:null},sent:o=>!!(o.x.sd&&o.x.sd.sent),mark:o=>{o.x.sd={...sdOf(o.x),sent:todayISO()}},url:o=>sdFormUrl(o.x),label:o=>`${dmy(o.x.date)} ${o.x.note||""}`}};
 const qCur=()=>QQ.on?QK[QQ.kind].get(QQ.keys[QQ.i]):null;
@@ -648,7 +655,7 @@ function sdFixRun(){const L=sdMissing();if(!L.length){toast("Çatmayan məlumat 
   sdModal(L[0],ok=>{if(!ok)return;const R=sdMissing();if(R.length&&R[0].id!==L[0].id)setTimeout(sdFixRun,150);else if(!R.length)toast("Hamısı dolduruldu ✓")})}
 function rbExport(){if(ARCV)return;try{const y0=perStart(),y1=perEnd("Q4"),items=[];
     for(const k of QK.aid.list().concat(aidRecs(y0,y1).filter(r=>r.gfSent).map(r=>r.txId+"|"+r.idx))){const o=QK.aid.get(k);if(!o)continue;
-      items.push({k:"aid",key:k,date:o.full.date,label:o.r.name||"",sum:r2(num(o.r.amount)),P:aidParams(o.full),miss:[],sent:o.r.gfSent||""})}
+      items.push({k:"aid",key:k,date:o.full.date,label:o.r.name||"",sum:r2(num(o.r.amount)),P:aidParams(o.full),miss:aidQd(o.full)?[]:["qərar tarixi"],sent:o.r.gfSent||""})}
     for(const x of sdTx(y0,y1)){const r=sdFormUrl(x);items.push({k:"sd",key:x.id,date:x.date,label:x.note||"",sum:r2(num(x.exp)),P:r.P,miss:r.miss,sent:(x.sd&&x.sd.sent)||""})}
     localStorage.setItem("hm_rbq",JSON.stringify({t:Date.now(),year:db.year,items}))}catch(e){}}
 function rbImport(){if(ARCV)return;let L=null;try{L=JSON.parse(localStorage.getItem("ht_rbsent")||"null")}catch(e){}if(!Array.isArray(L)||!L.length)return;
@@ -749,10 +756,16 @@ function renderAidBox(){const box=$("#aidBox");if(!box)return;{const an=$("#fAN"
   box.querySelectorAll("[data-ad]").forEach(b=>b.onclick=()=>{aidDraft.splice(+b.dataset.ad,1);renderAidBox()});
   box.querySelectorAll("[data-ae]").forEach(b=>b.onclick=()=>recModal(aidDraft[+b.dataset.ae],()=>renderAidBox()));
   const fe=$("#fExp");if(fe&&!fe._aid){fe._aid=1;fe.addEventListener("change",()=>{if($("#fCat").value==="2.4.1"){if(aidDraft.length===1&&aidDraft[0]._auto)aidDraft[0].amount=r2(num(fe.value));renderAidBox()}})}}
+/* yeniləmə 28 (29.11 istifadəçi): «Maddi yardımın qərar tarixi» əvvəl ödəniş tarixi idi. İndi: əməliyyatın «Qərar tarixi» (x.qd);
+   boşdursa — əsas proqramdakı Rəyasət Heyəti protokolu (ödənişdən ≤14 gün əvvəl, «ht_prots»); o da yoxdursa — boş (RB-yə göndərilmir, «qərar tarixi» çatmır) */
+function protSug(d){try{const L=JSON.parse(localStorage.getItem("ht_prots")||"null");if(!Array.isArray(L)||!d)return"";const t=new Date(d+"T00:00:00");t.setDate(t.getDate()-14);
+  const lo=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`;
+  const c=L.filter(p=>p&&p.d&&p.d<=d&&p.d>=lo&&(!p.b||/rəyasət|icrayə|maddi yardım/i.test(p.b))).map(p=>p.d).sort();return c.length?c[c.length-1]:""}catch(e){return""}}
+function aidQd(r){const x=r&&r.txId?db.tx.find(z=>z.id===r.txId):null;return(r&&r.qd)||(x&&x.qd)||protSug(r&&r.date)}
 function aidFormUrl(r){return hmUrl("aid",GF_AID,aidParams(r))}
 function aidParams(r){const g=gfC(),m0=memById(r.mid);const m=m0||{birth:r.birth,fin:r.fin,unit:r.unit,pos:r.pos};
   const P=[[1939611843,g.kom],[1574752793,g.status],[1620127740,r.basis||"HİT təşəbbüsü"],[857251659,r.name],[1758916841,genderOf(r.name)],[499566886,m.birth],[634560310,m.fin],[1737834263,m0?(isOut(m0)?"Üzv deyil":"Üzvdür"):(r.member||"Üzvdür")],
-    [1821568140,m.unit],[1520630494,m.pos],[8382289,r.date],[756085820,r.appNo||"Yoxdur"],[2059320186,r.reason||reasonOf(r.note)],[2024510151,r.note],[616281675,r.docs||"Yoxdur"],[1874737903,r2(r.amount)],[1899185917,GFO.AID_FUND[0]],[654176471,r.date],[1723986893,r.date],[471159671,g.pay],[564085939,g.body]];
+    [1821568140,m.unit],[1520630494,m.pos],[8382289,r.date],[756085820,r.appNo||"Yoxdur"],[2059320186,r.reason||reasonOf(r.note)],[2024510151,r.note],[616281675,r.docs||"Yoxdur"],[1874737903,r2(r.amount)],[1899185917,GFO.AID_FUND[0]],[654176471,aidQd(r)],[1723986893,r.date],[471159671,g.pay],[564085939,g.body]];
   return P}
 function pAid(V){$("#ttl").textContent="Maddi yardım";topBtns([["⤓ Alanları Excel-dən idxal",aidImportExcel,"pri"],["⤒ Excel-ə çıxar",aidExport],["🖨 Çap",()=>doPrint("Maddi yardım siyahısı")]]);
   const s=perStart(),e=perEnd(aidPer),R=aidRecs(s,e);const noRec=db.tx.filter(x=>x.cat==="2.4.1"&&inRange(x.date,s,e)&&!(x.aid&&x.aid.length));

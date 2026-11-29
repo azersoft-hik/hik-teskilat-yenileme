@@ -1,5 +1,5 @@
 "use strict";
-const UI_VER=85; /* ekran hissəsinin versiyası — hər yeniləmədə artırılır */
+const UI_VER=90; /* ekran hissəsinin versiyası — hər yeniləmədə artırılır */
 /* ================= MİHİ RK-idarəetmə — Həmkarlar İttifaqı rayon komitəsinin təşkilati işi ================= */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -142,7 +142,7 @@ function bindArc(){$("#arcExit")?.addEventListener("click",arcClose);$("#arcDo")
   $("#arcLater")?.addEventListener("click",()=>{if(!guard())return;const d=new Date();d.setDate(d.getDate()+7);DB.arcSnooze=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;commit("7 gündən sonra yenə xatırladılacaq")});
   $$("[data-arcv]").forEach(b=>b.onclick=()=>arcOpen(b.dataset.arcv));$$("[data-arcu]").forEach(b=>b.onclick=()=>arcUndo(b.dataset.arcu))}
 /* Hesabata: maddi yardımla bağlı ərizələrin RB statusu («göndərildi» orada özü işarələnir) */
-function letBridgeOut(){try{localStorage.setItem("ht_gf",JSON.stringify(gfCfg()))}catch(e){}try{const F=DB.gfForms||{},o={};for(const k of["aid","sd"])if(F[k]&&F[k].id)o[k]={id:F[k].id,map:F[k].map};localStorage.setItem("ht_gfforms",JSON.stringify(o))}catch(e){}try{localStorage.setItem("ht_letrb",JSON.stringify((DB.letters||[]).filter(x=>x.aidKey).map(x=>({aidKey:x.aidKey,gfSent:x.gfSent||""}))))}catch(e){}try{localStorage.setItem("ht_mem",JSON.stringify({t:Date.now(),list:(DB.mem||[]).filter(m=>m&&m.name).map(m=>({id:m.id||("n:"+m.name),name:m.name||"",unit:m.unit||"",pos:m.pos||"",fin:m.fin||"",birth:m.birth||"",hired:m.hired||"",edu:m.edu||"",st:m.status||"",out:!!m.out,od:m.outDate||""}))}))}catch(e){} /* yeniləmə 78: Hesabat üzvləri buradan götürür */try{localStorage.setItem("ht_letn",JSON.stringify({let:(DB.letters||[]).filter(x=>!letRbOk(x)).length,rb:(DB.bodies||[]).reduce((a,b)=>a+(b.people||[]).filter(p=>rbNeed(b,p)).length,0)}))}catch(e){}}
+function letBridgeOut(){try{localStorage.setItem("ht_gf",JSON.stringify(gfCfg()))}catch(e){}try{const F=DB.gfForms||{},o={};for(const k of["aid","sd"])if(F[k]&&F[k].id)o[k]={id:F[k].id,map:F[k].map};localStorage.setItem("ht_gfforms",JSON.stringify(o))}catch(e){}try{localStorage.setItem("ht_letrb",JSON.stringify((DB.letters||[]).filter(x=>x.aidKey).map(x=>({aidKey:x.aidKey,gfSent:x.gfSent||""}))))}catch(e){}try{localStorage.setItem("ht_mem",JSON.stringify({t:Date.now(),list:(DB.mem||[]).filter(m=>m&&m.name).map(m=>({id:m.id||("n:"+m.name),name:m.name||"",unit:m.unit||"",pos:m.pos||"",fin:m.fin||"",birth:m.birth||"",hired:m.hired||"",edu:m.edu||"",st:m.status||"",out:!!m.out,od:m.outDate||""}))}))}catch(e){} /* yeniləmə 78: Hesabat üzvləri buradan götürür */try{localStorage.setItem("ht_prots",JSON.stringify((DB.prots||[]).filter(p=>p&&p.date).map(p=>({d:p.date,b:p.body||""}))))}catch(e){} /* yeniləmə 88: maddi yardımın qərar tarixi üçün (Hesabat) */try{localStorage.setItem("ht_letn",JSON.stringify({let:(DB.letters||[]).filter(x=>!letRbOk(x)).length,rb:(DB.bodies||[]).reduce((a,b)=>a+(b.people||[]).filter(p=>rbNeed(b,p)).length,0)}))}catch(e){}}
 
 /* ---------- lisenziya ---------- */
 /* Telefon / brauzer versiyası (WEB): lisenziya açarı brauzerdə yoxlanılır, cihaz kodu brauzerdə saxlanılır */
@@ -645,7 +645,11 @@ function gfxBind(){gxVahidBind();
   $$("[data-gfx-cancel]").forEach(b=>b.onclick=()=>{GXS.k=null;GXS.res=null;GXS.open=true;render()});
   const d=$("#gfxBox");if(d)d.addEventListener("toggle",()=>{GXS.open=d.open})}
 
-function gfOpenUrl(url){try{if(window.api&&window.api.formWin){window.api.formWin(url);return}}catch(e){}try{if(window.api&&window.api.openForm){window.api.openForm(url);return}}catch(e){}window.open(url,"_blank","noopener")}
+/* yeniləmə 87 (29.11 istifadəçi): RB formaları HƏMİŞƏ bu Google hesabı ilə (authuser). Dəyişmək: DB.gfAcc */
+const GF_ACC_DEF="farhadcafarov14@gmail.com";
+const gfAcc=()=>(DB&&DB.gfAcc)||GF_ACC_DEF;
+function gfWithAcc(url){try{const u=String(url||"");if(!gfExtOn())return u;if(!/^https:\/\/docs\.google\.com\/forms\//.test(u)||/[?&]authuser=/.test(u))return u;return u+(u.includes("?")?"&":"?")+"authuser="+encodeURIComponent(gfAcc())}catch(e){return url}}
+function gfOpenUrl(url){url=gfWithAcc(url);try{if(window.api&&window.api.formWin&&!gfExtOn()){window.api.formWin(url);return}}catch(e){}try{if(window.api&&window.api.openForm){window.api.openForm(url);return}}catch(e){}window.open(url,"_blank","noopener")}
 /* yeniləmə 81 (28.11 istifadəçi): 01.10.2026-dan əvvəlki bütün qeydlər RB formalarına artıq göndərilib — növbəyə və saylara düşmür */
 const RB_FROM="2026-10-01";
 const rbOld=d=>!!d&&String(d).slice(0,10)<RB_FROM;
@@ -737,7 +741,12 @@ const LS={noAuto:true,edit:null,confirm:null,draft:null,q:"",st:"",rb:"",pend:fa
    Yeni EXE-də forma proqramın öz pəncərəsində açılır, «Göndər»dən sonra ərizə özü «RB ✓» olur və növbəti ərizə həmin pəncərədə açılır.
    Köhnə EXE-də forma brauzerdə açılır, «Göndərdim → növbəti» düyməsi ilə keçilir. */
 const RQ={on:false,ids:[],i:0,done:0,skip:[],closed:false,busy:false};
-const HAS_FW=()=>HAS_API&&!!(window.api&&window.api.formWin);
+/* yeniləmə 89 (29.11 istifadəçi): Google proqramın pəncərəsində girişi bloklayır («brauzer təhlükəsiz deyil») → RB formaları standart olaraq
+   ADİ BRAUZERDƏ açılır (farhadcafarov14 hesabı ilə, authuser). Göndərəndən sonra «Göndərdim → növbəti». Ayar: RB forma ayarları → DB.gfExt (false = proqram pəncərəsi) */
+/* yeniləmə 90 (29.11 istifadəçi: «Göndərdim → növbəti» çətindir, əvvəlki kimi olsun): STANDART yenə proqramın öz pəncərəsi (girişsiz, göndərmə özü tanınır, növbəti özü açılır).
+   Brauzer yalnız ayarda işarələnsə (DB.gfExt===true). */
+const gfExtOn=()=>!!(DB&&DB.gfExt===true);
+const HAS_FW=()=>HAS_API&&!!(window.api&&window.api.formWin)&&!gfExtOn();
 const rqList=()=>{let L=letAll().filter(x=>!letRbOk(x));if(LS.st)L=L.filter(x=>x.status===LS.st);
   if(LS.q){const s=lc(LS.q);L=L.filter(x=>lc([x.no,x.from,x.name,x.fin,x.work,x.pos,x.summary].join(" ")).includes(s))}
   return L.sort(letCmp("noA"))};
@@ -1278,7 +1287,7 @@ function chDiff(){const S=DB.chSnap;if(!S)return[];const C=chSnap(),L=[],K=n=>nk
   return L}
 const chText=L=>`${DB.chSnap&&DB.chSnap.at?`${dmy(DB.chSnap.at)}-dən sonrakı dəyişikliklər`:"Dəyişikliklər"}:\n${L.map((x,i)=>`${i+1}) ${x}`).join("\n")}`;
 function chMig83(){if(DB.chSnap||ARCV||!licOk())return;DB.chSnap={...chSnap(),at:DB.ghSent||todayISO()};persist()}
-async function rbOpen(url){
+async function rbOpen(url){url=gfWithAcc(url);
   try{if(HAS_API&&window.api.openForm){if(await window.api.openForm(url))return true}
     else if(!HAS_API&&window.open(url,"_blank","noopener"))return true}catch(e){}
   try{await navigator.clipboard.writeText(url);toast("Link kopyalandı — brauzerdə yapışdırın");return true}catch(e){toast("Forma açılmadı");return false}}
@@ -2042,10 +2051,29 @@ const xqCur=()=>XQ.on?(rbxItems(XQ.k)||[]).find(x=>x.key===XQ.keys[XQ.i])||null:
 function xqStart(k){if(!guard())return;if(!gfCfg().kom){toast("Əvvəlcə «RB forma ayarları»nda rayon komitəsini seçin");gfAyarOpen();return}
   if(RQ.on)rqEnd(false);const L=(rbxItems(k)||[]).filter(x=>!x.sent);if(!L.length){toast("RB-yə göndəriləcək qeyd yoxdur");return}
   Object.assign(XQ,{on:true,k,keys:L.map(x=>x.key),i:0,done:0,skip:[],busy:false,closed:false});xqOpen()}
+/* yeniləmə 86 (28.11 istifadəçi): Maddi yardım RB formasında «Müraciətin qeydiyyat nömrəsi» və «müraciət tarixi» bağlı ərizədən.
+   Hesabat əməliyyatında ərizə № yoxdursa «Yoxdur» gedirdi, tarix isə yardımın tarixi idi. Ərizə aidKey = «txId|üzv» ilə tapılır (ad ilə dəqiqləşir). */
+/* «Maddi yardımın əsası» (1620127740): ərizə tapılsa «Üzvün müraciəti» (formada yalnız 2 seçim var: «Üzvün müraciəti» / «HİT təşəbbüsü» — 29.11 yoxlandı), tapılmasa «HİT təşəbbüsü» (formanın öz seçimləri, 28.11 istifadəçi) */
+function aidLetFix(k,x){const P=(x&&x.P)||[];if(k!=="aid"||!x.key)return P;const tx=String(x.key).split("|")[0];
+  const C=tx?letAll().filter(l=>l.aidKey&&String(l.aidKey).split("|")[0]===tx):[];
+  const nm=s=>lc(s).replace(/[«»"“”().,]/g," ").replace(/\s+/g," ").trim().split(" ").slice(0,2).sort().join(" "),want=nm(x.label);
+  let L=C.find(l=>nm(l.name)===want)||(C.length===1&&!want?C[0]:null);
+  /* yeniləmə 87 (29.11): ərizə əməliyyata bağlanmayıbsa (aidKey yoxdur/başqa üzvdür) — ad + tarix ilə axtarılır:
+     eyni ad (ilk 2 söz, sıra fərq etmir), ərizə yardımdan əvvəl və ən çox 120 gün əvvəl; ən yaxın tarixli ərizə */
+  if(!L&&want&&x.date){const hi=String(x.date).slice(0,10),lo=(()=>{const t=new Date(hi+"T00:00:00");t.setDate(t.getDate()-120);return t.toISOString().slice(0,10)})();
+    L=letAll().filter(l=>l.date&&nm(l.name)===want&&l.date<=hi&&l.date>=lo).sort((a,b)=>b.date.localeCompare(a.date))[0]||null}
+  /* «səbəb (geniş)» (2024510151): əməliyyatın qeydi («Maddi yardım (7 nəf.)») gedirdi → ərizənin qısa məzmunu; ərizə yoxdursa ümumi qeyd əvəzinə qısa səbəb.
+     «əlavə olunan sənədlər» (616281675): ərizə varsa «Ərizə» (28.11 istifadəçi) */
+  const reason=(P.find(p=>p[0]===2059320186)||[])[1]||"",generic=v=>!v||/^maddi\s*yard.m\s*(\(\s*\d+\s*n.f\.?\s*\))?\s*(—.*)?$/i.test(String(v).trim());
+  /* yeniləmə 88: qərar tarixi ərizədən əvvəl ola bilməz — xəbərdarlıq (dəyər dəyişdirilmir) */
+  {const qd=(P.find(p=>p[0]===654176471)||[])[1]||"";if(L&&L.date&&qd&&qd<L.date)setTimeout(()=>toast(`Diqqət: ${x.label||""} — qərar tarixi (${dmy(qd)}) ərizə tarixindən (${dmy(L.date)}) əvvəldir. Formada yoxlayın.`),400)}
+  return P.map(([e,v])=>e===1620127740?[e,L?"Üzvün müraciəti":"HİT təşəbbüsü"]
+    :e===2024510151?[e,L&&L.summary?L.summary:generic(v)?reason:v]
+    :!L?[e,v]:e===616281675&&(!v||v==="Yoxdur")?[e,"Ərizə"]:e===756085820&&L.no&&(!v||v==="Yoxdur")?[e,L.no]:e===8382289&&L.date?[e,L.date]:[e,v])}
 function xqOpen(){XQ.busy=false;XQ.closed=false;
   while(XQ.i<XQ.keys.length){const x=xqCur();if(!x||x.sent){XQ.i++;continue}
     if(x.miss&&x.miss.length){XQ.skip.push(`${x.label} (${x.miss.join(", ")})`);XQ.i++;continue}
-    gfOpenUrl(rbxUrl(XQ.k,x.P));render();return}
+    gfOpenUrl(rbxUrl(XQ.k,aidLetFix(XQ.k,x)));render();return}
   xqEnd(true)}
 function xqSent(){const x=xqCur();if(!x||XQ.busy)return;XQ.busy=true;rbxMark(XQ.k,x.key);XQ.done++;XQ.i++;
   const more=XQ.keys.slice(XQ.i).some(k=>{const z=(rbxItems(XQ.k)||[]).find(y=>y.key===k);return z&&!z.sent&&!(z.miss&&z.miss.length)});
@@ -2103,6 +2131,9 @@ function rbfHTML(){const g=gfCfg(),S=lsJ("ht_gfstat",null),A=rbxItems("aid"),D=r
       <div class="row2"><div class="fld"><label for="g-iqt">İqtisadi rayon</label><select id="g-iqt">${gopt(GFO.IQT,g.iqt)}</select></div>
         <div class="fld"><label for="g-ray">Rayon / şəhər</label><select id="g-ray">${gopt(GFO.RAY,g.ray)}</select></div></div>
       <div class="fld"><label for="g-resp">Cavabdeh şəxs / icraçı (A.S.A.)</label><input id="g-resp" value="${esc(g.resp)}"></div>
+      <div class="fld"><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="g-ext"${gfExtOn()?" checked":""} style="width:auto"> RB formalarını adi brauzerdə aç (Google hesabı ilə)</label>
+        <span class="help">Tövsiyə: İŞARƏSİZ — forma proqramın öz pəncərəsində açılır, göndərmə özü tanınır, növbəti özü açılır (Google girişi lazım deyil: e-poçt RB-yə getmir). İşarəli: brauzerdə bu hesabla açılır, hər formadan sonra proqramda «Göndərdim → növbəti» basmaq lazımdır.</span></div>
+      <div class="fld"><label for="g-acc">Google hesabı (RB formaları üçün)</label><input id="g-acc" value="${esc(gfAcc())}" placeholder="${esc(GF_ACC_DEF)}"></div>
       <div class="form-actions"><button class="btn primary" type="button" id="gSave">Yadda saxla</button></div></details>
     <details class="gf" id="gfxBox"${GXS.open?" open":""} style="margin-top:10px"><summary><b>Formaların linkləri</b> — Vahid Hesabat Formasından avtomatik götürülür ${GXV.at?`<span class="mut">(son yoxlama ${dmy(GXV.at)})</span>`:""}</summary>${gxVahidHTML()}</details></div>`}
 function bindRbf(){const S=lsJ("ht_gfstat",null);if(HAS_API&&window.api.formRead&&!rbxBusy&&(!S||Date.now()-Date.parse(S.at)>3600e3))setTimeout(rbxCheck,50);
@@ -2131,7 +2162,7 @@ function bindRbf(){const S=lsJ("ht_gfstat",null);if(HAS_API&&window.api.formRead
   $("#xqSent")?.addEventListener("click",xqSent);$("#xqRe")?.addEventListener("click",xqOpen);$("#xqSkip")?.addEventListener("click",()=>{XQ.i++;xqOpen()});$("#xqStop")?.addEventListener("click",()=>xqEnd(false));
   $("#rqSent")?.addEventListener("click",rqSent);$("#rqRe")?.addEventListener("click",()=>{RQ.i=Math.min(RQ.i,RQ.ids.length);rqOpen()});
   $("#rqSkip")?.addEventListener("click",()=>{RQ.i++;rqOpen()});$("#rqStop")?.addEventListener("click",()=>rqEnd(false));
-  gfxBind();$("#gSave").onclick=()=>{DB.gf={kom:$("#g-kom").value,iqt:$("#g-iqt").value,ray:$("#g-ray").value,resp:normName($("#g-resp").value)};commit("RB forma ayarları yadda saxlandı")}}
+  gfxBind();$("#gSave").onclick=()=>{DB.gf={kom:$("#g-kom").value,iqt:$("#g-iqt").value,ray:$("#g-ray").value,resp:normName($("#g-resp").value)};DB.gfExt=!!$("#g-ext").checked;{const a=$("#g-acc").value.trim();DB.gfAcc=a&&a!==GF_ACC_DEF?a:undefined}commit("RB forma ayarları yadda saxlandı")}}
 window.addEventListener("storage",e=>{if((e.key==="hm_rbq"||e.key==="ht_gfstat")&&UI.tab==="rbf"&&!XQ.on&&!RQ.on)render()});
 /* ---- yeniləmə 68: RB formalarının vəziyyəti (açıq / bağlı / giriş tələb edir) — Hesabatın «RB hesabat formaları» mərkəzi üçün.
    Hesabat localStorage «ht_gfstat_req» yazır → burada yoxlanır (formRead yalnız əsas pəncərədədir) → nəticə «ht_gfstat». EXE lazım deyil. */
