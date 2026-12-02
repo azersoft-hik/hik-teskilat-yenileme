@@ -1,12 +1,12 @@
 {
  "product": "hik-maliyye",
- "ui": 30,
+ "ui": 31,
  "minMain": 1,
  "files": [
   {
    "path": "index.html",
-   "size": 147348,
-   "sha256": "f86277f446fe1bca606d41555618422006d4cb39f27cc22ce51f18e09ddc7767"
+   "size": 148350,
+   "sha256": "15543a6527ff50af4fa6fcf9725d5d1492419cbfa2b29d3a35c6dbeea6b6078e"
   },
   {
    "path": "icon.png",

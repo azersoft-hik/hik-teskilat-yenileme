@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HİK-maliyyə — Gəlir və xərclər uçotu</title>
+<title>MİHİ RK-maliyyə — Gəlir və xərclər uçotu</title>
 <style>
 :root{--ink:#16313a;--mut:#5d7480;--line:#d5e0e4;--bg:#eef3f4;--card:#fff;--pri:#0f6e7a;--pri2:#0b5560;--acc:#b8860b;--ok:#2e7d32;--bad:#c62828;--inc:#1b6e3a;--exp:#9b2c2c;--soft:#f4f8f9}
 *{box-sizing:border-box}
@@ -19,6 +19,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .org{margin:0 14px 10px;font-size:12px;opacity:.85;line-height:1.3}
 nav{flex:1;overflow:auto;padding:4px 8px}
 nav button{display:flex;width:100%;align-items:center;gap:10px;border:0;background:none;color:#e6f3f5;padding:9px 10px;border-radius:8px;cursor:pointer;text-align:left;font-size:14px}
+#goMain{display:flex;align-items:center;gap:8px;width:calc(100% - 20px);margin:0 10px 8px;padding:9px 10px;border:1px solid rgba(255,255,255,.35);border-top-color:rgba(255,255,255,.35);border-radius:8px;background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-align:left}#goMain:hover{background:rgba(255,255,255,.18)}#goMain:focus-visible{outline:2px solid #fff;outline-offset:2px}
 nav button:hover{background:rgba(255,255,255,.1)}
 nav button.on{background:#fff;color:var(--pri2);font-weight:600}
 nav .grp{font-size:11px;text-transform:uppercase;letter-spacing:.8px;opacity:.6;margin:12px 10px 4px}
@@ -137,13 +138,14 @@ nav button{font-size:14.5px}
 </head>
 <body>
 <aside id="side">
-  <div class="brand"><img src="logo.png" alt=""><div><b>HİK-maliyyə</b><small>Gəlir və xərclər uçotu</small></div></div>
+  <div class="brand"><img src="logo.png" alt=""><div><b>MİHİ RK-maliyyə</b><small>Gəlir və xərclər uçotu</small></div></div>
+  <button type="button" id="goMain" class="gomain noprint" title="MİHİ RK-idarəetmə — əsas pəncərəyə keç (üzvlər, ərizələr, RB formaları)">📋 MİHİ RK-idarəetmə</button>
   <div class="org" id="orgName"></div>
   <nav id="nav"></nav>
-  <div class="sidefoot"><div>AzerSoft LLC · HİK-maliyyə 1.0.0</div><span class="lic" id="licPill">Lisenziya…</span></div>
+  <div class="sidefoot"><div>AzerSoft LLC · MİHİ RK-maliyyə</div><span class="lic" id="licPill">Lisenziya…</span></div>
 </aside>
 <main id="main"><div class="top"><h1 id="ttl"></h1><div class="row noprint" id="topBtns"></div><button class="btn noprint" type="button" id="rlBtn" title="Yenilə (Ctrl+R) — ekranı yenidən yükləyir, məlumatlar itmir" aria-label="Yenilə" style="font-size:17px;padding:6px 11px">⟳</button></div><div class="wrap" id="view"></div>
-<div class="foot noprint">© 2026 AzerSoft LLC · HİK-maliyyə</div></main>
+<div class="foot noprint">© 2026 AzerSoft LLC · MİHİ RK-maliyyə</div></main>
 <div id="toast"></div>
 <script>
 /* Diaqnostika: başlanğıcda xəta olarsa ekranda və jurnalda göstərilir */
@@ -156,9 +158,9 @@ window.addEventListener("unhandledrejection",e=>__showErr("Promise: "+(e.reason&
 <script src="xlsx.full.min.js"></script>
 <script>
 "use strict";
-const UI_VER=30; /* 30: «Bir neçə ay» bölgüsü (x.pms=[{m,s}]). 29: üzvlük haqqında «Hansı ay üçün» (x.pm) — gecikən ödəniş 40% cədvəlində aid olduğu aya düşür */
+const UI_VER=31; /* 30: «Bir neçə ay» bölgüsü (x.pms=[{m,s}]). 29: üzvlük haqqında «Hansı ay üçün» (x.pm) — gecikən ödəniş 40% cədvəlində aid olduğu aya düşür */
 /* =================================================================
-   HİK-maliyyə (AzerSoft LLC) — yalnız maliyyə: Bank, Biznes kart, Kassa,
+   MİHİ RK-maliyyə (AzerSoft LLC) — yalnız maliyyə: Bank, Biznes kart, Kassa,
    rəsmi hesabat (Cədvəl №1, №2), əlavə cədvəllər, Birlik hesabatı,
    40% ayırmalar, ezamiyyə, RB onlayn formaları.
    ================================================================= */
@@ -883,7 +885,7 @@ function pSet(V){$("#ttl").textContent="Parametrlər";const S=db.settings,g=S.gf
   $("#bNow").onclick=async()=>{const r=await HM.backupNow();toast(r&&r.ok?"Ehtiyat nüsxə saxlanıldı":"Əvvəlcə qovluq seçin");render()};
   $("#bOpen").onclick=()=>HM.openBackupDir();
   $("#bSave").onclick=()=>{const b=new TextEncoder().encode(JSON.stringify(db,null,1));HM.saveFile(`HIK-maliyye_${todayISO()}.json`,b,"json")};
-  $("#bRest").onclick=async()=>{const t=await HM.openFile();if(!t)return;let d;try{d=JSON.parse(t)}catch(e){return toast("Fayl oxunmadı")}if(!d||!d.ver||!Array.isArray(d.tx))return toast("Bu, HİK-maliyyə nüsxəsi deyil");
+  $("#bRest").onclick=async()=>{const t=await HM.openFile();if(!t)return;let d;try{d=JSON.parse(t)}catch(e){return toast("Fayl oxunmadı")}if(!d||!d.ver||!Array.isArray(d.tx))return toast("Bu, MİHİ RK-maliyyə nüsxəsi deyil");
     if(!confirm(`Nüsxədə ${d.tx.length} əməliyyat var. Hazırkı məlumatlar onunla əvəz edilsin?`))return;HM.snapshot("berpa");db=d;load2(d);save();render();toast("Bərpa edildi")};
   $("#sImp").onclick=importExcel;$("#sLic").onclick=licModal;
   $("#sOld").onclick=()=>{if(!ch())return;const o=HM&&HM.oldSettings?HM.oldSettings():null;if(!o)return toast("Bu kompüterdə köhnə HİK-hesabat məlumatı tapılmadı");
@@ -979,6 +981,8 @@ function memSync(){if(ARCV)return false;let S=null;try{S=JSON.parse(localStorage
   return ch}
 const memMainMsg=()=>toast("Üzvlər əsas proqramda düzəldilir: «Üzvlər» bölməsi");
 /* ---------- başlanğıc ---------- */
+/* yeniləmə 31: «📋 MİHİ RK-idarəetmə» — əsas pəncərəyə keçid. Yeni EXE-də (preload showMain) birbaşa; köhnə EXE-də əsas pəncərəyə «ht_gomain» siqnalı */
+try{$("#goMain").onclick=()=>{try{if(HM&&HM.showMain){HM.showMain();return}}catch(e){}try{localStorage.setItem("ht_gomain",String(Date.now()))}catch(e){}}}catch(e){}
 try{$("#rlBtn").onclick=()=>{if(HM&&HM.uiReload)HM.uiReload();else location.reload()}}catch(e){}
 try{load();if(letRbSync())save();else aidBridgeOut()}catch(e){__showErr("load: "+(e.stack||e))}
 try{memSync()}catch(e){__showErr("üzvlər (əsas proqram): "+(e.stack||e))}

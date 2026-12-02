@@ -1,5 +1,5 @@
 "use strict";
-const UI_VER=91; /* ekran hissəsinin versiyası — hər yeniləmədə artırılır */
+const UI_VER=92; /* ekran hissəsinin versiyası — hər yeniləmədə artırılır */
 /* ================= MİHİ RK-idarəetmə — Həmkarlar İttifaqı rayon komitəsinin təşkilati işi ================= */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1019,7 +1019,7 @@ function render(){
   document.documentElement.dataset.sec=PARENT[UI.tab]||UI.tab;
   $("#hdrOrg").textContent=DB.org||DEF_ORG;
   const cnt={mem:active().length,bodies:DB.bodies.length,vet:active().filter(m=>statusParts(m.status).some(p=>!isChairSt(p))).length,chairs:active().filter(isOrgChair).length,orgs:DB.orgs.filter(orgActive).length,events:DB.events.length,prots:DB.prots.length,plens:DB.plens.length,acts:(DB.acts||[]).length,contracts:DB.contracts.length,trainings:(DB.trainings||[]).length,letters:(DB.letters||[]).filter(x=>x.status==="Baxılır").length,rbf:rbxUnsent()};
-  $("#tabs").innerHTML=TABS.map(([k,l])=>`<button class="tab" role="tab" data-tab="${k}" aria-selected="${UI.tab===k||PARENT[UI.tab]===k}">${l}${cnt[k]?`<span class="n">${cnt[k]}</span>`:""}</button>`).join("")+(HAS_API&&window.api.openHesabat?`<button class="tab tab-hes" type="button" style="margin-left:auto;color:#fff;font-weight:700" data-open="hesabat" title="HİK-maliyyə — gəlir və xərclər uçotu (ayrıca pəncərədə açılır)">📊 Hesabat</button>`:"");
+  $("#tabs").innerHTML=TABS.map(([k,l])=>`<button class="tab" role="tab" data-tab="${k}" aria-selected="${UI.tab===k||PARENT[UI.tab]===k}">${l}${cnt[k]?`<span class="n">${cnt[k]}</span>`:""}</button>`).join("")+(HAS_API&&window.api.openHesabat?`<button class="tab tab-hes" type="button" style="margin-left:auto;color:#fff;font-weight:700" data-open="hesabat" title="MİHİ RK-maliyyə — gəlir və xərclər uçotu (ayrıca pəncərədə açılır)">📊 Hesabat</button>`:"");
   licBar();
   const v=$("#view");
   const R={home:homeHTML,mem:memHTML,bodies:bodiesHTML,vet:vetHTML,orgs:()=>regHTML("orgs"),events:()=>regHTML("events"),prots:()=>regHTML("prots"),plens:()=>regHTML("plens"),acts:()=>{if(!DB.acts)DB.acts=[];return regHTML("acts")},contracts:()=>regHTML("contracts"),trainings:()=>{if(!DB.trainings)DB.trainings=[];return regHTML("trainings")},cal:calHTML,chairs:chairsHTML,dues:duesHTML,letters:lettersHTML,rbf:rbfHTML,settings:settingsHTML}[UI.tab];
@@ -2307,6 +2307,8 @@ async function gfStatCheck(){if(gfStatBusy||!HAS_API||!window.api.formRead)retur
     localStorage.setItem("ht_gfstat",JSON.stringify({at:new Date().toISOString(),f}))}catch(e){}
   finally{gfStatBusy=false}}
 window.addEventListener("storage",e=>{if(e.key==="ht_gfstat_req"&&e.newValue)gfStatCheck()});
+/* yeniləmə 92: Hesabatdakı «📋 MİHİ RK-idarəetmə» düyməsi (köhnə EXE) — əsas pəncərə özünü önə gətirir */
+window.addEventListener("storage",e=>{if(e.key==="ht_gomain"&&e.newValue)try{window.focus()}catch(x){}});
 load();letMigrate46();letMigrate46b();rbMig82();chMig83();if(letAidSync())persist();else letBridgeOut();letSyncMsg="";render();
 /* Hesabat pəncərəsindən qayıdanda maddi yardımlar ərizələrə köçürülür */
 window.addEventListener("focus",()=>{try{letSyncNow()}catch(e){}});
