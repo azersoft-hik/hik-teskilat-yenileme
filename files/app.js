@@ -1,5 +1,5 @@
 "use strict";
-const UI_VER=98; /* ekran hissəsinin versiyası — hər yeniləmədə artırılır */
+const UI_VER=100; /* ekran hissəsinin versiyası — hər yeniləmədə artırılır */
 /* ================= MİHİ RK-idarəetmə — Həmkarlar İttifaqı rayon komitəsinin təşkilati işi ================= */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -64,7 +64,7 @@ function load(){let d=null;try{d=HAS_API?window.api.load():JSON.parse(localStora
   if(!DB.contracts)DB.contracts=[];
   if(!DB.acts)DB.acts=[]; /* yeniləmə 61: Aktlar */
   if(!DB.trainings)DB.trainings=[]; /* yeniləmə 91: Təlimlər (RB «Təlim, kurs, seminar» reyestri) */
-  /* Şəmkir RK-nın istəyi ilə bir dəfəlik: Excel vərəqindən gəlmiş köhnə xaric siyahısı silinir (əvvəl ehtiyat nüsxə). Başqa təşkilatlara toxunmur */
+  /* Şəmkir RK-nin istəyi ilə bir dəfəlik: Excel vərəqindən gəlmiş köhnə xaric siyahısı silinir (əvvəl ehtiyat nüsxə). Başqa təşkilatlara toxunmur */
   if(!DB.outCut1&&/şəmkir/.test(lc(DB.org))){const keep=DB.mem.filter(m=>!(m.out&&/^Excel:/.test(m.outNote||"")));
     if(keep.length<DB.mem.length){if(HAS_API)window.api.snapshot("xaric-excel-silinmeden-once");DB.mem=keep}DB.outCut1=1;persist()}
   /* bir dəfəlik: ümumi siyahıda qırmızı olanlar (işdən azad) «xaric olunanlar» siyahısına */
@@ -143,7 +143,7 @@ function bindArc(){$("#arcExit")?.addEventListener("click",arcClose);$("#arcDo")
   $("#arcLater")?.addEventListener("click",()=>{if(!guard())return;const d=new Date();d.setDate(d.getDate()+7);DB.arcSnooze=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;commit("7 gündən sonra yenə xatırladılacaq")});
   $$("[data-arcv]").forEach(b=>b.onclick=()=>arcOpen(b.dataset.arcv));$$("[data-arcu]").forEach(b=>b.onclick=()=>arcUndo(b.dataset.arcu))}
 /* Hesabata: maddi yardımla bağlı ərizələrin RB statusu («göndərildi» orada özü işarələnir) */
-function letBridgeOut(){try{localStorage.setItem("ht_gf",JSON.stringify(gfCfg()))}catch(e){}try{const F=DB.gfForms||{},o={};for(const k of["aid","sd"])if(F[k]&&F[k].id)o[k]={id:F[k].id,map:F[k].map};localStorage.setItem("ht_gfforms",JSON.stringify(o))}catch(e){}try{localStorage.setItem("ht_letrb",JSON.stringify((DB.letters||[]).filter(x=>x.aidKey).map(x=>({aidKey:x.aidKey,gfSent:x.gfSent||""}))))}catch(e){}try{localStorage.setItem("ht_mem",JSON.stringify({t:Date.now(),list:(DB.mem||[]).filter(m=>m&&m.name).map(m=>({id:m.id||("n:"+m.name),name:m.name||"",unit:m.unit||"",pos:m.pos||"",fin:m.fin||"",birth:m.birth||"",hired:m.hired||"",edu:m.edu||"",st:m.status||"",out:!!m.out,od:m.outDate||""}))}))}catch(e){} /* yeniləmə 78: Hesabat üzvləri buradan götürür */try{localStorage.setItem("ht_prots",JSON.stringify((DB.prots||[]).filter(p=>p&&p.date).map(p=>({d:p.date,b:p.body||""}))))}catch(e){} /* yeniləmə 88: maddi yardımın qərar tarixi üçün (Hesabat) */try{localStorage.setItem("ht_letn",JSON.stringify({let:(DB.letters||[]).filter(x=>!letRbOk(x)).length,rb:(DB.bodies||[]).filter(rbInForm).reduce((a,b)=>a+(b.people||[]).filter(p=>rbNeed(b,p)).length,0)}))}catch(e){}}
+function letBridgeOut(){try{localStorage.setItem("ht_gf",JSON.stringify(gfCfg()))}catch(e){}try{localStorage.setItem("ht_orgs",JSON.stringify({t:Date.now(),list:(DB.orgs||[]).filter(o=>o&&o.name&&(o.state||"Fəaliyyətdədir")!=="Qoşulacaq").map(o=>({name:o.name,rk:isRK(o)?1:0}))}))}catch(e){} /* yeniləmə 99: Hesabatın «RB-yə ayırmalar» 100% cədvəli üçün ilk təşkilatlar */try{const F=DB.gfForms||{},o={};for(const k of["aid","sd"])if(F[k]&&F[k].id)o[k]={id:F[k].id,map:F[k].map};localStorage.setItem("ht_gfforms",JSON.stringify(o))}catch(e){}try{localStorage.setItem("ht_letrb",JSON.stringify((DB.letters||[]).filter(x=>x.aidKey).map(x=>({aidKey:x.aidKey,gfSent:x.gfSent||""}))))}catch(e){}try{localStorage.setItem("ht_mem",JSON.stringify({t:Date.now(),list:(DB.mem||[]).filter(m=>m&&m.name).map(m=>({id:m.id||("n:"+m.name),name:m.name||"",unit:m.unit||"",pos:m.pos||"",fin:m.fin||"",birth:m.birth||"",hired:m.hired||"",edu:m.edu||"",st:m.status||"",out:!!m.out,od:m.outDate||""}))}))}catch(e){} /* yeniləmə 78: Hesabat üzvləri buradan götürür */try{localStorage.setItem("ht_prots",JSON.stringify((DB.prots||[]).filter(p=>p&&p.date).map(p=>({d:p.date,b:p.body||""}))))}catch(e){} /* yeniləmə 88: maddi yardımın qərar tarixi üçün (Hesabat) */try{localStorage.setItem("ht_letn",JSON.stringify({let:(DB.letters||[]).filter(x=>!letRbOk(x)).length,rb:(DB.bodies||[]).filter(rbInForm).reduce((a,b)=>a+(b.people||[]).filter(p=>rbNeed(b,p)).length,0)}))}catch(e){}}
 
 /* ---------- lisenziya ---------- */
 /* Telefon / brauzer versiyası (WEB): lisenziya açarı brauzerdə yoxlanılır, cihaz kodu brauzerdə saxlanılır */
@@ -539,7 +539,7 @@ const GFX={
     [1699861456,3,"Sədri olduğunuz Rayon / Şəhər komitəsini seçin","Rayon komitəsi",/komitə/],[1130563132,0,"Sədrin adı soyadı ata adı","Sədr",/sədrin/],[1557149711,0,"Əlaqə nömrəniz","Əlaqə nömrəsi",/əlaqə/],
     [1867230415,2,"Hesabat dövründə siz tərəfdən üzvlər üçün kurs, təlim, seminar və s. təşkil olunubmu?","Təşkil olunubmu",/təşkil olunubmu/],[940515320,0,"Tədbirdə iştirak etmiş HİT üzvünün adı, soyadı, atasının adı","İştirakçı",/iştirak etmiş/],
     [1849343313,2,"İştirakçının cinsi","Cinsi",/cins/],[128492276,9,"İştirakçının doğum tarixi","Doğum tarixi",/doğum/],[167494225,0,"İşlədiyi təşkilatın adı","İş yeri",/təşkilatın adı/],[737237578,0,"İşlədiyi təşkilatda vəzifəsi","Vəzifə",/təşkilatda vəzifəsi/],
-    [435834551,0,"Həmkarlar İttifaqı təşkilatında vəzifəsi (varsa)","HİT vəzifəsi",/ittifaqı təşkilatında vəzifə/],[238978758,9,"Həmkarlar İttifaqı təşkilatında fəaliyyətə başlama tarixi (varsa)","HİT-də başlama",/başlama tarixi \(varsa/],
+    [435834551,0,"Həmkarlar İttifaqı təşkilatında vəzifəsi (varsa)","HİT vəzifəsi",/ittifaqı təşkilatında vəzifə/],[238978758,9,"Həmkarlar İttifaqı təşkilatında fəaliyyətə başlama tarixi (varsa)","Başlama tarixi (HİT)",/başlama tarixi \(varsa/],
     [389059224,0,"İştirak etdiyi tədbirin adı","Tədbirin adı",/tədbirin adı/],[696486706,2,"Tədbirin formatı","Format",/formatı/],[1249018785,2,"Tədbirin növü","Növ",/növü/],[64439773,1,"Tədbirin (kursun, təlimin, seminarın və s.) mövzusu","Mövzu",/mövzusu/],
     [1685262233,9,"Tədbirin (kursun, təlimin, seminarın və s.) başlama tarixi","Başlama",/başlama tarixi/],[1731545598,9,"Tədbirin (kursun, təlimin, seminarın və s.) bitmə tarixi","Bitmə",/bitmə/],
     [495313739,0,"Tədbirin (kursun, təlimin, seminarın və s.) keçirildiyi ölkə","Ölkə",/ölkə/],[576705605,2,"Tədbirin (kursun, təlimin, seminarın və s.) Keçirildiyi yer-Rayon/Şəhər","Rayon/şəhər",/rayon\/şəhər/],
@@ -1353,7 +1353,7 @@ function ghGuess(o,L,used){const F=L.map(ghFold);
   F.forEach((t,i)=>{if(used.has(L[i])||/(rayon|seher) komitesi/.test(t))return;let sc=0;for(const p of ph)if(t.includes(p))sc+=p.length;if(sc>bs){bs=sc;best=i}});
   return best>=0?L[best]:""}
 function ghAutoRows(){const L=ghRowsMine();if(!L)return false;DB.ghRow=DB.ghRow||{};let ch=false;
-  /* yeniləmə 96: səhv uyğunluğu təmizlə — ilk təşkilat «rayon/şəhər komitəsi» sırasında, sıra siyahıda yoxdur və ya iki təşkilat eyni sırada (RK-dan başqası silinir) */
+  /* yeniləmə 96: səhv uyğunluğu təmizlə — ilk təşkilat «rayon/şəhər komitəsi» sırasında, sıra siyahıda yoxdur və ya iki təşkilat eyni sırada (RK-dən başqası silinir) */
   {const K=/(rayon|seher) komitesi/,seen=new Map(),all=ghRowsAll()||[];for(const o of ghOrgs()){const r=DB.ghRow[o.id];if(!r)continue;
     if((!isRK(o)&&K.test(ghFold(r)))||!all.includes(r)){delete DB.ghRow[o.id];ch=true;continue}
     if(seen.has(r)){const p=seen.get(r);const drop=isRK(o)?p:o;delete DB.ghRow[drop.id];ch=true;if(drop===p)seen.set(r,o);continue}seen.set(r,o)}}
@@ -1845,7 +1845,7 @@ function settingsHTML(){const bi=HAS_API?window.api.backupInfo():null;
     <div id="wbAsk" class="notice" hidden style="margin-top:12px"></div></section>`}
   ${arcSetHTML()}
   <section class="card"><h2>Lisenziya</h2><p>${ls}</p>${midHTML()}
-    <p class="hint">Açar almaq üçün kompüter kodunu AzerSoft LLC-yə göndərin. Açar yalnız bu kompüterdə və yalnız MİHİ RK-idarəetməda işləyir.</p>
+    <p class="hint">Açar almaq üçün kompüter kodunu AzerSoft LLC-yə göndərin. Açar yalnız bu kompüterdə və yalnız MİHİ RK-idarəetmədə işləyir.</p>
     <div class="fld"><label for="lic-key">Lisenziya açarı</label><textarea id="lic-key" rows="3" class="mono" placeholder="HTS1.…"></textarea></div>
     <div class="form-actions" style="margin-top:8px"><button class="btn primary" id="licSave">Aktivləşdir</button><span class="form-msg" id="licMsg"></span></div></section>
   <p class="mut" style="text-align:center">MİHİ RK-idarəetmə ${(()=>{try{return(HAS_API&&window.api.uiInfo&&window.api.uiInfo().app)||"1.2.0"}catch(e){return"1.2.0"}})()} · yeniləmə ${UI_VER}${HAS_API&&window.api.uiInfo&&window.api.uiInfo().fromUpdate?" (yeniləmədən)":""} · AzerSoft LLC</p></div>`}
