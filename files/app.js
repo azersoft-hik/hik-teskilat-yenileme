@@ -1,5 +1,5 @@
 "use strict";
-const UI_VER=96; /* ekran hissəsinin versiyası — hər yeniləmədə artırılır */
+const UI_VER=98; /* ekran hissəsinin versiyası — hər yeniləmədə artırılır */
 /* ================= MİHİ RK-idarəetmə — Həmkarlar İttifaqı rayon komitəsinin təşkilati işi ================= */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -2317,7 +2317,9 @@ function rbfHTML(){const g=gfCfg(),S=lsJ("ht_gfstat",null),A=rbxItems("aid"),D=r
     const st=rbxSt(k);if(st==="closed")return`<button class="btn sm" type="button" disabled title="Forma bağlıdır">▶ Göndər (${n})</button> <button class="btn ghost sm" type="button" data-rbx-go="${k}" title="Forma bağlı görünür — yenə də açmağa cəhd et">yenə də aç</button>`;
     return`<button class="btn primary sm" type="button" data-rbx-go="${k}" title="Göndərilməmiş qeydlər bir-birinin ardınca açılır">▶ Göndər (${n})</button>`};
   const noHes=`<span class="mut">məlumat Hesabatdan gəlir — Hesabatı bir dəfə açın</span>`;
-  const row=(n,t,chip,info,act)=>`<tr><td class="num">${n}</td><td><b>${t}</b></td><td>${chip}</td><td style="font-size:13px">${info}</td><td style="text-align:right;white-space:nowrap">${act}</td></tr>`;
+  /* yeniləmə 97 (istifadəçi): hər sətirdə «Formanı aç» — boş forma (3-cü sətirdə əvvəldən var) */
+  const RBX_FK={1:"tl",2:"sd",4:"out",5:"rv",6:"let",7:"aid","+":"rb"};
+  const row=(n,t,chip,info,act)=>`<tr><td class="num">${n}</td><td><b>${t}</b></td><td>${chip}</td><td style="font-size:13px">${info}</td><td style="text-align:right;white-space:nowrap">${act}${RBX_FK[n]?` <button class="btn sm" type="button" data-rbx-form="${RBX_FK[n]}" title="Boş formanı açır">Formanı aç</button>`:""}</td></tr>`;
   const dash=`<span class="mut">—</span>`;
   const login=["aid","sd","let"].some(k=>rbxSt(k)==="login")?`<div class="gf-bar" style="display:block;margin:8px 0">«Giriş tələb edir» — RB formanı yalnız icazəli Google hesablarına açıb. Öz gmail-inizi icazəli siyahıya əlavə etmələrini RB-dən xahiş edin; sonra «RB forması» pəncərəsində həmin hesabla bir dəfə daxil olun (giriş yadda qalır).</div>`:"";
   const fx=gfxGet("aid")||gfxGet("sd")||gfxGet("let");
@@ -2330,17 +2332,17 @@ function rbfHTML(){const g=gfCfg(),S=lsJ("ht_gfstat",null),A=rbxItems("aid"),D=r
     <div class="tbl-wrap"><table class="reg"><thead><tr><th class="num">№</th><th>Hesabat</th><th>Forma</th><th>Qeydlər</th><th></th></tr></thead><tbody>
     ${(()=>{const T=tlItems(),tU=T.filter(x=>!x.sent).length,tM=T.filter(x=>!x.sent&&x.miss.length).length,tL=T.filter(x=>!x.sent&&x.lack.length).length;
       return row(1,"Təlim, kurs, seminarlarda iştirak",rbxChip("tl"),`${(DB.trainings||[]).length} təlim · ${T.length} iştirakçı · göndərilməyib: <b>${tU}</b>${tM?` · <span style="color:#b3261e">${esc(T.find(x=>x.miss.length).miss.join(", "))} yazılmayıb</span>`:""}${tL?` · <span style="color:#8a5300">məlumatı natamam: ${tL}</span>`:""}${!T.length?` · <span class="mut">təlimləri «Tədbirlər planı → Təlimlər»də yazın</span>`:""}${rbxSentHTML("tl")}`,
-        `${go("tl",tU)} <button class="btn sm" type="button" id="rbxTlNo" title="Hesabat dövründə təlim təşkil olunmayıbsa">«Xeyr» cavabı</button> <button class="btn sm" type="button" id="rbxTlList">Təlimlər</button>`)})()}
+        `${go("tl",tU)} <button class="btn sm" type="button" id="rbxTlList">Təlimlər</button>`)})()}
     ${row(2,"Sosial Dəstək reyestri",rbxChip("sd"),D?`${D.length} tədbir · göndərilməyib: <b>${dU}</b>${dM?` · <span style="color:#b3261e">şəxs sayı yoxdur: ${dM}</span>`:""}${rbxSentHTML("sd")}`:noHes,
       `${dM?`<button class="btn sm" type="button" id="rbxSdFix" title="Hesabatda açılır">✎ Şəxs sayını yaz (${dM})</button> `:""}${D?go("sd",dU):""} <button class="btn sm" type="button" data-rbx-hes="sd">Siyahı</button>`)}
     ${(()=>{const G=ghRowHTML();return row(3,"Ümumi hesabatlıq reyestri",rbxChip("gh"),G.info,G.act)})()}
     ${(()=>{const O=outItems(),oU=O.filter(x=>!x.sent).length,oL=O.filter(x=>!x.sent&&x.lack.length).length,nd=outNoDate();
       return row(4,"İşdən azad edilmiş Hİ üzvlərinin reyestri",rbxChip("out"),`01.10.2026-dan sonra xaric olunan: ${O.length} nəfər · göndərilməyib: <b>${oU}</b>${oL?` · <span style="color:#8a5300" title="Formada əl ilə yazılacaq">məlumatı natamam: ${oL}</span>`:""}${!O.length?` · <span class="mut" title="Yeni xaric olunan üzvün kartında «Xaric tarixi»ni yazın — burada görünəcək">yeni xaric olunan yoxdur</span>`:""}${rbxSentHTML("out")}`,
-        `${go("out",oU)} <button class="btn sm" type="button" id="rbxOutNo" title="Bu il heç kim işdən azad olunmayıbsa">«Xeyr» cavabı</button> <button class="btn sm" type="button" id="rbxOutList">Siyahı</button>`)})()}
+        `${go("out",oU)} <button class="btn sm" type="button" id="rbxOutList">Siyahı</button>`)})()}
     ${(()=>{const V=rvItems(),vU=V.filter(x=>!x.sent).length;
       return row(5,"Rəhbər Vəzifələr Reyestri",rbxChip("rv"),`${V.length} sədr (${DB.chair?"RK sədri + ":""}${V.length-(DB.chair?1:0)} ilk təşkilat) · göndərilməyib: <b>${vU}</b> · <span class="mut" title="Üzvlər → Excel-dən yüklə">«neçə dəfə seçilib», «illər», «son seçilmə tarixi», «iş əsası» — Excel-dən (boşdursa formada yazılır)</span>${rbxSentHTML("rv")}`,
         `${go("rv",vU)} <button class="btn sm" type="button" id="rbxRvList">İlk təşkilatlar</button>`)})()}
-    ${row(6,"Təşkilat və Vətəndaş müraciətləri",rbxChip("let"),`${letAll().length} sənəd · göndərilməyib: <b>${lU}</b>${rbxSentHTML("let")}`,`${go("let",lU)} <button class="btn sm" type="button" id="rbxLetNo" title="Hesabat dövründə heç bir sənəd daxil olmayıbsa">«Xeyr» cavabı</button>`)}
+    ${row(6,"Təşkilat və Vətəndaş müraciətləri",rbxChip("let"),`${letAll().length} sənəd · göndərilməyib: <b>${lU}</b>${rbxSentHTML("let")}`,`${go("let",lU)}`)}
     ${row(7,"Maddi yardım hesabatı",rbxChip("aid"),A?`${A.length} nəfər · göndərilməyib: <b>${aU}</b>${rbxSentHTML("aid")}`:noHes,`${A?go("aid",aU):""} <button class="btn sm" type="button" data-rbx-hes="aid">Siyahı</button>`)}
     ${row("+","Seçkili Orqanların Reyestri",rbxChip("rb"),`${(()=>{const I=DB.bodies.filter(rbInForm),X=DB.bodies.filter(b=>!rbInForm(b));return`${I.reduce((a,b)=>a+(b.people||[]).length,0)} nəfər (${I.length} orqan)${X.length?` <span class="mut" title="RB formasının orqanlar siyahısında yoxdur — göndərilmir">· formada yoxdur: ${esc(X.map(b=>b.name).join(", "))}</span>`:""}`})()} · göndərilməyib: <b>${bU}</b>${rbxSentHTML("rb")}`,`${go("rb",bU)} <button class="btn sm" type="button" id="rbxBodies" title="Komitə və komissiyaların tərkibi">Komitə və komissiyalar</button>`)}
     </tbody></table></div>
@@ -2362,6 +2364,7 @@ function bindRbf(){const S=lsJ("ht_gfstat",null);if(HAS_API&&window.api.formRead
   /* yeniləmə 73: Vahid formadan linklər 6 saatda bir özü yoxlanır */
   try{const T=+(localStorage.getItem("ht_gxauto")||0);if(HAS_API&&window.api.formRead&&!GXV.busy&&Date.now()-T>6*3600e3){localStorage.setItem("ht_gxauto",String(Date.now()));setTimeout(()=>gxVahidCheck(true),400)}}catch(e){}
   bindGh(); /* yeniləmə 93: yeni «Ümumi hesabatlıq reyestri» */
+  $$("[data-rbx-form]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.rbxForm;gfOpenUrl(k==="rb"?((DB.rbForm&&DB.rbForm.url)||RB_FORM):`https://docs.google.com/forms/d/${gfxId(k)}/viewform?usp=pp_url`)}));
   $("#rbxChk")?.addEventListener("click",rbxCheck);
   $("#rbxOutNo")?.addEventListener("click",()=>{if(!gfCfg().kom){toast("Əvvəlcə «RB forma ayarları»nda rayon komitəsini seçin");return}
     if(outList().length&&!confirm(`Bu il ${outList().length} nəfər xaric olunub. Yenə də «Xeyr» cavabı ilə açılsın?`))return;gfOpenUrl(rbxUrl("out",[[1485710170,""],[2106465526,"Xeyr"]]))});
