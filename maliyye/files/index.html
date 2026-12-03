@@ -148,7 +148,12 @@ nav button{font-size:14.5px}
   .tbl{max-height:none;overflow:visible;border:0}
   th{position:static}
   input.cellin{border:0;padding:0}
+  .ptitle{display:block!important;margin-bottom:8px}
 }
+.dfield{position:relative;display:inline-flex;align-items:center}.dfield input.dtxt{width:138px;padding-right:34px;font-variant-numeric:tabular-nums}
+.dfield .dcal{position:absolute;right:5px;top:50%;transform:translateY(-50%);border:0;background:none;padding:3px;cursor:pointer;color:#7a8a90;line-height:0}.dfield .dcal:hover{color:var(--pri)}
+.dfield input.dhid{position:absolute;right:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
+.ptitle{display:none}
 </style>
 </head>
 <body>
@@ -173,7 +178,7 @@ window.addEventListener("unhandledrejection",e=>__showErr("Promise: "+(e.reason&
 <script src="xlsx.full.min.js"></script>
 <script>
 "use strict";
-const UI_VER=60; /* 60: düzəliş kartının fonu bir az açıq (#c9dde2 → #e0ecef). 59: düzəliş formasında «Ləğv et» → «Bağla». 58: ekranda rəngli fonlar (səhifə, kartlar, cədvəl başlıqları, zolaqlı sətirlər) — çap ağ qalır. 57: düzəliş kartının fonu tünd (edcard). 57: düzəliş düymələri 2-ci sətirdə sağda (geniş pəncərədə, ≥1400 px). 56: «Əlavə et» (yeni əməliyyat) yenə sətrin sonunda; ayrıca sətir yalnız düzəlişdə (3 düymə). 55: əməliyyat formasında «Yadda saxla / Ləğv et / Sil» bir sətirdə. 54: «hm_dues»-a 100% cədvəlinin aylıq «RB-dən mədaxil» (i) və «Cəmi köçürülən» (o), p60 — əsas proqramda «RK-da qalan» üçün. 53: «hm_dues» körpüsü — əsas proqramın «Maaş və 2%» cədvəli üçün təşkilatlar üzrə aylıq üzvlük haqqı (100% — RB ilə hesablaşma cədvəlindən, 40% — 1.1B mədaxillərindən). 52: 2.9.1 köçürməsində «Hansı ay üçün» (x.pm) — «RB-yə ayırmalar» cədvəlində köçürmə həmin aya düşür (kassa/bank ödəniş tarixi ilə qalır). 51: biznes kart çıxarışı (Kapital «Kartdan çıxarış»: Məxaric/Mədaxil/Təsvir, 08-09-2026 tarixləri, sənəd № yoxdur). 50: bank pəncərəsində yuxarıda «✕ Bağla» + Esc. 49: dövr daxilində səhv tarixlər, hissələrə bölünmüş ödənişlər; «geri al» yalnız yeni əlavə ediləndə. 48: səhv hesab qoruması + «↶ Bank idxalını geri al». 47: «🏦 Bank çıxarışı» (bkParse/bkMatch/bkApply).  30: «Bir neçə ay» bölgüsü (x.pms=[{m,s}]). 29: üzvlük haqqında «Hansı ay üçün» (x.pm) — gecikən ödəniş 40% cədvəlində aid olduğu aya düşür */
+const UI_VER=64; /* 64: Qeyd xanasının ipucu «Məs.: Maddi yardım» («(1 nəf.)» götürüldü). 63: dövr xanaları öz tarix xanası (DD.MM.YYYY, latın; Windows-un rusca «дд.мм.гггг» yazısı yoxdur), təqvim düyməsi ilə. 62: dövr seçimi «Axtar»ın sağına, eyni sətrə. 61: Əməliyyatlarda «Tarixdən — tarixə» süzgəci; çapda başlıq + dövr + dövrün əvvəlinə/sonuna qalıq. 60: düzəliş kartının fonu bir az açıq (#c9dde2 → #e0ecef). 59: düzəliş formasında «Ləğv et» → «Bağla». 58: ekranda rəngli fonlar (səhifə, kartlar, cədvəl başlıqları, zolaqlı sətirlər) — çap ağ qalır. 57: düzəliş kartının fonu tünd (edcard). 57: düzəliş düymələri 2-ci sətirdə sağda (geniş pəncərədə, ≥1400 px). 56: «Əlavə et» (yeni əməliyyat) yenə sətrin sonunda; ayrıca sətir yalnız düzəlişdə (3 düymə). 55: əməliyyat formasında «Yadda saxla / Ləğv et / Sil» bir sətirdə. 54: «hm_dues»-a 100% cədvəlinin aylıq «RB-dən mədaxil» (i) və «Cəmi köçürülən» (o), p60 — əsas proqramda «RK-da qalan» üçün. 53: «hm_dues» körpüsü — əsas proqramın «Maaş və 2%» cədvəli üçün təşkilatlar üzrə aylıq üzvlük haqqı (100% — RB ilə hesablaşma cədvəlindən, 40% — 1.1B mədaxillərindən). 52: 2.9.1 köçürməsində «Hansı ay üçün» (x.pm) — «RB-yə ayırmalar» cədvəlində köçürmə həmin aya düşür (kassa/bank ödəniş tarixi ilə qalır). 51: biznes kart çıxarışı (Kapital «Kartdan çıxarış»: Məxaric/Mədaxil/Təsvir, 08-09-2026 tarixləri, sənəd № yoxdur). 50: bank pəncərəsində yuxarıda «✕ Bağla» + Esc. 49: dövr daxilində səhv tarixlər, hissələrə bölünmüş ödənişlər; «geri al» yalnız yeni əlavə ediləndə. 48: səhv hesab qoruması + «↶ Bank idxalını geri al». 47: «🏦 Bank çıxarışı» (bkParse/bkMatch/bkApply).  30: «Bir neçə ay» bölgüsü (x.pms=[{m,s}]). 29: üzvlük haqqında «Hansı ay üçün» (x.pm) — gecikən ödəniş 40% cədvəlində aid olduğu aya düşür */
 /* =================================================================
    MİHİ RK-maliyyə (AzerSoft LLC) — yalnız maliyyə: Bank, Biznes kart, Kassa,
    rəsmi hesabat (Cədvəl №1, №2), əlavə cədvəllər, Birlik hesabatı,
@@ -338,7 +343,7 @@ const planTree=c=>!isParent(c)?plan(c):r2(ROWS.filter(r=>r.code.startsWith(c+"."
 /* ---------- naviqasiya ---------- */
 const NAV=[["g","Əsas"],["home","🏠","Əsas səhifə"],["tx","💳","Əməliyyatlar"],["g","Hesabatlar"],["rep","📄","Rüblük hesabat"],["app","📑","Əlavə cədvəllər"],["mon","📅","Aylıq hesabat"],["g","Üzvlər"],["mem","👥","Həmkarlar üzvləri"],["aid","🎁","Maddi yardım"],["sd","🎭","Sosial dəstək"],["g","Birlik"],["bir","🤝","Birlik hesabatı"],["p40","％","RB-yə ayırmalar"],["g","Digər"],["set","⚙️","Parametrlər"]];
 let page="home";try{page=localStorage.getItem("hm_page")||"home"}catch(e){}if(page==="rbf")page="home"; /* 17: RB formaları əsas proqrama köçdü */
-let acc="bank",txFilter={m:"",cat:"",q:""},editId=null;
+let acc="bank",txFilter={m:"",cat:"",q:"",d1:"",d2:""},editId=null;
 function go(p){page=p;try{localStorage.setItem("hm_page",p)}catch(e){}render();$("#main").scrollTop=0}
 function renderNav(){$("#nav").innerHTML=NAV.map(n=>n[0]==="g"?`<div class="grp">${n[1]}</div>`:`<button class="${page===n[0]?"on":""}" data-p="${n[0]}"><span class="ic">${n[1]}</span>${n[2]}</button>`).join("");
   $("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.p));
@@ -393,13 +398,35 @@ function catOptions(sel,kind){const on=new Set(db.settings.catOn);const L=CATS.f
   const g=(k,t)=>{const a=L.filter(c=>c.k===k);return a.length?`<optgroup label="${t}">${a.map(c=>`<option value="${c.c}"${c.c===sel?" selected":""}>${esc(catLabel(c.c))}</option>`).join("")}</optgroup>`:""};
   return`<option value="">— seçin —</option>`+g("inc","Mədaxil")+g("exp","Məxaric")+g("tr","Köçürmə")}
 function noteList(){const m=new Map();for(const x of db.tx){const k=(x.note||"").trim();if(k)m.set(k,(m.get(k)||0)+1)}return[...m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,300).map(x=>x[0])}
+/* yeniləmə 63: öz tarix xanası — DD.MM.YYYY (Windows dilindən asılı deyil); gizli type=date yalnız təqvim üçün */
+const DCAL_IC='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+function dTxtHTML(id,iso,title){const v=iso&&/^\d{4}-\d{2}-\d{2}$/.test(iso)?`${iso.slice(8,10)}.${iso.slice(5,7)}.${iso.slice(0,4)}`:"";
+  return`<span class="dfield"><input id="${id}t" class="dtxt" inputmode="numeric" maxlength="10" placeholder="DD.MM.YYYY" autocomplete="off" value="${v}" title="${esc(title)}"><button type="button" class="dcal" id="${id}c" title="Təqvim" tabindex="-1">${DCAL_IC}</button><input type="date" class="dhid" id="${id}" value="${esc(iso||"")}" tabindex="-1" aria-hidden="true"></span>`}
+function dTxtParse(t){const m=/^(\d{2})\.(\d{2})\.(\d{4})$/.exec(t);if(!m)return null;const d=+m[1],mo=+m[2],y=+m[3];const D=new Date(y,mo-1,d);
+  if(y<1900||D.getFullYear()!==y||D.getMonth()!==mo-1||D.getDate()!==d)return null;return`${m[3]}-${m[2]}-${m[1]}`}
+function dTxtBind(id,onSet){const t=$("#"+id+"t"),h=$("#"+id),c=$("#"+id+"c");if(!t||!h)return;let last=h.value||"";
+  const fire=v=>{if(v===last)return;last=v;onSet(v)};
+  t.addEventListener("input",()=>{const dg=t.value.replace(/\D/g,"").slice(0,8);let f=dg.slice(0,2);if(dg.length>2)f+="."+dg.slice(2,4);if(dg.length>4)f+="."+dg.slice(4);
+    if(t.value!==f){t.value=f;t.setSelectionRange(f.length,f.length)}
+    t.style.borderColor="";if(!f){fire("");return}if(f.length===10){const iso=dTxtParse(f);if(iso){h.value=iso;fire(iso)}else t.style.borderColor="#c0392b"}});
+  t.addEventListener("blur",()=>{if(t.value&&!dTxtParse(t.value))t.style.borderColor="#c0392b"});
+  t.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();t.blur()}});
+  h.addEventListener("change",()=>{const v=h.value;if(v&&!/^\d{4}-\d{2}-\d{2}$/.test(v))return;t.value=v?`${v.slice(8,10)}.${v.slice(5,7)}.${v.slice(0,4)}`:"";fire(v)});
+  if(c)c.onclick=()=>{try{h.showPicker()}catch(e){h.focus();h.click()}}}
+function txPeriodLine(rows){const f=txFilter,d1=f.d1||(f.m?f.m+"-01":""),d2=f.d2||(f.m?f.m+"-31":"");
+  let t=d1||d2?`Dövr: ${d1?dmy(d1):"ilin əvvəli"} — ${d2?dmy(d2):"bu gün"}`:"Dövr: bütün il";
+  if(f.cat)t+=` · kateqoriya: ${esc(catLabel(f.cat))}`;if(f.q)t+=` · axtarış: «${esc(f.q)}»`;
+  if(!f.cat&&!f.q&&(d1||d2)){const b=rows.filter(x=>d1&&x.date<d1),e=rows.filter(x=>!d2||x.date<=d2);
+    const ob=b.length?b[b.length-1]._bal:num(db.settings.open[acc]),cb=e.length?e[e.length-1]._bal:num(db.settings.open[acc]);
+    t+=` · dövrün əvvəlinə qalıq <b>${fmt0(ob)}</b> · dövrün sonuna qalıq <b>${fmt0(cb)}</b>`}
+  return t}
 function pTx(V){$("#ttl").textContent="Əməliyyatlar";
   topBtns([["🏦 Bank çıxarışı",bankImport,"pri"],...(bankUndoInfo()?[["↶ Bank idxalını geri al",bankUndo]]:[]),["⤓ Excel-dən idxal",importExcel],["⤒ Excel-ə çıxar",exportTx],["🖨 Çap",()=>doPrint("Əməliyyatlar")]]);
   const ed=editId?db.tx.find(x=>x.id===editId):null;const f=ed||{date:todayISO(),inc:"",exp:"",cat:"",note:"",org:""};
   const list=db.tx.filter(x=>x.acc===acc);let rows=list.slice().sort((a,b)=>a.date.localeCompare(b.date)||(a.seq||0)-(b.seq||0));
   let run=num(db.settings.open[acc]);rows.forEach(x=>{run=r2(run+num(x.inc)-num(x.exp));x._bal=run});
   const months=[...new Set(rows.map(x=>x.date.slice(0,7)))];
-  let shown=rows.filter(x=>(!txFilter.m||x.date.startsWith(txFilter.m))&&(!txFilter.cat||x.cat===txFilter.cat)&&(!txFilter.q||(x.note+" "+(x.org||"")+" "+catLabel(x.cat)).toLocaleLowerCase("az").includes(txFilter.q.toLocaleLowerCase("az"))));
+  let shown=rows.filter(x=>(!txFilter.m||x.date.startsWith(txFilter.m))&&(!txFilter.d1||x.date>=txFilter.d1)&&(!txFilter.d2||x.date<=txFilter.d2)&&(!txFilter.cat||x.cat===txFilter.cat)&&(!txFilter.q||(x.note+" "+(x.org||"")+" "+catLabel(x.cat)).toLocaleLowerCase("az").includes(txFilter.q.toLocaleLowerCase("az"))));
   const si=r2(shown.reduce((a,x)=>a+num(x.inc),0)),se=r2(shown.reduce((a,x)=>a+num(x.exp),0));
   V.innerHTML=`<div class="tabs noprint">${Object.keys(ACC).map(a=>`<button data-acc="${a}" class="${acc===a?"on":""}">${ACC[a]} <span class="pill">${db.tx.filter(x=>x.acc===a).length}</span></button>`).join("")}</div>
   <div class="card noprint${ed?" edcard":""}"><h2>${ed?"Əməliyyatı düzəlt":"Yeni əməliyyat — "+ACC[acc]}</h2>
@@ -408,7 +435,7 @@ function pTx(V){$("#ttl").textContent="Əməliyyatlar";
     <div><label for="fInc">Mədaxil (AZN)</label><input id="fInc" class="num" inputmode="decimal" value="${f.inc?fmt0(f.inc):""}"></div>
     <div><label for="fExp">Məxaric (AZN)</label><input id="fExp" class="num" inputmode="decimal" value="${f.exp?fmt0(f.exp):""}"></div>
     <div><label for="fCat">Kateqoriya</label><select id="fCat" required>${catOptions(f.cat)}</select></div>
-    <div><label for="fNote">Qeyd / təyinat</label><input id="fNote" list="noteDL" value="${esc(f.note)}" placeholder="Məs.: Maddi yardım (1 nəf.)"></div>
+    <div><label for="fNote">Qeyd / təyinat</label><input id="fNote" list="noteDL" value="${esc(f.note)}" placeholder="Məs.: Maddi yardım"></div>
     <div class="row${ed?" fbtns":""}"><button class="btn pri" type="submit">${ed?"Yadda saxla":"Əlavə et"}</button>${ed?`<button class="btn" type="button" id="fCancel">Bağla</button><button class="btn del" type="button" id="fDel">Sil</button>`:""}</div>
     <div id="orgBox" style="grid-column:4/6;display:${f.cat==="1.1B"?"flex":"none"};gap:10px"><div style="flex:1.4"><label for="fOrg">Hansı təşkilatdan (ilk HİT)</label><input id="fOrg" list="orgDL" value="${esc(f.org||"")}" placeholder="Məs.: UGİM"></div><div style="flex:1"><label for="fPM" title="Gec köçürülən üzvlük haqqı — «RB-yə ayırmalar» cədvəlində seçilən aya düşür. Kassa/bank və rüblük hesabat ödəniş tarixi ilə qalır">Hansı ay üçün</label><select id="fPM"><option value="">ödəniş ayı</option>${MONTHS.map((n,i)=>{const v=`${db.year}-${pad(i+1)}`;return`<option value="${v}"${!(f.pms&&f.pms.length)&&f.pm===v?" selected":""}>${n}</option>`}).join("")}<option value="multi"${f.pms&&f.pms.length?" selected":""}>Bir neçə ay…</option></select></div></div>
     <div id="pmBox" style="grid-column:1/-1;display:none"></div>
@@ -421,11 +448,12 @@ function pTx(V){$("#ttl").textContent="Əməliyyatlar";
   <div class="card"><div class="row noprint" style="margin-bottom:10px"><b>${ACC[acc]}</b><span class="muted">· ilin əvvəlinə qalıq ${fmt0(db.settings.open[acc])} · cari qalıq <b>${fmt0(balAt(acc,"9999"))}</b></span><span class="sp"></span>
     <select id="flM" style="width:auto"><option value="">Bütün aylar</option>${months.map(m=>`<option value="${m}"${txFilter.m===m?" selected":""}>${MONTHS[+m.slice(5)-1]} ${m.slice(0,4)}</option>`).join("")}</select>
     <select id="flC" style="width:auto;max-width:260px"><option value="">Bütün kateqoriyalar</option>${[...new Set(list.map(x=>x.cat))].sort().map(c=>`<option value="${c}"${txFilter.cat===c?" selected":""}>${esc(catLabel(c))}</option>`).join("")}</select>
-    <input id="flQ" placeholder="Axtar…" style="width:180px" value="${esc(txFilter.q)}"></div>
-   <h3 style="display:none" class="printonly">${ACC[acc]} — ${esc(db.settings.org)}</h3>
+    </div>
+   <div class="row noprint" style="margin:-2px 0 10px;gap:8px;align-items:center"><input id="flQ" placeholder="Axtar…" style="width:180px" value="${esc(txFilter.q)}"><span class="small muted" style="margin-left:6px" title="Dövrü seçib «🖨 Çap» basın — yalnız bu dövrün əməliyyatları çap olunur">Dövr:</span>${dTxtHTML("flD1",txFilter.d1,"Başlama tarixi")}<span>—</span>${dTxtHTML("flD2",txFilter.d2,"Bitmə tarixi")}${txFilter.d1||txFilter.d2?`<button class="btn" type="button" id="flDX" title="Tarix süzgəcini götür">✕</button>`:""}</div>
+   <div class="ptitle"><h3 style="margin:0 0 4px">${ACC[acc]} — ${esc(db.settings.org)}</h3><div class="small">${txPeriodLine(rows)}</div></div>
    <div class="tbl">${txTable(shown,true,false,txMoveMap(rows))}</div>
    <p class="small muted">${shown.length} əməliyyat · mədaxil <b class="inc">${fmt0(si)}</b> · məxaric <b class="exp">${fmt0(se)}</b>. Düzəltmək üçün sətrə klikləyin.</p></div>`;
-  V.querySelectorAll("[data-acc]").forEach(b=>b.onclick=()=>{acc=b.dataset.acc;editId=null;txFilter={m:"",cat:"",q:""};render()});
+  V.querySelectorAll("[data-acc]").forEach(b=>b.onclick=()=>{acc=b.dataset.acc;editId=null;txFilter={m:"",cat:"",q:"",d1:"",d2:""};render()});
   const fc=$("#fCat"),fi=$("#fInc"),fe=$("#fExp");
   aidDraft=(ed&&Array.isArray(ed.aid))?ed.aid.map(r=>({...r})):[];renderAidBox();
   /* yeniləmə 30: aylar üzrə bölgü — bir köçürmədə bir neçə ayın üzvlük haqqı */
@@ -465,7 +493,10 @@ function pTx(V){$("#ttl").textContent="Əməliyyatlar";
     if(ed){Object.assign(ed,o,{upd:new Date().toISOString()});editId=null;toast("Düzəldildi")}else{db.tx.push({id:uid(),acc,seq:Date.now(),...o});toast("Əlavə edildi")}
     save();render();if(ed)txReturn(ed.id);else setTimeout(()=>{const d=$("#fDate");if(d)d.focus()},30)};
   if(ed){$("#fCancel").onclick=()=>{editId=null;render();txReturn(ed.id)};$("#fDel").onclick=()=>{if(!guard())return;if(!confirm("Bu əməliyyat silinsin?"))return;db.tx=db.tx.filter(x=>x.id!==ed.id);editId=null;save();render();txReturn(null);toast("Silindi")}}
-  $("#flM").onchange=e=>{txFilter.m=e.target.value;render()};$("#flC").onchange=e=>{txFilter.cat=e.target.value;render()};
+  $("#flM").onchange=e=>{txFilter.m=e.target.value;if(txFilter.m){txFilter.d1="";txFilter.d2=""}render()};
+  /* yeniləmə 61: tarixdən-tarixə süzgəc (çap üçün) */
+  const dSet=(k,id)=>v=>{txFilter[k]=v;if(v)txFilter.m="";render();const n=$("#"+id+"t");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}};
+  dTxtBind("flD1",dSet("d1","flD1"));dTxtBind("flD2",dSet("d2","flD2"));if($("#flDX"))$("#flDX").onclick=()=>{txFilter.d1="";txFilter.d2="";render()};$("#flC").onchange=e=>{txFilter.cat=e.target.value;render()};
   $("#flQ").oninput=e=>{txFilter.q=e.target.value;clearTimeout(window._q);window._q=setTimeout(()=>{render();const q=$("#flQ");q.focus();q.setSelectionRange(q.value.length,q.value.length)},350)};
   V.querySelectorAll("tr[data-id]").forEach(tr=>tr.onclick=()=>{txBack={s:scrollSnap(),id:tr.dataset.id};editId=tr.dataset.id;render();$("#main").scrollTop=0});
   V.querySelectorAll("[data-mv]").forEach(b=>b.onclick=e=>{e.stopPropagation();const s=scrollSnap();txMove(b.dataset.mv,+b.dataset.d);scrollRestore(s)})}
