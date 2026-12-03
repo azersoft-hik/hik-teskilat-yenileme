@@ -60,6 +60,7 @@ label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:3px}
 input,select,textarea{width:100%;border:1px solid #c5d3d8;border-radius:8px;padding:7px 9px;background:#fff}
 input:focus,select:focus,textarea:focus{outline:2px solid #9fd3da;border-color:var(--pri)}
 input.num{text-align:right}
+#bkBox input[type=checkbox]{width:auto;display:inline-block;vertical-align:-2px;margin:0 4px 0 0;padding:0}
 .form{display:grid;grid-template-columns:130px 130px 130px minmax(200px,1.3fr) minmax(200px,2fr) auto;gap:10px;align-items:end}
 @media(max-width:1250px){.form{grid-template-columns:1fr 1fr 1fr;}}
 table{border-collapse:collapse;width:100%}
@@ -159,7 +160,7 @@ window.addEventListener("unhandledrejection",e=>__showErr("Promise: "+(e.reason&
 <script src="xlsx.full.min.js"></script>
 <script>
 "use strict";
-const UI_VER=46; /* 30: «Bir neçə ay» bölgüsü (x.pms=[{m,s}]). 29: üzvlük haqqında «Hansı ay üçün» (x.pm) — gecikən ödəniş 40% cədvəlində aid olduğu aya düşür */
+const UI_VER=51; /* 51: biznes kart çıxarışı (Kapital «Kartdan çıxarış»: Məxaric/Mədaxil/Təsvir, 08-09-2026 tarixləri, sənəd № yoxdur). 50: bank pəncərəsində yuxarıda «✕ Bağla» + Esc. 49: dövr daxilində səhv tarixlər, hissələrə bölünmüş ödənişlər; «geri al» yalnız yeni əlavə ediləndə. 48: səhv hesab qoruması + «↶ Bank idxalını geri al». 47: «🏦 Bank çıxarışı» (bkParse/bkMatch/bkApply).  30: «Bir neçə ay» bölgüsü (x.pms=[{m,s}]). 29: üzvlük haqqında «Hansı ay üçün» (x.pm) — gecikən ödəniş 40% cədvəlində aid olduğu aya düşür */
 /* =================================================================
    MİHİ RK-maliyyə (AzerSoft LLC) — yalnız maliyyə: Bank, Biznes kart, Kassa,
    rəsmi hesabat (Cədvəl №1, №2), əlavə cədvəllər, Birlik hesabatı,
@@ -380,7 +381,7 @@ function catOptions(sel,kind){const on=new Set(db.settings.catOn);const L=CATS.f
   return`<option value="">— seçin —</option>`+g("inc","Mədaxil")+g("exp","Məxaric")+g("tr","Köçürmə")}
 function noteList(){const m=new Map();for(const x of db.tx){const k=(x.note||"").trim();if(k)m.set(k,(m.get(k)||0)+1)}return[...m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,300).map(x=>x[0])}
 function pTx(V){$("#ttl").textContent="Əməliyyatlar";
-  topBtns([["⤓ Excel-dən idxal",importExcel],["⤒ Excel-ə çıxar",exportTx],["🖨 Çap",()=>doPrint("Əməliyyatlar")]]);
+  topBtns([["🏦 Bank çıxarışı",bankImport,"pri"],...(bankUndoInfo()?[["↶ Bank idxalını geri al",bankUndo]]:[]),["⤓ Excel-dən idxal",importExcel],["⤒ Excel-ə çıxar",exportTx],["🖨 Çap",()=>doPrint("Əməliyyatlar")]]);
   const ed=editId?db.tx.find(x=>x.id===editId):null;const f=ed||{date:todayISO(),inc:"",exp:"",cat:"",note:"",org:""};
   const list=db.tx.filter(x=>x.acc===acc);let rows=list.slice().sort((a,b)=>a.date.localeCompare(b.date)||(a.seq||0)-(b.seq||0));
   let run=num(db.settings.open[acc]);rows.forEach(x=>{run=r2(run+num(x.inc)-num(x.exp));x._bal=run});
@@ -997,6 +998,191 @@ async function importExcel(){if(!guard())return;let f;try{f=HM&&HM.openExcel?awa
     if(res.bir&&res.per)db.birlik[res.per]={...(db.birlik[res.per]||{}),...res.bir};const yr=res.tx.map(x=>+x.date.slice(0,4)).sort()[0];if(yr)db.year=yr;
     save();md.remove();toast(`${res.tx.length} əməliyyat idxal edildi`);render()};
   md.querySelector("#iRep").onclick=()=>apply(true);const ia=md.querySelector("#iAdd");if(ia)ia.onclick=()=>apply(false)}
+/* ================= UI_VER 47–48 (03.12.2026): BANK ÇIXARIŞI =================
+   49: dövr daxilində səhv tarixli əməliyyatların cütləşdirilməsi; «geri al» yalnız yeni əlavə edilibsə. 48: səhv hesab qoruması (bankIban, bkWrongAcc), «↶ Bank idxalını geri al» (bimp, bankLast.prev), checkbox görünüşü.
+   Bankın «Hesabdan çıxarış» Excel faylı (Kapital Bank; başlıqlar adla tapılır) oxunur və proqramdakı əməliyyatlarla TUTUŞDURULUR:
+   ✓ proqramda var — eyni hesab, eyni istiqamət, eyni məbləğ, tarix ±10 gün (ən yaxın tarix seçilir); qəbulda x.bdoc = bank sənəd № yazılır,
+     növbəti idxalda (üst-üstə düşən dövr) dərhal tanınır — heç nə iki dəfə düşmür;
+   ＋ yeni — kateqoriya qaydalarla təklif edilir; istifadəçinin seçimi db.bankRules-a öyrənilir (əks hesab + təyinatın «imzası»);
+     1.1B üçün təşkilat db.bankOrgs-dan (əks hesab → əvvəlki təşkilatlar, məbləğə ən yaxını) və adın translit tutuşdurulmasından;
+     2.4.1 üçün alanın adı təyinatdan götürülüb üzvlər siyahısında axtarılır; K (bank → biznes kart) üçün kartda qarşı mədaxil də yazıla bilər;
+   ⚠ proqramda var, çıxarışda yoxdur (çıxarışın dövrü daxilində).
+   İlkin və son qalıq proqramın həmin hesab üzrə qalığı ilə yoxlanılır. Heç nə istifadəçinin «Qəbul et»i olmadan yazılmır. */
+const BK_RB_VOEN="1700194491";
+const bkLow=v=>String(v??"").toLocaleLowerCase("az").trim();
+const bkFold=s=>bkLow(s).replace(/ə/g,"e").replace(/ı/g,"i").replace(/i̇/g,"i").replace(/ö/g,"o").replace(/ü/g,"u").replace(/ğ/g,"g").replace(/ş/g,"s").replace(/ç/g,"c")
+  .replace(/sh/g,"s").replace(/ch/g,"c").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
+const bkDate=v=>{const d=cellDate(v);if(d)return d;const m=String(v??"").trim().match(/^(\d{1,2})-(\d{1,2})-(\d{4})/);return m?`${m[3]}-${pad(m[2])}-${pad(m[1])}`:""}; /* 50: kart çıxarışında 08-09-2026 */
+const bkHash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return(h>>>0).toString(36)};
+function bkParse(wb){const ws=wb.Sheets[wb.SheetNames[0]];if(!ws)return null;const A=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:""});
+  const pick=re=>{for(const r of A)for(let j=0;j<r.length;j++)if(re.test(bkLow(r[j])))for(let k=j+1;k<r.length;k++)if(String(r[k]).trim()!=="")return r[k];return""};
+  const hi=A.findIndex(r=>r.some(c=>/^tarix/.test(bkLow(c)))&&r.some(c=>/^(məbləğ|debet|debit|kredit|credit|məxaric|mədaxil)/.test(bkLow(c))));if(hi<0)return null;
+  const H=A[hi].map(bkLow),col=re=>H.findIndex(h=>re.test(h));
+  const C={date:col(/^tarix/),doc:col(/sənəd/),cp:col(/əks hesab|kontragent/),amt:col(/^məbləğ/),azn:col(/azn dəyəri/),deb:col(/^(debet|debit|məxaric)/),cre:col(/^(kredit|credit|mədaxil)/),bal:col(/^balans/),pur:col(/təyinat|purpose|təsvir|description/)};
+  const info={client:String(pick(/müştərinin adı|client/)).trim(),acct:String(pick(/hesab nömrəsi|account number|kartın nömrəsi|card number/)).replace(/\s/g,""),open:pick(/^ilkin qalıq|opening/),close:pick(/^son qalıq|closing|^balans \/ balance/),from:"",to:"",card:A.some(r=>r.some(c=>/kartdan çıxarış|card statement/.test(bkLow(c))))};
+  const pm=String(pick(/dövr üçün|for period/)).split(/\s+-\s+/);if(pm.length===2){info.from=bkDate(pm[0].trim());info.to=bkDate(pm[1].trim())}
+  const rows=[];for(let i=hi+1;i<A.length;i++){const r=A[i],d=bkDate(r[C.date]);if(!d)continue;
+    let a;if(C.amt>=0||C.azn>=0)a=r2(num(r[C.azn>=0?C.azn:C.amt]));else a=r2(num(r[C.cre])-num(r[C.deb]));if(!a)continue;
+    const cp=String(C.cp>=0?r[C.cp]:"").split(/\s+\/\s+/).map(s=>s.trim());
+    const pu=String(C.pur>=0?r[C.pur]:"").replace(/\s+/g," ").trim();rows.push({i:rows.length,date:d,doc:C.doc>=0?String(r[C.doc]).trim():"c:"+d+":"+a+":"+bkHash(pu),inc:a>0?a:0,exp:a<0?r2(-a):0,cpIban:(cp[0]||"").replace(/\s/g,""),cpName:cp[1]||"",cpVoen:cp[2]||"",purp:String(C.pur>=0?r[C.pur]:"").replace(/\s+/g," ").trim(),bal:C.bal>=0&&String(r[C.bal]).trim()!==""?r2(num(r[C.bal])):null})}
+  if(!rows.length)return null;const ds=rows.map(r=>r.date).sort();if(!info.from)info.from=ds[0];if(!info.to)info.to=ds[ds.length-1];
+  info.open=String(info.open).trim()!==""?r2(num(info.open)):(rows[0].bal!=null?r2(rows[0].bal-rows[0].inc+rows[0].exp):null);
+  info.close=String(info.close).trim()!==""?r2(num(info.close)):(rows[rows.length-1].bal!=null?rows[rows.length-1].bal:null);
+  return{info,rows}}
+const bkSig=r=>bkFold(r.purp).replace(/[0-9]+/g," ").replace(/\s+/g," ").trim().split(" ").slice(0,3).join(" ");
+const bkKey=r=>(r.exp>0?"o":"i")+"|"+r.cpIban+"|"+bkSig(r);
+const bkAE=s=>bkFold(s).replace(/e/g,"a").replace(/\b(oglu|qizi)\b/g,"").replace(/\s+/g," ").trim(); /* bank translitində ə → a da yazılır (Mədətova → Madatova) */
+function bkMem(name){const k=n=>bkAE(n).split(" ").slice(0,3).join(" "),k2=n=>bkAE(n).split(" ").slice(0,2).join(" ");const q=k(name);if(!q)return null;
+  let L=db.mem.filter(m=>k(m.name)===q);if(!L.length){const L2=db.mem.filter(m=>k2(m.name)===k2(name));if(L2.length===1)L=L2}return L.find(m=>!isOut(m))||L[0]||null}
+function bkOrgGuess(r){const orgs=[...new Set(db.tx.filter(x=>x.cat==="1.1B"&&x.org).map(x=>x.org))];const p=" "+bkFold(r.purp+" "+r.cpName)+" ";
+  const pa=" "+bkAE(r.purp+" "+r.cpName)+" ";const hit=orgs.filter(o=>{const f=bkAE(o);return f.length>=3&&pa.includes(" "+f+" ")});if(hit.length===1)return hit[0];
+  const H=((db.bankOrgs||{})[r.cpIban]||[]).slice();if(H.length){H.sort((a,b)=>Math.abs(a.amt-r.inc)-Math.abs(b.amt-r.inc));return H[0].org}return""}
+function bkGuess(r){const p=bkFold(r.purp),n=bkFold(r.cpName),out=r.exp>0;
+  const L=(db.bankRules||[]).find(x=>x.key===bkKey(r));if(L&&CAT[L.cat])return{cat:L.cat,org:L.cat==="1.1B"?(L.org||bkOrgGuess(r)):"",note:L.note||"",learned:1};
+  if(/xidmet haqqi|komissiya/.test(p))return{cat:"2.6.3",note:"Bank xidməti"};
+  if(/maddi yard/.test(p))return{cat:"2.4.1",note:"Maddi yardım"+(/yubiley/.test(p)?" (yubiley)":/sehid|sahid/.test(p)?" (şəhid ailəsi)":"")};
+  if(/dsmf|mesgulluq|tibbi sigorta|\byxo\b|vergiler/.test(n)||/sigorta|gelir vergisi|issizlik/.test(p))return{cat:"2.5.4"};
+  if(/emek haqq|amak haqq|emekhaqq|\bmaas/.test(p))return{cat:"2.5.1",note:"Əmək haqqı"};
+  if(out&&(r.cpVoen===BK_RB_VOEN||/medeniyyet isc/.test(n)))return{cat:"2.9.1"};
+  if(!out&&r.cpVoen===BK_RB_VOEN)return{cat:"1.1R",note:"Respublika Birliyindən üzvlük haqqı"};
+  if(!out&&/hemkar|uzvluk/.test(p))return{cat:"1.1B",org:bkOrgGuess(r),note:"Üzvlük haqqı"};
+  if(/azercell|bakcell|\bnar\b|internet|azeronline|telefon|rabite/.test(p+" "+n))return{cat:"2.6.6"};
+  if(/qeyri budc|biznes kart|transfer from zeus/.test(p))return{cat:"K",note:out?"Biznes Kart":"Bank hesabından"};
+  if(/anthropic|claude/.test(p))return{cat:"2.6.6"};
+  return{cat:""}}
+function bkNote(r,g){if(g.note){if(g.cat==="1.1B"&&g.org)return`${g.org} üzvlük haqqı`;return g.note}
+  let t=r.purp;if(/VID=|VENDORVAL=/i.test(t))t=t.split(";").pop();return t.replace(/\d{7,}/g," ").replace(/[\s,;-]+$/,"").replace(/\s+/g," ").trim().slice(0,120)}
+function bkAid(r){const m=r.purp.match(/^\d{10,}\s+(.+?)\s+(?:digar|diger|digər)\b/i);if(!m)return[];const nm=m[1].trim();const M=bkMem(nm);
+  let rs=reasonOf(r.purp);if(rs==="Digər sosial səbəblər"&&/sehid|sahid/.test(bkFold(r.purp)))rs=reasonOf("şəhid");
+  return[{mid:M?M.id:"",name:M?M.name:titleAz(nm),amount:r.exp,reason:rs}]}
+const bkSuf=r=>(String(r.doc).split("/")[1]||"").trim();
+function bkMatch(S,acc){const pool=db.tx.filter(x=>x.acc===acc),used=new Set(),dd=(a,b)=>Math.abs(Date.parse(a)-Date.parse(b))/864e5,I=S.info;
+  const same=(r,x)=>r.inc?(num(x.inc)>0&&Math.abs(num(x.inc)-r.inc)<0.005):(num(x.exp)>0&&Math.abs(num(x.exp)-r.exp)<0.005);
+  const isFee=r=>r.g&&r.g.cat==="2.6.3";
+  for(const r of S.rows){r.m=null;r.far=false;r.part=false;if(r.skip)continue;if(r.doc){const b=pool.find(x=>x.bdoc&&String(x.bdoc).split("||").includes(r.doc)&&(!used.has(x.id)||String(x.bdoc).includes("||")));if(b){r.m=b;r.part=String(b.bdoc).includes("||");used.add(b.id)}}}
+  const pass=(filt,win,ref)=>{const cand=[];S.rows.forEach((r,i)=>{if(r.skip||r.m||!filt(r))return;for(const x of pool){if(used.has(x.id)||x.bdoc||!same(r,x))continue;
+      const d=dd(x.date,ref?ref(r):r.date);if(d>win)continue;cand.push({i,x,d,cm:r.g&&r.g.cat&&r.g.cat!==x.cat?1:0})}});
+    cand.sort((a,b)=>a.d-b.d||a.cm-b.cm||a.i-b.i);for(const c of cand){const r=S.rows[c.i];if(r.m||used.has(c.x.id))continue;r.m=c.x;used.add(c.x.id)}};
+  pass(r=>!isFee(r),10);
+  /* Ay səhv yazılıb (məs. 03.10 ↔ bankda 03.11): yalnız çıxarışın ilkin qalığı proqramla tutmayanda və tapılan əməliyyatlar fərqi TAM izah edəndə.
+     Hər ay təkrarlanan eyni məbləğlər (əmək haqqı, vergi) səhvən «köçürülməsin» deyə — ayın günü eyni (±1), ay fərqi 1, kateqoriya eyni, dövrdən kənar. */
+  const D=I.open==null?0:r2(I.open-balAt(acc,I.from,true));
+  if(Math.abs(D)>=0.005){const G=[];const out=x=>x.date<I.from||x.date>I.to;
+    S.rows.forEach(r=>{if(r.skip||r.m||isFee(r)||(r.inc||r.exp)<5)return;const rd=new Date(r.date);
+      const L=pool.filter(x=>!used.has(x.id)&&!x.bdoc&&same(r,x)&&out(x)&&(!r.g.cat||r.g.cat===x.cat)&&(()=>{const xd=new Date(x.date),md=(rd.getFullYear()-xd.getFullYear())*12+rd.getMonth()-xd.getMonth();return Math.abs(md)===1&&Math.abs(rd.getDate()-xd.getDate())<=1})());
+      if(!L.length)return;const x=L.sort((a,b)=>dd(a.date,r.date)-dd(b.date,r.date))[0];if(G.some(g=>g.items.some(t=>t.x===x)))return;
+      const items=[{r,x}];for(const f of S.rows)if(f!==r&&!f.skip&&!f.m&&isFee(f)&&bkSuf(f)&&bkSuf(f)===bkSuf(r)){const fx=pool.find(z=>!used.has(z.id)&&!z.bdoc&&same(f,z)&&z.cat==="2.6.3"&&dd(z.date,x.date)<=2&&!G.some(g=>g.items.some(t=>t.x===z))&&!items.some(t=>t.x===z));if(fx)items.push({r:f,x:fx})}
+      const eff=r2(items.reduce((a,t)=>a+(t.x.date<I.from?num(t.x.exp)-num(t.x.inc):num(t.x.inc)-num(t.x.exp)),0));G.push({items,eff})});
+    let best=null;const n=Math.min(G.length,16);for(let m=1;m<(1<<n)&&!best;m++){let t=0;for(let k=0;k<n;k++)if(m&(1<<k))t+=G[k].eff;if(Math.abs(r2(t)-D)<0.005)best=m}
+    if(best)for(let k=0;k<n;k++)if(best&(1<<k))for(const t of G[k].items){t.r.m=t.x;t.r.far=true;used.add(t.x.id)}}
+  const par=r=>{const p=S.rows.find(z=>z!==r&&z.m&&bkSuf(z)&&bkSuf(z)===bkSuf(r));return p?p.m.date:null};
+  pass(r=>isFee(r)&&!!par(r),2,r=>par(r)); /* bank haqqı öz əsas ödənişinin yanında axtarılır */
+  pass(r=>isFee(r),10);
+  /* 49: qalıqların cütləşdirilməsi — dövr DAXİLİNDƏ tarixi səhv yazılmış (məs. 03.10 ↔ bankda 03.11): bankda olub proqramda tapılmayan ilə
+     proqramda olub bankda tapılmayan eyni məbləğ/istiqamət/kateqoriyadırsa (≤45 gün) — cüt, «tarix fərqli» kimi; bank haqları öz əsas ödənişinin yanında */
+  const left=x=>!used.has(x.id)&&!x.bdoc&&x.date>=I.from&&x.date<=I.to;
+  const pair=(filt,ref,win)=>{const cand=[];S.rows.forEach((r,i)=>{if(r.skip||r.m||!filt(r))return;for(const x of pool){if(!left(x)||!same(r,x))continue;if(r.g.cat&&r.g.cat!==x.cat)continue;
+      const d=dd(x.date,ref?ref(r):r.date);if(d>win)continue;cand.push({i,x,d})}});cand.sort((a,b)=>a.d-b.d||a.i-b.i);
+    for(const c of cand){const r=S.rows[c.i];if(r.m||used.has(c.x.id))continue;r.m=c.x;used.add(c.x.id);r.far=true}};
+  pair(r=>!isFee(r),null,45);pair(r=>isFee(r)&&!!par(r),r=>par(r),2);pair(r=>isFee(r),null,45);
+  /* 49: bankda bir neçə hissəyə bölünmüş ödəniş proqramda bir əməliyyat kimi yazılıbsa (məs. 0,69 + 21,22 + 21,67 = 43,58; haqlar 1+1+1 = 3) — eyni gün (±3), eyni istiqamət/kateqoriya */
+  for(const x of pool.filter(left).sort((a,b)=>num(b.inc)+num(b.exp)-num(a.inc)-num(a.exp))){if(used.has(x.id))continue;const inc=num(x.inc)>0,T=inc?num(x.inc):num(x.exp);
+    const L=S.rows.filter(r=>!r.skip&&!r.m&&(inc?r.inc>0:r.exp>0)&&(!r.g.cat||r.g.cat===x.cat)&&dd(x.date,r.date)<=3&&(r.inc||r.exp)<T).slice(0,14);if(L.length<2)continue;
+    let hit=null;const go=(i,sum,pick)=>{if(hit)return;if(Math.abs(sum-T)<0.005&&pick.length>=2){hit=pick.slice();return}if(i>=L.length||sum>T+0.005)return;pick.push(L[i]);go(i+1,r2(sum+(L[i].inc||L[i].exp)),pick);pick.pop();go(i+1,sum,pick)};go(0,0,[]);
+    if(hit){for(const r of hit){r.m=x;r.part=true;r.far=x.date!==r.date&&dd(x.date,r.date)>3}used.add(x.id)}}
+  S.miss=pool.filter(x=>!used.has(x.id)&&!x.bdoc&&x.date>=I.from&&x.date<=I.to).sort((a,b)=>a.date.localeCompare(b.date));
+  for(const r of S.rows)r.fix=!!(r.m&&r.far&&r.m.date!==r.date)}
+function bkBal(S,d,strict){const mv=new Map(S.rows.filter(r=>r.m&&r.fix).map(r=>[r.m.id,r.date]));let t=num(db.settings.open[S.acc]);
+  for(const x of db.tx){if(x.acc!==S.acc)continue;const xd=mv.get(x.id)||x.date;if(strict?xd<d:xd<=d)t+=num(x.inc)-num(x.exp)}return r2(t)}
+/* 48: səhv hesab seçiləndə (məs. bank çıxarışı «Biznes kart»a) — seçilmiş hesabla tutuşma çox azdır, o biri ilə çoxdur */
+function bkWrongAcc(S){const o=S.acc==="bank"?"card":"bank",n=S.rows.filter(r=>!r.skip).length;if(n<3)return false;const a=S.rows.filter(r=>r.m).length;
+  const T={...S,rows:S.rows.map(r=>({...r,m:null})),info:S.info};bkMatch(T,o);const b=T.rows.filter(r=>r.m).length;return a<=n*0.2&&b>=n*0.5}
+/* 48: son bank idxalını geri almaq — əlavə edilənlər silinir, tutuşanların bank № və tarixi əvvəlki halına qayıdır */
+function bankUndoInfo(){const L=db.bankLast;if(!L||L.undone||!(L.n>0||!L.id)||Date.now()-Date.parse(L.at)>14*864e5)return null; /* 49: yalnız yeni əməliyyat əlavə edilibsə */const add=db.tx.filter(x=>x.src==="bank"&&(L.id?x.bimp===L.id:!x.bimp));return{L,add}}
+function bankUndo(){if(!guard())return;const u=bankUndoInfo();if(!u)return toast("Geri alınacaq bank idxalı yoxdur");const L=u.L;
+  const by={};u.add.forEach(x=>{by[x.acc]=(by[x.acc]||0)+1});
+  if(!confirm(`Son bank çıxarışı idxalı geri alınsın?\n\n${dmyY(String(L.at).slice(0,10))} · dövr ${dmyY(L.from)} – ${dmyY(L.to)} · «${ACC[L.acc]||L.acc}»\nSilinəcək: ${u.add.length} əməliyyat (${Object.entries(by).map(([a,n])=>ACC[a]+": "+n).join(", ")||"—"})${(L.prev||[]).length?`\nƏvvəlki halına qaytarılacaq: ${L.prev.length} tutuşdurma/tarix`:""}\n\nƏvvəlcə ehtiyat nüsxə saxlanılır.`))return;
+  try{HM&&HM.snapshot&&HM.snapshot("bank-geri-alinmadan-once")}catch(e){}
+  const ids=new Set(u.add.map(x=>x.id));db.tx=db.tx.filter(x=>!ids.has(x.id));
+  for(const p of L.prev||[]){const x=db.tx.find(z=>z.id===p.id);if(!x)continue;if(p.bdoc)x.bdoc=p.bdoc;else delete x.bdoc;x.date=p.date}
+  if(!L.id){for(const x of db.tx)if(x.acc===L.acc&&x.bdoc&&x.src==="bank")delete x.bdoc} /* 47-dən qalan köhnə idxal */
+  if(db.bankIban&&db.bankIban[L.acc])delete db.bankIban[L.acc];L.undone=new Date().toISOString();save();render();toast(`Geri alındı: ${u.add.length} əməliyyat silindi`)}
+async function bankImport(){if(!guard())return;let f;try{f=HM&&HM.openExcel?await HM.openExcel():null}catch(e){f=null}if(!f)return;bkOpen(f.bytes,f.name)}
+function bkOpen(bytes,name){let wb;try{wb=XLSX.read(bytes,{type:"array",cellDates:true})}catch(e){return toast("Excel faylı oxunmadı")}
+  const S=bkParse(wb);if(!S)return toast("Bu fayl bank çıxarışına oxşamır: «Tarix», «Məbləğ», «Təyinat» sütunları tapılmadı");
+  const y=String(db.year);S.name=name||"";const bi=db.bankIban||{};S.acc=Object.keys(bi).find(a=>bi[a]&&bi[a]===S.info.acct)||(S.info.card||/\*/.test(S.info.acct)?"card":"bank");S.tab="all";
+  for(const r of S.rows){r.skip=r.date.slice(0,4)!==y;r.g=bkGuess(r);r.cat=r.g.cat;r.org=r.g.org||"";r.note=bkNote(r,r.g);r.on=!r.skip;r.aid=r.cat==="2.4.1"?bkAid(r):[];r.mirror=false}
+  bkMatch(S,S.acc);bkMirrorDef(S);const md=document.createElement("div");md.className="modal";md.innerHTML=`<div class="box" style="width:min(1180px,97vw)" id="bkBox"></div>`;document.body.appendChild(md);bkRender(S,md)}
+function bkMirrorDef(S){const other=S.acc==="bank"?"card":"bank";for(const r of S.rows){if(r.m||r.skip||r.cat!=="K"){r.mirror=false;continue}const a=r.inc||r.exp;
+  const has=db.tx.some(x=>x.acc===other&&x.cat==="K"&&Math.abs((r.exp?num(x.inc):num(x.exp))-a)<0.005&&Math.abs(Date.parse(x.date)-Date.parse(r.date))/864e5<=3);r.mirrorHas=has;r.mirror=!has}}
+function bkRender(S,md){if(S.wrong===undefined||S.wrongAcc!==S.acc){S.wrong=bkWrongAcc(S);S.wrongAcc=S.acc}const B=md.querySelector("#bkBox"),I=S.info,acc=S.acc,neu=S.rows.filter(r=>!r.skip&&!r.m),mat=S.rows.filter(r=>r.m),sk=S.rows.filter(r=>r.skip);
+  const pOpen=bkBal(S,I.from,true),pClose=bkBal(S,I.to,false),add=r2(neu.filter(r=>r.on&&r.date<=I.to).reduce((a,r)=>a+r.inc-r.exp,0)),proj=r2(pClose+add);
+  const fixN=mat.filter(r=>r.m.date!==r.date).length,farN=mat.filter(r=>r.far).length;
+  const okc=(a,b)=>a==null?`<span class="muted">—</span>`:Math.abs(a-b)<0.005?`<b class="ok">✔ tutur</b>`:`<b class="bad">fərq ${fmt0(r2(b-a))}</b>`;
+  const st=r=>r.skip?`<span class="muted">başqa il — keçilir</span>`:r.m?`<span class="${r.far?"bad":"ok"}">${r.far?"⚠":"✔"}</span> <span class="small">Proqramda${r.part?` (bankda bir neçə hissə, cəmi ${fmt0(num(r.m.inc)||num(r.m.exp))})`:""}: ${dmy(r.m.date)}${r.m.date!==r.date?` <b style="color:#8a5300">(tarix fərqli)</b> <label style="display:inline;cursor:pointer"><input type="checkbox" data-bkf="${r.i}"${r.fix?" checked":""}> tarixi düzəlt → ${dmy(r.date)}</label>`:""} · ${esc(catLabel(r.m.cat))}${r.m.org?" — "+esc(r.m.org):""}<br><span class="muted">${esc(r.m.note||"")}</span></span>`:"";
+  const orgs=[...new Set(db.tx.filter(x=>x.cat==="1.1B"&&x.org).map(x=>x.org))];
+  const shown=S.rows.filter(r=>S.tab==="new"?(!r.skip&&!r.m):S.tab==="mat"?!!r.m:true);
+  B.innerHTML=`<div class="row" style="align-items:center"><h2 style="margin:0">🏦 Bank çıxarışı — tutuşdurma</h2><span class="sp"></span><button class="btn" id="bkX2" title="Bağla (Esc)">✕ Bağla</button></div>
+   <div class="small muted" style="margin-bottom:8px">${esc(I.client||"")}${I.acct?" · "+esc(I.acct):""} · dövr ${dmyY(I.from)} – ${dmyY(I.to)} · ${S.rows.length} əməliyyat${S.name?" · "+esc(S.name):""}</div>
+   <div class="row" style="gap:10px;margin-bottom:8px"><label style="margin:0">Proqramda hansı hesab:</label><select id="bkAcc" style="width:auto">${["bank","card"].map(a=>`<option value="${a}"${a===acc?" selected":""}>${ACC[a]}</option>`).join("")}</select>
+    <span class="pill">✔ tutuşdu: ${mat.length}</span><span class="pill" style="background:#fff4e5;color:#8a5300">＋ yeni: ${neu.length}</span>${S.miss.length?`<span class="pill" style="background:#fdecea;color:#a12">⚠ çıxarışda yoxdur: ${S.miss.length}</span>`:""}${sk.length?`<span class="pill">başqa il: ${sk.length}</span>`:""}</div>
+   <table style="margin-bottom:10px"><tr><th></th><th class="n">Bank çıxarışı</th><th class="n">Proqram</th><th></th></tr>
+    <tr><td>İlkin qalıq (${dmyY(I.from)} əvvəlinə)</td><td class="n">${I.open==null?"—":fmt0(I.open)}</td><td class="n">${fmt0(pOpen)}</td><td>${okc(I.open,pOpen)}</td></tr>
+    <tr><td>Son qalıq (${dmyY(I.to)})${add?` <span class="small muted">— seçilmiş yenilərlə birlikdə</span>`:""}</td><td class="n">${I.close==null?"—":fmt0(I.close)}</td><td class="n">${fmt0(proj)}${add?` <span class="small muted">(${fmt0(pClose)} ${add>0?"+":"−"} ${fmt0(Math.abs(add))})</span>`:""}</td><td>${okc(I.close,proj)}</td></tr></table>
+   ${S.wrong?`<div style="margin:0 0 8px;padding:8px 10px;border-radius:8px;background:#fdecea;color:#a12"><b>⚠ Səhv hesab seçilmiş ola bilər:</b> bu çıxarış «${ACC[acc]}» ilə demək olar ki, tutuşmur, «${ACC[acc==="bank"?"card":"bank"]}» ilə isə tutuşur. Yuxarıda hesabı dəyişin.</div>`:""}
+   ${farN?`<div class="warn" style="margin:0 0 8px;padding:8px 10px;border-radius:8px;background:#fff4e5;color:#6b4100"><b>⚠ ${farN} əməliyyatın tarixi proqramda bankdakından çox fərqlidir</b> (məs. ay səhv yazılıb). Onlar aşağıda sarı ilə göstərilib; «tarixi düzəlt» işarəlidirsə, proqramdakı tarix bankdakı ilə əvəz olunacaq. Qalıqlar yuxarıda düzəlişlə birlikdə hesablanıb.</div>`:""}
+   <div class="tabs noprint" style="margin-bottom:6px">${[["all","Hamısı",S.rows.length],["new","Yeni",neu.length],["mat","Tutuşanlar",mat.length]].map(t=>`<button data-bkt="${t[0]}" class="${S.tab===t[0]?"on":""}">${t[1]} <span class="pill">${t[2]}</span></button>`).join("")}</div>
+   <div class="tbl" style="max-height:44vh"><table><thead><tr><th style="width:34px"></th><th style="width:70px">Tarix</th><th class="n" style="width:96px">Məbləğ</th><th>Bankdakı təyinat</th><th style="width:330px">Proqramda</th><th style="width:250px">Qeyd</th></tr></thead><tbody>
+   ${shown.map(r=>{const amt=r.inc?`<span class="inc">+${fmt0(r.inc)}</span>`:`<span class="exp">−${fmt0(r.exp)}</span>`;const bank=`${esc(r.purp)}<div class="small muted">${esc(r.cpName)}${r.doc?" · № "+esc(r.doc):""}</div>`;
+     if(r.m||r.skip)return`<tr style="${r.far?"background:#fff4e5":"opacity:"+(r.skip?.5:.85)}"><td></td><td>${dmy(r.date)}</td><td class="n">${amt}</td><td class="small">${bank}</td><td colspan="2">${st(r)}</td></tr>`;
+     const kind=r.inc?"inc":"exp",bad=r.on&&(!r.cat||(r.cat==="1.1B"&&!r.org.trim()));
+     return`<tr style="background:${bad?"#fff8e6":"#fff"}"><td><input type="checkbox" data-bko="${r.i}"${r.on?" checked":""} title="Əlavə edilsin"></td><td>${dmy(r.date)}</td><td class="n">${amt}</td><td class="small">${bank}</td>
+      <td><select data-bkc="${r.i}" style="width:100%">${catOptions(r.cat,kind)}</select>${r.g.learned?'<div class="small muted">öyrənilmiş qayda</div>':""}
+       ${r.cat==="1.1B"?`<input data-bkg="${r.i}" list="bkOrgDL" value="${esc(r.org)}" placeholder="Hansı təşkilatdan (ilk HİT)" style="margin-top:4px;width:100%">`:""}
+       ${r.cat==="2.4.1"?`<div class="small" style="margin-top:3px">${r.aid.length?"Alan: "+r.aid.map(a=>esc(a.name)+(a.mid?"":' <span class="pill" style="background:#fff4e5;color:#8a5300">siyahıda yoxdur</span>')).join(", "):'<span class="muted">Alanların adları yoxdur — sonra əməliyyatda əlavə edin</span>'}</div>`:""}
+       ${r.cat==="K"&&r.exp?`<label class="small" style="display:block;margin-top:3px"><input type="checkbox" data-bkm="${r.i}"${r.mirror?" checked":""}> ${acc==="bank"?"Biznes kartda":"Bank hesabında"} qarşı mədaxili də yaz</label>${r.mirrorHas?'<div class="small muted">orada artıq var</div>':""}`:""}</td>
+      <td><input data-bkn="${r.i}" value="${esc(r.note)}" style="width:100%"></td></tr>`}).join("")||`<tr><td colspan="6" class="empty">Yoxdur</td></tr>`}</tbody></table></div>
+   <datalist id="bkOrgDL">${orgs.map(o=>`<option value="${esc(o)}">`).join("")}</datalist>
+   ${S.miss.length?`<details style="margin-top:8px"${S.miss.length<=8?" open":""}><summary><b class="bad">⚠ Proqramda var, bu çıxarışda yoxdur — ${S.miss.length}</b> <span class="small muted">(məbləğ, tarix və ya hesab səhv yazılmış ola bilər)</span></summary>
+    <table style="margin-top:6px">${S.miss.map(x=>`<tr><td>${dmy(x.date)}</td><td class="n">${num(x.inc)?`<span class="inc">+${fmt0(x.inc)}</span>`:`<span class="exp">−${fmt0(x.exp)}</span>`}</td><td>${esc(catLabel(x.cat))}</td><td class="small">${esc(x.note||"")}</td></tr>`).join("")}</table></details>`:""}
+   <p class="hint">Bankda olan, proqramda olmayan əməliyyatlar «Yeni» kimi göstərilir: kateqoriyanı yoxlayın, lazımsa dəyişin. Seçiminiz yadda qalır — növbəti dəfə eyni ödəniş özü tanınacaq. «Qəbul et» yeniləri əlavə edir və tutuşanlara bank sənəd nömrəsini yazır: eyni çıxarışı (və ya üst-üstə düşən dövrü) yenidən yükləsəniz, heç nə iki dəfə düşməz.</p>
+   <div class="row"><button class="btn pri" id="bkOk">Qəbul et${neu.filter(r=>r.on).length?` — ${neu.filter(r=>r.on).length} yeni`:""}</button><span class="sp"></span><button class="btn" id="bkX">Bağla</button></div>`;
+  const R=i=>S.rows[+i],re=()=>{const t=md.querySelector(".tbl"),sc=t?t.scrollTop:0;bkRender(S,md);const t2=md.querySelector(".tbl");if(t2)t2.scrollTop=sc};
+  const close=()=>{md.remove();document.removeEventListener("keydown",md._esc)};B.querySelector("#bkX").onclick=close;B.querySelector("#bkX2").onclick=close;
+  if(!md._esc){md._esc=e=>{if(e.key==="Escape"&&document.body.contains(md)){e.preventDefault();close()}};document.addEventListener("keydown",md._esc)}
+  B.querySelector("#bkAcc").onchange=e=>{S.acc=e.target.value;bkMatch(S,S.acc);bkMirrorDef(S);re()};
+  B.querySelectorAll("[data-bkf]").forEach(x=>x.onchange=()=>{R(x.dataset.bkf).fix=x.checked;re()});
+  B.querySelectorAll("[data-bkt]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.bkt;bkRender(S,md)});
+  B.querySelectorAll("[data-bko]").forEach(x=>x.onchange=()=>{R(x.dataset.bko).on=x.checked;re()});
+  B.querySelectorAll("[data-bkc]").forEach(x=>x.onchange=()=>{const r=R(x.dataset.bkc);r.cat=x.value;if(r.cat==="1.1B"&&!r.org)r.org=bkOrgGuess(r);if(r.cat==="2.4.1"&&!r.aid.length)r.aid=bkAid(r);if(r.cat==="K"){const o=S.acc==="bank"?"card":"bank";r.mirrorHas=db.tx.some(z=>z.acc===o&&z.cat==="K"&&Math.abs(num(z.inc)-r.exp)<0.005&&Math.abs(Date.parse(z.date)-Date.parse(r.date))/864e5<=3);r.mirror=!r.mirrorHas}re()});
+  B.querySelectorAll("[data-bkg]").forEach(x=>x.onchange=()=>{R(x.dataset.bkg).org=x.value.trim();re()});
+  B.querySelectorAll("[data-bkn]").forEach(x=>x.onchange=()=>{R(x.dataset.bkn).note=x.value.trim()});
+  B.querySelectorAll("[data-bkm]").forEach(x=>x.onchange=()=>{R(x.dataset.bkm).mirror=x.checked});
+  B.querySelector("#bkOk").onclick=()=>bkApply(S,md)}
+function bkApply(S,md){if(!guard())return;const neu=S.rows.filter(r=>!r.skip&&!r.m&&r.on);
+  for(const r of neu){const c=CAT[r.cat];if(!c){S.tab="new";bkRender(S,md);return toast(`${dmy(r.date)} · ${fmt0(r.inc||r.exp)} — kateqoriyanı seçin (və ya işarəni götürün)`)}
+    if(c.k==="inc"&&r.exp||c.k==="exp"&&r.inc){S.tab="new";bkRender(S,md);return toast(`${dmy(r.date)} · ${fmt0(r.inc||r.exp)} — ${r.inc?"mədaxil":"məxaric"} üçün uyğun kateqoriya seçin`)}
+    if(r.cat==="1.1B"&&!r.org.trim()){S.tab="new";bkRender(S,md);return toast(`${dmy(r.date)} · ${fmt0(r.inc)} — hansı ilk HİT-dan gəldiyini yazın («RB-yə ayırmalar» üçün lazımdır)`)}
+    if(db.arch&&db.arch[r.date.slice(0,4)]&&r.date.slice(0,4)!==String(db.year))return toast(`${r.date.slice(0,4)}-ci il bağlanıb`)}
+  const bi=db.bankIban||{},oth=Object.keys(bi).find(a=>a!==S.acc&&bi[a]&&bi[a]===S.info.acct);
+  if(oth&&!confirm(`Bu çıxarışın hesabı (${S.info.acct}) əvvəllər «${ACC[oth]}» kimi qəbul edilib, indi isə «${ACC[S.acc]}» seçilib. Yenə də «${ACC[S.acc]}»a yazılsın?`))return;
+  if(!oth&&S.info.acct&&bi[S.acc]&&bi[S.acc]!==S.info.acct&&!confirm(`«${ACC[S.acc]}» üçün əvvəl başqa hesab (${bi[S.acc]}) qəbul edilib. Bu çıxarış (${S.info.acct}) yenə də «${ACC[S.acc]}»a yazılsın?`))return;
+  if(bkWrongAcc(S)&&!confirm(`Diqqət: bu çıxarış «${ACC[S.acc]}» ilə demək olar ki, tutuşmur, «${ACC[S.acc==="bank"?"card":"bank"]}» ilə isə tutuşur. Səhv hesab seçilmiş ola bilər. Yenə də «${ACC[S.acc]}»a yazılsın?`))return;
+  try{HM&&HM.snapshot&&HM.snapshot("bank-cixarisi")}catch(e){}
+  const imp=uid(),prev=[];
+  let nm=0,nf=0;const seen=new Set();for(const r of S.rows)if(r.m){const p0={id:r.m.id,bdoc:r.m.bdoc||"",date:r.m.date};let ch=false;
+    if(r.doc){const cur=r.part&&seen.has(r.m.id)?String(r.m.bdoc||"").split("||").filter(Boolean):[];if(!cur.includes(r.doc)){const nv=r.part?[...cur,r.doc].join("||"):r.doc;if(r.m.bdoc!==nv){r.m.bdoc=nv;nm++;ch=true}}}
+    if(r.fix&&r.m.date!==r.date&&!r.part){r.m.date=r.date;r.m.upd=new Date().toISOString();nf++;ch=true}if(ch&&!prev.some(p=>p.id===p0.id))prev.push(p0);seen.add(r.m.id)}
+  db.bankRules=Array.isArray(db.bankRules)?db.bankRules:[];db.bankOrgs=db.bankOrgs||{};const other=S.acc==="bank"?"card":"bank";let seq=Date.now(),nk=0;
+  for(const r of neu){const aid=r.cat==="2.4.1"?r.aid.map(a=>({...a})):[];
+    db.tx.push({id:uid(),acc:S.acc,seq:seq++,date:r.date,inc:r.inc,exp:r.exp,cat:r.cat,note:r.note,org:r.cat==="1.1B"?r.org.trim():"",pm:"",pms:[],aid,an:r.cat==="2.4.1"?(aid.length||1):"",qd:"",wn:"",wd:"",bdoc:r.doc,src:"bank",bimp:imp});
+    if(r.cat==="K"&&r.mirror){db.tx.push({id:uid(),acc:other,seq:seq++,date:r.date,inc:r.exp,exp:r.inc,cat:"K",note:S.acc==="bank"?"Bank hesabından":"Biznes kartdan",org:"",pm:"",pms:[],aid:[],an:"",qd:"",wn:"",wd:"",src:"bank",bimp:imp});nk++}
+    if(r.cat!==r.g.cat||r.g.learned||!r.g.cat){const k=bkKey(r);db.bankRules=db.bankRules.filter(x=>x.key!==k);db.bankRules.push({key:k,cat:r.cat,org:r.cat==="1.1B"?r.org.trim():"",note:r.cat==="1.1B"||r.cat==="2.4.1"?"":r.note});if(db.bankRules.length>400)db.bankRules=db.bankRules.slice(-400)}
+    if(r.cat==="1.1B"&&r.cpIban){const L=(db.bankOrgs[r.cpIban]||[]).filter(x=>!(x.org===r.org.trim()&&Math.abs(x.amt-r.inc)<0.005));L.push({org:r.org.trim(),amt:r.inc});db.bankOrgs[r.cpIban]=L.slice(-12)}}
+  for(const r of S.rows)if(r.m&&!r.skip&&CAT[r.m.cat]&&r.m.cat!==r.g.cat&&r.m.cat!=="2.4.1"&&!r.g.learned){const k=bkKey(r);if(!db.bankRules.some(x=>x.key===k))db.bankRules.push({key:k,cat:r.m.cat,org:"",note:r.m.cat==="1.1B"?"":(r.m.note||"")})} /* proqramdakı mövcud yazılışdan öyrənir */
+  for(const r of S.rows)if(r.m&&r.m.cat==="1.1B"&&r.m.org&&r.cpIban&&!r.skip){const L=(db.bankOrgs[r.cpIban]||[]).filter(x=>!(x.org===r.m.org&&Math.abs(x.amt-r.inc)<0.005));L.push({org:r.m.org,amt:r.inc});db.bankOrgs[r.cpIban]=L.slice(-12)}
+  db.bankLast={id:imp,at:new Date().toISOString(),acc:S.acc,from:S.info.from,to:S.info.to,close:S.info.close,n:neu.length+nk,prev};if(S.info.acct){db.bankIban=db.bankIban||{};db.bankIban[S.acc]=S.info.acct}
+  save();md.remove();render();toast(`Bank çıxarışı qəbul edildi: ${neu.length} yeni${nk?" (+"+nk+" kartda)":""}, ${nm} tutuşdurma${nf?", "+nf+" tarix düzəldildi":""}`)}
 function saveXlsx(wb,name){const b=XLSX.write(wb,{bookType:"xlsx",type:"array"});if(HM&&HM.saveFile)HM.saveFile(name,new Uint8Array(b),"xlsx");else XLSX.writeFile(wb,name)}
 function exportTx(){const wb=XLSX.utils.book_new();for(const a of Object.keys(ACC)){const rows=db.tx.filter(x=>x.acc===a).sort((x,y)=>x.date.localeCompare(y.date));let run=num(db.settings.open[a]);
   const A=[[`${ACC[a]} — ${db.settings.org}`],[],["İlin əvvəlinə qalıq","",num(db.settings.open[a])],[],["№","Tarix","Mədaxil","Məxaric","Kateqoriya","Qeyd / təyinat","Qalıq"]];
