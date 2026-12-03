@@ -78,6 +78,19 @@ tr.sel td{background:#fff7d6!important}
 .pill{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:10px;background:#e7f0f2;color:var(--pri2)}
 .tbl{max-height:62vh;overflow:auto;border:1px solid var(--line);border-radius:8px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.form>.fbtns{grid-column:1/-1;order:99;flex-wrap:nowrap;margin-top:2px}.form>.fbtns .btn{white-space:nowrap} /* 55: düymələr formanın altında, bir sətirdə */
+@media(min-width:1400px){.form>.fbtns{grid-column:-2/-1;grid-row:2;order:0;justify-content:flex-end;align-self:end;margin-top:0}} /* 57: 2-ci sətirdə sağda */
+.card.edcard{background:#d6e5e9;border:2px solid var(--pri)} .card.edcard input,.card.edcard select{background:#fff} /* 57: düzəliş rejimi seçilsin */
+@media screen{ /* 58: rəngli fonlar — yalnız ekranda */
+ body{background:#cfe0e4}
+ .card{background:#f6fafb;border-color:#b7cbd1;box-shadow:0 1px 3px rgba(15,60,70,.08)}
+ .doc{background:#fbfdfd;border-color:#b7cbd1;box-shadow:0 1px 3px rgba(15,60,70,.08)}
+ th{background:#c6dde2!important;color:#12464f!important}
+ tbody tr:nth-child(even){background:#eaf3f5}
+ tbody tr:hover{background:#dcecef}
+ tr.tot{background:#e3eef0}
+ .card.edcard{background:#c9dde2}
+}
 .sp{flex:1}
 .muted{color:var(--mut)}
 .small{font-size:12px}
@@ -160,7 +173,7 @@ window.addEventListener("unhandledrejection",e=>__showErr("Promise: "+(e.reason&
 <script src="xlsx.full.min.js"></script>
 <script>
 "use strict";
-const UI_VER=54; /* 54: «hm_dues»-a 100% cədvəlinin aylıq «RB-dən mədaxil» (i) və «Cəmi köçürülən» (o), p60 — əsas proqramda «RK-da qalan» üçün. 53: «hm_dues» körpüsü — əsas proqramın «Maaş və 2%» cədvəli üçün təşkilatlar üzrə aylıq üzvlük haqqı (100% — RB ilə hesablaşma cədvəlindən, 40% — 1.1B mədaxillərindən). 52: 2.9.1 köçürməsində «Hansı ay üçün» (x.pm) — «RB-yə ayırmalar» cədvəlində köçürmə həmin aya düşür (kassa/bank ödəniş tarixi ilə qalır). 51: biznes kart çıxarışı (Kapital «Kartdan çıxarış»: Məxaric/Mədaxil/Təsvir, 08-09-2026 tarixləri, sənəd № yoxdur). 50: bank pəncərəsində yuxarıda «✕ Bağla» + Esc. 49: dövr daxilində səhv tarixlər, hissələrə bölünmüş ödənişlər; «geri al» yalnız yeni əlavə ediləndə. 48: səhv hesab qoruması + «↶ Bank idxalını geri al». 47: «🏦 Bank çıxarışı» (bkParse/bkMatch/bkApply).  30: «Bir neçə ay» bölgüsü (x.pms=[{m,s}]). 29: üzvlük haqqında «Hansı ay üçün» (x.pm) — gecikən ödəniş 40% cədvəlində aid olduğu aya düşür */
+const UI_VER=58; /* 58: ekranda rəngli fonlar (səhifə, kartlar, cədvəl başlıqları, zolaqlı sətirlər) — çap ağ qalır. 57: düzəliş kartının fonu tünd (edcard). 57: düzəliş düymələri 2-ci sətirdə sağda (geniş pəncərədə, ≥1400 px). 56: «Əlavə et» (yeni əməliyyat) yenə sətrin sonunda; ayrıca sətir yalnız düzəlişdə (3 düymə). 55: əməliyyat formasında «Yadda saxla / Ləğv et / Sil» bir sətirdə. 54: «hm_dues»-a 100% cədvəlinin aylıq «RB-dən mədaxil» (i) və «Cəmi köçürülən» (o), p60 — əsas proqramda «RK-da qalan» üçün. 53: «hm_dues» körpüsü — əsas proqramın «Maaş və 2%» cədvəli üçün təşkilatlar üzrə aylıq üzvlük haqqı (100% — RB ilə hesablaşma cədvəlindən, 40% — 1.1B mədaxillərindən). 52: 2.9.1 köçürməsində «Hansı ay üçün» (x.pm) — «RB-yə ayırmalar» cədvəlində köçürmə həmin aya düşür (kassa/bank ödəniş tarixi ilə qalır). 51: biznes kart çıxarışı (Kapital «Kartdan çıxarış»: Məxaric/Mədaxil/Təsvir, 08-09-2026 tarixləri, sənəd № yoxdur). 50: bank pəncərəsində yuxarıda «✕ Bağla» + Esc. 49: dövr daxilində səhv tarixlər, hissələrə bölünmüş ödənişlər; «geri al» yalnız yeni əlavə ediləndə. 48: səhv hesab qoruması + «↶ Bank idxalını geri al». 47: «🏦 Bank çıxarışı» (bkParse/bkMatch/bkApply).  30: «Bir neçə ay» bölgüsü (x.pms=[{m,s}]). 29: üzvlük haqqında «Hansı ay üçün» (x.pm) — gecikən ödəniş 40% cədvəlində aid olduğu aya düşür */
 /* =================================================================
    MİHİ RK-maliyyə (AzerSoft LLC) — yalnız maliyyə: Bank, Biznes kart, Kassa,
    rəsmi hesabat (Cədvəl №1, №2), əlavə cədvəllər, Birlik hesabatı,
@@ -389,14 +402,14 @@ function pTx(V){$("#ttl").textContent="Əməliyyatlar";
   let shown=rows.filter(x=>(!txFilter.m||x.date.startsWith(txFilter.m))&&(!txFilter.cat||x.cat===txFilter.cat)&&(!txFilter.q||(x.note+" "+(x.org||"")+" "+catLabel(x.cat)).toLocaleLowerCase("az").includes(txFilter.q.toLocaleLowerCase("az"))));
   const si=r2(shown.reduce((a,x)=>a+num(x.inc),0)),se=r2(shown.reduce((a,x)=>a+num(x.exp),0));
   V.innerHTML=`<div class="tabs noprint">${Object.keys(ACC).map(a=>`<button data-acc="${a}" class="${acc===a?"on":""}">${ACC[a]} <span class="pill">${db.tx.filter(x=>x.acc===a).length}</span></button>`).join("")}</div>
-  <div class="card noprint"><h2>${ed?"Əməliyyatı düzəlt":"Yeni əməliyyat — "+ACC[acc]}</h2>
+  <div class="card noprint${ed?" edcard":""}"><h2>${ed?"Əməliyyatı düzəlt":"Yeni əməliyyat — "+ACC[acc]}</h2>
    <form id="fTx" class="form" autocomplete="off">
     <div><label for="fDate">Tarix</label><input type="date" id="fDate" value="${f.date}" required></div>
     <div><label for="fInc">Mədaxil (AZN)</label><input id="fInc" class="num" inputmode="decimal" value="${f.inc?fmt0(f.inc):""}"></div>
     <div><label for="fExp">Məxaric (AZN)</label><input id="fExp" class="num" inputmode="decimal" value="${f.exp?fmt0(f.exp):""}"></div>
     <div><label for="fCat">Kateqoriya</label><select id="fCat" required>${catOptions(f.cat)}</select></div>
     <div><label for="fNote">Qeyd / təyinat</label><input id="fNote" list="noteDL" value="${esc(f.note)}" placeholder="Məs.: Maddi yardım (1 nəf.)"></div>
-    <div class="row"><button class="btn pri" type="submit">${ed?"Yadda saxla":"Əlavə et"}</button>${ed?`<button class="btn" type="button" id="fCancel">Ləğv et</button><button class="btn del" type="button" id="fDel">Sil</button>`:""}</div>
+    <div class="row${ed?" fbtns":""}"><button class="btn pri" type="submit">${ed?"Yadda saxla":"Əlavə et"}</button>${ed?`<button class="btn" type="button" id="fCancel">Ləğv et</button><button class="btn del" type="button" id="fDel">Sil</button>`:""}</div>
     <div id="orgBox" style="grid-column:4/6;display:${f.cat==="1.1B"?"flex":"none"};gap:10px"><div style="flex:1.4"><label for="fOrg">Hansı təşkilatdan (ilk HİT)</label><input id="fOrg" list="orgDL" value="${esc(f.org||"")}" placeholder="Məs.: UGİM"></div><div style="flex:1"><label for="fPM" title="Gec köçürülən üzvlük haqqı — «RB-yə ayırmalar» cədvəlində seçilən aya düşür. Kassa/bank və rüblük hesabat ödəniş tarixi ilə qalır">Hansı ay üçün</label><select id="fPM"><option value="">ödəniş ayı</option>${MONTHS.map((n,i)=>{const v=`${db.year}-${pad(i+1)}`;return`<option value="${v}"${!(f.pms&&f.pms.length)&&f.pm===v?" selected":""}>${n}</option>`}).join("")}<option value="multi"${f.pms&&f.pms.length?" selected":""}>Bir neçə ay…</option></select></div></div>
     <div id="pmBox" style="grid-column:1/-1;display:none"></div>
     <div id="tpBox" style="grid-column:4/6;display:${is291(f.cat)?"flex":"none"};gap:10px"><div style="flex:1;max-width:260px"><label for="fPM2" title="Gec köçürülən 40% — «RB-yə ayırmalar» cədvəlində seçilən aya düşür. Kassa/bank və rüblük hesabat ödəniş tarixi ilə qalır">Hansı ay üçün köçürülüb</label><select id="fPM2"><option value="">ödəniş ayı</option>${MONTHS.map((n,i)=>{const v=`${db.year}-${pad(i+1)}`;return`<option value="${v}"${f.pm===v?" selected":""}>${n}</option>`}).join("")}</select></div></div>
