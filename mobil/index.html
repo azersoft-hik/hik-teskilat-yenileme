@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b4f59">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MİHİ RK">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>MİHİ RK — baxış</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<!-- MİHİ RK — telefon baxış qabığı (versiya 4, 06.12.2026: körpü ilə avtomatik yeniləmə; link mətndən də tanınır; #korpu=… ilə bir linklə qoşulma). Məlumat yalnız bu telefonun brauzerində saxlanılır; internetə heç nə göndərilmir.
+     İdarəetmə: ../files/index.html?baxis=1 ; Maliyyə: ../maliyye/files/index.html?baxis=1 (eyni ünvan → ümumi localStorage) -->
+<style>
+:root{--pri:#0b4f59;--pri2:#0f6e7a;--bg:#eef3f4;--ink:#16323a;--mut:#5b7177}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer}
+.scr{position:fixed;inset:0;display:none;flex-direction:column}.scr.on{display:flex}
+/* kilid */
+#lock{background:linear-gradient(180deg,var(--pri),var(--pri2));color:#fff;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 20px env(safe-area-inset-bottom)}
+#lock img{width:84px;height:84px;border-radius:50%;background:#fff;margin-bottom:10px}
+#lock h1{font-size:20px;margin:0 0 4px}#lock p{margin:0 0 18px;opacity:.85;text-align:center}
+.dots{display:flex;gap:14px;margin:6px 0 22px}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;display:block}.dots i.f{background:#fff}
+.pad{display:grid;grid-template-columns:repeat(3,76px);gap:14px}
+.pad button{height:76px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:28px;font-weight:600}
+.pad button:active{background:rgba(255,255,255,.3)}.pad .tx{font-size:15px;background:transparent}
+.err{min-height:22px;color:#ffd7d7;font-weight:600;margin-top:12px;text-align:center}
+.shake{animation:sh .35s}@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+/* əsas */
+#bar{background:var(--pri);color:#fff;display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 6px) 8px 6px;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:2}
+#bar img{width:32px;height:32px;border-radius:50%;background:#fff}
+.seg{display:flex;flex:1;background:rgba(255,255,255,.12);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;border-radius:9px;padding:8px 4px;background:transparent;color:#fff;font-weight:600;font-size:15px}
+.seg button.on{background:#fff;color:var(--pri)}
+#more{border:0;background:transparent;color:#fff;font-size:24px;padding:4px 10px}
+#frames{flex:1;position:relative;background:#fff}#frames iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none}#frames iframe.on{display:block}
+#empty{position:absolute;inset:0;overflow:auto;padding:22px 18px calc(30px + env(safe-area-inset-bottom));display:none;background:var(--bg)}#empty.on{display:block}
+.card{background:#fff;border-radius:14px;padding:16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card h2{font-size:17px;margin:0 0 8px}.card ol{margin:6px 0 0;padding-left:20px}.card li{margin:4px 0}
+.big{display:block;width:100%;border:0;border-radius:12px;padding:14px;background:var(--pri2);color:#fff;font-weight:700;font-size:17px}
+.mut{color:var(--mut);font-size:14px}
+/* menyu */
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;z-index:5}#sheet.on{display:block}
+#sheet .box{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
+#sheet .box button.it{display:block;width:100%;text-align:left;border:0;background:#f2f6f7;border-radius:12px;padding:13px 14px;margin:8px 0;font-size:16px;color:var(--ink)}
+#sheet .box button.dang{color:#b3261e}
+#info{font-size:14px;color:var(--mut);margin:2px 2px 6px}
+#newbar{display:none;background:#fff4d6;color:#5a4100;padding:9px 12px;font-size:15px;align-items:center;gap:10px;border-bottom:1px solid #e6cf8f}#newbar.on{display:flex}#newbar button{margin-left:auto;border:0;border-radius:9px;background:var(--pri2);color:#fff;padding:7px 12px;font-weight:600}
+#brBox{display:none}#brBox.on{display:block}#brBox input{width:100%;font:inherit;padding:11px 12px;border:1px solid #c9d6d9;border-radius:10px;margin:6px 0}#brBox .row{display:flex;gap:8px}#brBox .row button{flex:1;border:0;border-radius:10px;padding:11px;font-weight:600}#brBox .ok{background:var(--pri2);color:#fff}#brBox .no{background:#f2f6f7;color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#16323a;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;max-width:90%;text-align:center}#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<section id="lock" class="scr">
+  <img src="icon-192.png" alt="">
+  <h1 id="lkT">MİHİ RK</h1><p id="lkP">PIN kodu daxil edin</p>
+  <div class="dots" id="dots"></div>
+  <div class="pad" id="pad"></div>
+  <div class="err" id="lkE"></div>
+</section>
+
+<section id="app" class="scr">
+  <div id="bar"><img src="icon-192.png" alt=""><div class="seg"><button id="tA" class="on" type="button">İdarəetmə</button><button id="tB" type="button">Maliyyə</button></div><button id="more" type="button" aria-label="Menyu">⋯</button></div>
+  <div id="newbar"><span>Kompüterdə yeni məlumat var</span><button type="button" id="nbGo">Yenilə</button></div>
+  <div id="frames">
+    <div id="empty">
+      <div class="card"><h2>Məlumatı telefona yükləyin</h2>
+        <p class="mut">Proqram yalnız baxış üçündür. Məlumat yalnız bu telefonda saxlanılır, internetə göndərilmir.</p>
+        <button class="big" type="button" id="brGo1">🔗 Avtomatik yeniləməni qoşun</button>
+        <p class="mut" style="margin:10px 0 6px">və ya bir dəfəlik:</p><button class="big" type="button" id="load1" style="background:#5b7177">📂 Məlumat faylını seçin</button></div>
+      <div class="card"><h2>Fayl haradan götürülür?</h2>
+        <ol><li><b>Google Drive</b> (iki kompüter sinxronu varsa): «MIHI-RK ehtiyat» qovluğunda <b>HT_son.json</b> (İdarəetmə) və <b>HM_son.json</b> (Maliyyə). İkisini birlikdə seçə bilərsiniz.</li>
+        <li><b>Kompüterdən</b>: İdarəetmə → Parametrlər → Ehtiyat nüsxə → «Ehtiyat nüsxə çıxar (.json)»; faylı telefona (WhatsApp, Telegram, e-poçt) göndərin.</li></ol>
+        <p class="mut">Avtomatik yeniləmə qoşulubsa, məlumat proqram açılanda özü yenilənir. Qoşulmayıbsa — ⋯ → «Fayldan yüklə».</p></div>
+    </div>
+  </div>
+</section>
+
+<div id="sheet"><div class="box">
+  <div id="info"></div>
+  <button class="it" type="button" id="mSync">🔄 İndi yenilə</button>
+  <button class="it" type="button" id="mBr">🔗 Avtomatik yeniləmə (körpü)</button>
+  <div id="brBox"><div class="mut">Körpü linkini yapışdırın (https://script.google.com/macros/s/…/exec?k=…):</div><input id="brIn" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec?k=…"><div class="row"><button type="button" class="ok" id="brSave">Yoxla və saxla</button><button type="button" class="no" id="brOff">Söndür</button></div></div>
+  <button class="it" type="button" id="mLoad">📂 Fayldan yüklə</button>
+  <button class="it" type="button" id="mLock">🔒 Kilidlə</button>
+  <button class="it" type="button" id="mPin">🔑 PIN kodu dəyiş</button>
+  <button class="it dang" type="button" id="mDel">🗑 Telefondakı məlumatı sil</button>
+  <button class="it" type="button" id="mClose">Bağla</button>
+</div></div>
+<input type="file" id="file" accept=".json,application/json" multiple hidden>
+<div id="toast"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{localStorage.setItem(k,v)},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+let tT;const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>e.classList.remove("on"),3200)};
+const show=id=>{document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id))};
+/* ---- PIN ---- */
+const PIN_LEN=4,LOCK_MIN=3;
+async function hash(pin){const salt=LS.get("mrk_salt")||(()=>{const s=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,"0")).join("");LS.set("mrk_salt",s);return s})();
+  const data=new TextEncoder().encode(salt+"|"+pin);
+  if(crypto.subtle){const h=await crypto.subtle.digest("SHA-256",data);return Array.from(new Uint8Array(h),b=>b.toString(16).padStart(2,"0")).join("")}
+  let h=5381;for(const b of data)h=((h*33)^b)>>>0;return"x"+h.toString(16)}
+let mode="enter",buf="",first="",tries=0;
+function dots(){$("#dots").innerHTML=Array.from({length:PIN_LEN},(_,i)=>`<i class="${i<buf.length?"f":""}"></i>`).join("")}
+function lockScreen(m){mode=m||(LS.get("mrk_pin")?"enter":"new1");buf="";first="";$("#lkE").textContent="";
+  $("#lkP").textContent=mode==="enter"?"PIN kodu daxil edin":mode==="new1"?"Yeni PIN kod təyin edin (4 rəqəm)":"PIN kodu təkrar daxil edin";dots();show("lock")}
+async function done(){const p=buf;buf="";dots();
+  if(mode==="enter"){if(await hash(p)===LS.get("mrk_pin")){tries=0;openApp();return}
+    tries++;fail(tries>=5?"Səhv PIN. 30 saniyə gözləyin.":"Səhv PIN");if(tries>=5){padOff(30000)}return}
+  if(mode==="new1"){first=p;mode="new2";$("#lkP").textContent="PIN kodu təkrar daxil edin";return}
+  if(mode==="new2"){if(p!==first){fail("PIN kodlar eyni deyil — yenidən");mode="new1";$("#lkP").textContent="Yeni PIN kod təyin edin (4 rəqəm)";return}
+    LS.set("mrk_pin",await hash(p));toast("PIN kod yadda saxlandı");openApp()}}
+function fail(t){$("#lkE").textContent=t;const d=$("#dots");d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake")}
+let padLock=false;function padOff(ms){padLock=true;setTimeout(()=>{padLock=false;tries=0;$("#lkE").textContent=""},ms)}
+$("#pad").innerHTML=["1","2","3","4","5","6","7","8","9","","0","⌫"].map(k=>k?`<button type="button" data-k="${k}" class="${k==="⌫"?"tx":""}">${k}</button>`:"<span></span>").join("");
+$("#pad").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b||padLock)return;const k=b.dataset.k;
+  if(k==="⌫"){buf=buf.slice(0,-1);dots();return}if(buf.length>=PIN_LEN)return;buf+=k;dots();if(buf.length===PIN_LEN)setTimeout(done,120)});
+/* ---- məlumat ---- */
+const SRC={A:"../files/index.html?baxis=1",B:"../maliyye/files/index.html?baxis=1"};
+let tab=LS.get("mrk_tab")==="B"?"B":"A";
+const hasA=()=>!!LS.get("hik-teskilat"),hasB=()=>!!LS.get("hm_db");
+function frame(k){let f=document.getElementById("fr"+k);if(!f){f=document.createElement("iframe");f.id="fr"+k;f.title=k==="A"?"İdarəetmə":"Maliyyə";f.src=SRC[k];$("#frames").appendChild(f)}return f}
+function paint(){$("#tA").classList.toggle("on",tab==="A");$("#tB").classList.toggle("on",tab==="B");
+  const ok=tab==="A"?hasA():hasB();$("#empty").classList.toggle("on",!ok);
+  document.querySelectorAll("#frames iframe").forEach(f=>f.classList.remove("on"));if(ok)frame(tab).classList.add("on")}
+function openApp(){show("app");paint();if(brLink())brSync({first:true})}
+$("#tA").onclick=()=>{tab="A";LS.set("mrk_tab","A");paint()};$("#tB").onclick=()=>{tab="B";LS.set("mrk_tab","B");paint()};
+function info(){let I={};try{I=JSON.parse(LS.get("mrk_info")||"{}")}catch(e){}
+  const d=t=>{if(!t)return"—";const x=new Date(t),p=n=>String(n).padStart(2,"0");return`${p(x.getDate())}.${p(x.getMonth()+1)}.${x.getFullYear()} ${p(x.getHours())}:${p(x.getMinutes())}`};
+  const src=I.A&&I.A.src==="br"||I.B&&I.B.src==="br";
+  $("#info").innerHTML=`${brLink()?`🔗 Avtomatik yeniləmə: <b>qoşulub</b>${I.chk?" · son yoxlama "+d(I.chk):""}<br>`:""}İdarəetmə: <b>${hasA()?(I.A?I.A.n+" üzv":"var"):"yüklənməyib"}</b>${I.A?` · ${I.A.src==="br"?"kompüterdə":"fayl"} ${d(I.A.t)}`:""}<br>Maliyyə: <b>${hasB()?(I.B?I.B.n+" əməliyyat, "+I.B.y:"var"):"yüklənməyib"}</b>${I.B?` · ${I.B.src==="br"?"kompüterdə":"fayl"} ${d(I.B.t)}`:""}`}
+$("#load1").onclick=$("#mLoad").onclick=()=>{$("#sheet").classList.remove("on");$("#file").click()};
+$("#file").onchange=async e=>{const F=[...e.target.files];e.target.value="";if(!F.length)return;let I={};try{I=JSON.parse(LS.get("mrk_info")||"{}")}catch(x){}
+  const got=[];
+  for(const f of F){let t,d;try{t=await f.text();d=JSON.parse(t)}catch(x){toast(`«${f.name}» oxunmadı`);continue}
+    try{if(d&&Array.isArray(d.tx)&&d.settings){LS.set("hm_db",t);I.B={n:d.tx.length,y:d.year||"",t:f.lastModified,f:f.name,src:"file"};got.push("Maliyyə");document.getElementById("frB")?.remove()}
+      else if(d&&Array.isArray(d.mem)){LS.set("hik-teskilat",t);I.A={n:d.mem.filter(m=>m&&!m.out).length,t:f.lastModified,f:f.name,src:"file"};got.push("İdarəetmə");document.getElementById("frA")?.remove()}
+      else toast(`«${f.name}» MİHİ RK faylı deyil`)}
+    catch(x){toast("Telefonda yer çatmır — məlumat yazılmadı");}}
+  LS.set("mrk_info",JSON.stringify(I));if(got.length){toast("Yükləndi: "+got.join(", "));if(!got.includes(tab==="A"?"İdarəetmə":"Maliyyə"))tab=got.includes("İdarəetmə")?"A":"B";paint()}};
+/* ---- körpü: avtomatik yeniləmə (versiya 2) ----
+   Google Apps Script körpüsü (istifadəçinin öz hesabında) Drive-dakı HT_son.json / HM_son.json-u gizli açarla verir.
+   Açılışda və kilid açılanda: yeni varsa özü yükləyir. Açıq ikən 10 dəqiqədən bir yoxlayır → «Kompüterdə yeni məlumat var — Yenilə». */
+const BR_RE=/^https:\/\/script\.google(usercontent)?\.com\/[^\s]*[?&]k=[A-Za-z0-9_-]{8,}/;
+const brLink=()=>LS.get("mrk_bridge")||"";
+let brBusy=false,brLast=0,brPend=null;
+const getI=()=>{try{return JSON.parse(LS.get("mrk_info")||"{}")}catch(e){return{}}};
+async function brGet(link,f){const u=link+(link.includes("?")?"&":"?")+"f="+f+"&_="+Date.now();
+  const r=await fetch(u,{redirect:"follow",cache:"no-store"});if(!r.ok)throw new Error("http "+r.status);const j=await r.json();if(!j||!j.ok)throw new Error(j&&j.err==="acar"?"acar":"cavab");return j}
+/* yeni olanları qaytarır: [{k:"A"|"B",t}] */
+function brNewer(meta){const I=getI(),L=[];if(meta.ht&&(!I.A||I.A.src!=="br"||meta.ht.t>I.A.t||!hasA()))L.push({k:"A",f:"ht",t:meta.ht.t});
+  if(meta.hm&&(!I.B||I.B.src!=="br"||meta.hm.t>I.B.t||!hasB()))L.push({k:"B",f:"hm",t:meta.hm.t});return L}
+async function brApply(link,L){const I=getI(),got=[];
+  for(const x of L){const j=await brGet(link,x.f);let d;try{d=JSON.parse(j.data||"")}catch(e){continue}
+    if(x.k==="B"&&d&&Array.isArray(d.tx)&&d.settings){LS.set("hm_db",j.data);I.B={n:d.tx.length,y:d.year||"",t:x.t,src:"br"};got.push("Maliyyə");document.getElementById("frB")?.remove()}
+    else if(x.k==="A"&&d&&Array.isArray(d.mem)){LS.set("hik-teskilat",j.data);I.A={n:d.mem.filter(m=>m&&!m.out).length,t:x.t,src:"br"};got.push("İdarəetmə");document.getElementById("frA")?.remove()}}
+  I.chk=Date.now();LS.set("mrk_info",JSON.stringify(I));return got}
+/* auto=true: sakit yoxlama; apply=false olanda yalnız zolaq göstərilir */
+async function brSync(o){o=o||{};const link=brLink();if(!link||brBusy){if(o.manual&&!link)toast("Avtomatik yeniləmə qoşulmayıb");return}
+  brBusy=true;try{const meta=await brGet(link,"meta");brLast=Date.now();const L=brNewer(meta);const I=getI();I.chk=Date.now();LS.set("mrk_info",JSON.stringify(I));
+    if(!meta.ht&&!meta.hm){if(o.manual)toast("Körpü faylları tapmadı (HT_son.json / HM_son.json)");return}
+    if(!L.length){$("#newbar").classList.remove("on");if(o.manual)toast("Məlumat təzədir");return}
+    if(o.apply===false){brPend=L;$("#newbar").classList.add("on");return}
+    const got=await brApply(link,L);$("#newbar").classList.remove("on");brPend=null;if(got.length){toast("Yeniləndi: "+got.join(", "));paint()}}
+  catch(e){if(o.manual||o.first)toast(e.message==="acar"?"Körpü açarı səhvdir":"İnternet yoxdur və ya körpü cavab vermir — köhnə məlumat göstərilir")}
+  finally{brBusy=false}}
+$("#nbGo").onclick=()=>brSync({manual:true});
+$("#mSync").onclick=()=>{$("#sheet").classList.remove("on");if(brLink())brSync({manual:true});else $("#file").click()};
+const brOpen=()=>{$("#brIn").value=brLink();$("#brBox").classList.add("on");$("#brIn").focus()};
+$("#mBr").onclick=brOpen;$("#brGo1").onclick=()=>{info();$("#sheet").classList.add("on");brOpen()};
+/* v3: yapışdırılan mətndən körpü linkini çıxarır (WhatsApp mesajı, «https://» olmadan, boşluqlar) */
+function brParse(raw){const t=String(raw||"").replace(/\s+/g," ").trim();
+  let m=t.match(/(?:https?:\/\/)?script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec\?k=[A-Za-z0-9_-]{8,}/);
+  if(m)return{ok:/^https:/.test(m[0])?m[0]:"https://"+m[0].replace(/^https?:\/\//,"")};
+  if(/googleusercontent\.com\/macros\/echo/.test(t))return{err:"echo"};
+  if(/github\.io/.test(t))return{err:"app"};
+  if(/script\.google\.com\/macros\/s\/[^\s]+\/exec(?![?]k=)/.test(t))return{err:"nokey"};
+  return{err:"x"}}
+$("#brSave").onclick=async()=>{const P=brParse($("#brIn").value);
+  if(!P.ok){toast({echo:"Bu, brauzerdə açılandan sonrakı ünvandır. WhatsApp mesajındakı əsl linki (script.google.com/…/exec?k=…) yapışdırın",app:"Bu, proqramın öz linkidir. Körpü linki script.google.com/…/exec?k=… ilə olmalıdır",nokey:"Linkin sonunda açar yoxdur: …/exec?k=… olmalıdır"}[P.err]||"Bu, körpü linki deyil (script.google.com/…/exec?k=… olmalıdır)");return}
+  const v=P.ok;$("#brIn").value=v;
+  $("#brSave").disabled=true;$("#brSave").textContent="Yoxlanır…";
+  try{const m=await brGet(v,"meta");if(!m.ht&&!m.hm){toast("Körpü işləyir, amma fayllar tapılmadı");return}LS.set("mrk_bridge",v);$("#brBox").classList.remove("on");$("#sheet").classList.remove("on");toast("Avtomatik yeniləmə qoşuldu");brSync({first:true})}
+  catch(e){toast(e.message==="acar"?"Açar səhvdir":"Körpüyə qoşulmaq olmadı — linki və interneti yoxlayın")}
+  finally{$("#brSave").disabled=false;$("#brSave").textContent="Yoxla və saxla"}};
+$("#brOff").onclick=()=>{LS.del("mrk_bridge");$("#brIn").value="";$("#brBox").classList.remove("on");$("#newbar").classList.remove("on");toast("Avtomatik yeniləmə söndürüldü")};
+setInterval(()=>{if(brLink()&&$("#app").classList.contains("on")&&!document.hidden&&Date.now()-brLast>10*60e3)brSync({apply:false})},60e3);
+
+/* ---- menyu ---- */
+$("#more").onclick=()=>{info();$("#sheet").classList.add("on")};
+$("#mClose").onclick=()=>$("#sheet").classList.remove("on");$("#sheet").onclick=e=>{if(e.target.id==="sheet")$("#sheet").classList.remove("on")};
+$("#mLock").onclick=()=>{$("#sheet").classList.remove("on");lockScreen("enter")};
+$("#mPin").onclick=()=>{$("#sheet").classList.remove("on");lockScreen("new1")};
+$("#mDel").onclick=()=>{if(!confirm("Telefondakı bütün MİHİ RK məlumatı silinsin? (Kompüterdəki məlumata toxunulmur)"))return;
+  const keep=new Set(["mrk_pin","mrk_salt"]);try{Object.keys(localStorage).forEach(k=>{if(!keep.has(k))localStorage.removeItem(k)})}catch(e){}
+  document.querySelectorAll("#frames iframe").forEach(f=>f.remove());$("#sheet").classList.remove("on");paint();toast("Məlumat silindi")};
+/* ---- arxa planda qalanda kilid ---- */
+let hidAt=0;document.addEventListener("visibilitychange",()=>{if(document.hidden)hidAt=Date.now();else if(hidAt&&Date.now()-hidAt>LOCK_MIN*60e3&&LS.get("mrk_pin"))lockScreen("enter");else if(brLink()&&$("#app").classList.contains("on")&&Date.now()-brLast>2*60e3)brSync({apply:false})});
+/* v4: «…/mobil/#korpu=<körpü linki>» — körpü linki ünvanın # hissəsində gəlir (serverə getmir), yadda saxlanır və ünvandan silinir */
+(function(){try{const h=decodeURIComponent(location.hash.slice(1));const i=h.indexOf("korpu=");if(i<0)return;const P=brParse(h.slice(i+6));
+  history.replaceState(null,"",location.pathname+location.search);if(P.ok){LS.set("mrk_bridge",P.ok);setTimeout(()=>toast("Avtomatik yeniləmə qoşuldu"),400)}}catch(e){}})();
+lockScreen();
+</script>
+</body>
+</html>

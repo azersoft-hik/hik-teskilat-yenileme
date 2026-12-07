@@ -1,0 +1,27 @@
+{
+ "product": "hik-maliyye",
+ "ui": 69,
+ "minMain": 1,
+ "files": [
+  {
+   "path": "index.html",
+   "size": 208012,
+   "sha256": "e575650591f18af5eaa6726d6ef739968435a5b6342678e5b03223baca354bc1"
+  },
+  {
+   "path": "icon.png",
+   "size": 226646,
+   "sha256": "c4427d337d1dc407d650acdfbf92c5c8329f279a6ddb25dc54f573db617807c4"
+  },
+  {
+   "path": "logo.png",
+   "size": 158747,
+   "sha256": "8b9f3a2954973df752edf202379fe1ac7de9c0896123c7d3d59d1aea2ea3baf1"
+  },
+  {
+   "path": "xlsx.full.min.js",
+   "size": 881727,
+   "sha256": "c9506197caf809a075b6dee1da0d36fb19da7158ffe8a88e7b0c96c5d8623c99"
+  }
+ ]
+}
