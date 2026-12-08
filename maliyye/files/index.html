@@ -154,6 +154,7 @@ nav button{font-size:14.5px}
 .dfield .dcal{position:absolute;right:5px;top:50%;transform:translateY(-50%);border:0;background:none;padding:3px;cursor:pointer;color:#7a8a90;line-height:0}.dfield .dcal:hover{color:var(--pri)}
 .dfield input.dhid{position:absolute;right:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
 .ptitle{display:none}
+.aforg{cursor:pointer;color:#0b6e78;text-decoration:underline}@media print{.aforg{color:inherit;text-decoration:none}}
 </style>
 </head>
 <body>
@@ -178,7 +179,7 @@ window.addEventListener("unhandledrejection",e=>__showErr("Promise: "+(e.reason&
 <script src="xlsx.full.min.js"></script>
 <script>
 "use strict";
-const UI_VER=69; /* 69: TELEFON BAXIŞ REJİMİ (?baxis=1, mobil/ qabığından): ☰ Menyu ilə yuxarı panel, tam en, yazma bağlı, düymələr/xanalar gizli, Parametrlər yoxdur. Kompüterdə dəyişiklik yoxdur.  68: sol paneldə «Hesabatlar» sırası — Aylıq hesabat, Rüblük hesabat, Əlavə cədvəllər (istifadəçi, 06.12); yadda qalmış naməlum dövr → İllik (qoruma).  67: «neçə nəfər (qrup sayı)» xanası 2.1.1 bayram/əlamətdar günlər üçün də (x.sn; Sosial dəstəyə düşmür); siyahıda «👥 N nəf.». 66: əməliyyat formasında 2.1.3 üçün «Sosial dəstək: neçə nəfər» (x.sn) → Sosial dəstək qrup sayı; 2.1.2-də gəzinti nəfəri də qrup sayı sayılır. 65: Sosial dəstək «Növ» təxmini düzəldi (Tort/gül → Digər, «muzey» yalnız biletlə, gəzinti → Ekskursiyalar, bayram hədiyyəsi). 64: Qeyd xanasının ipucu «Məs.: Maddi yardım» («(1 nəf.)» götürüldü). 63: dövr xanaları öz tarix xanası (DD.MM.YYYY, latın; Windows-un rusca «дд.мм.гггг» yazısı yoxdur), təqvim düyməsi ilə. 62: dövr seçimi «Axtar»ın sağına, eyni sətrə. 61: Əməliyyatlarda «Tarixdən — tarixə» süzgəci; çapda başlıq + dövr + dövrün əvvəlinə/sonuna qalıq. 60: düzəliş kartının fonu bir az açıq (#c9dde2 → #e0ecef). 59: düzəliş formasında «Ləğv et» → «Bağla». 58: ekranda rəngli fonlar (səhifə, kartlar, cədvəl başlıqları, zolaqlı sətirlər) — çap ağ qalır. 57: düzəliş kartının fonu tünd (edcard). 57: düzəliş düymələri 2-ci sətirdə sağda (geniş pəncərədə, ≥1400 px). 56: «Əlavə et» (yeni əməliyyat) yenə sətrin sonunda; ayrıca sətir yalnız düzəlişdə (3 düymə). 55: əməliyyat formasında «Yadda saxla / Ləğv et / Sil» bir sətirdə. 54: «hm_dues»-a 100% cədvəlinin aylıq «RB-dən mədaxil» (i) və «Cəmi köçürülən» (o), p60 — əsas proqramda «RK-da qalan» üçün. 53: «hm_dues» körpüsü — əsas proqramın «Maaş və 2%» cədvəli üçün təşkilatlar üzrə aylıq üzvlük haqqı (100% — RB ilə hesablaşma cədvəlindən, 40% — 1.1B mədaxillərindən). 52: 2.9.1 köçürməsində «Hansı ay üçün» (x.pm) — «RB-yə ayırmalar» cədvəlində köçürmə həmin aya düşür (kassa/bank ödəniş tarixi ilə qalır). 51: biznes kart çıxarışı (Kapital «Kartdan çıxarış»: Məxaric/Mədaxil/Təsvir, 08-09-2026 tarixləri, sənəd № yoxdur). 50: bank pəncərəsində yuxarıda «✕ Bağla» + Esc. 49: dövr daxilində səhv tarixlər, hissələrə bölünmüş ödənişlər; «geri al» yalnız yeni əlavə ediləndə. 48: səhv hesab qoruması + «↶ Bank idxalını geri al». 47: «🏦 Bank çıxarışı» (bkParse/bkMatch/bkApply).  30: «Bir neçə ay» bölgüsü (x.pms=[{m,s}]). 29: üzvlük haqqında «Hansı ay üçün» (x.pm) — gecikən ödəniş 40% cədvəlində aid olduğu aya düşür */
+const UI_VER=70; /* 69: TELEFON BAXIŞ REJİMİ (?baxis=1, mobil/ qabığından): ☰ Menyu ilə yuxarı panel, tam en, yazma bağlı, düymələr/xanalar gizli, Parametrlər yoxdur. Kompüterdə dəyişiklik yoxdur.  68: sol paneldə «Hesabatlar» sırası — Aylıq hesabat, Rüblük hesabat, Əlavə cədvəllər (istifadəçi, 06.12); yadda qalmış naməlum dövr → İllik (qoruma).  67: «neçə nəfər (qrup sayı)» xanası 2.1.1 bayram/əlamətdar günlər üçün də (x.sn; Sosial dəstəyə düşmür); siyahıda «👥 N nəf.». 66: əməliyyat formasında 2.1.3 üçün «Sosial dəstək: neçə nəfər» (x.sn) → Sosial dəstək qrup sayı; 2.1.2-də gəzinti nəfəri də qrup sayı sayılır. 65: Sosial dəstək «Növ» təxmini düzəldi (Tort/gül → Digər, «muzey» yalnız biletlə, gəzinti → Ekskursiyalar, bayram hədiyyəsi). 64: Qeyd xanasının ipucu «Məs.: Maddi yardım» («(1 nəf.)» götürüldü). 63: dövr xanaları öz tarix xanası (DD.MM.YYYY, latın; Windows-un rusca «дд.мм.гггг» yazısı yoxdur), təqvim düyməsi ilə. 62: dövr seçimi «Axtar»ın sağına, eyni sətrə. 61: Əməliyyatlarda «Tarixdən — tarixə» süzgəci; çapda başlıq + dövr + dövrün əvvəlinə/sonuna qalıq. 60: düzəliş kartının fonu bir az açıq (#c9dde2 → #e0ecef). 59: düzəliş formasında «Ləğv et» → «Bağla». 58: ekranda rəngli fonlar (səhifə, kartlar, cədvəl başlıqları, zolaqlı sətirlər) — çap ağ qalır. 57: düzəliş kartının fonu tünd (edcard). 57: düzəliş düymələri 2-ci sətirdə sağda (geniş pəncərədə, ≥1400 px). 56: «Əlavə et» (yeni əməliyyat) yenə sətrin sonunda; ayrıca sətir yalnız düzəlişdə (3 düymə). 55: əməliyyat formasında «Yadda saxla / Ləğv et / Sil» bir sətirdə. 54: «hm_dues»-a 100% cədvəlinin aylıq «RB-dən mədaxil» (i) və «Cəmi köçürülən» (o), p60 — əsas proqramda «RK-da qalan» üçün. 53: «hm_dues» körpüsü — əsas proqramın «Maaş və 2%» cədvəli üçün təşkilatlar üzrə aylıq üzvlük haqqı (100% — RB ilə hesablaşma cədvəlindən, 40% — 1.1B mədaxillərindən). 52: 2.9.1 köçürməsində «Hansı ay üçün» (x.pm) — «RB-yə ayırmalar» cədvəlində köçürmə həmin aya düşür (kassa/bank ödəniş tarixi ilə qalır). 51: biznes kart çıxarışı (Kapital «Kartdan çıxarış»: Məxaric/Mədaxil/Təsvir, 08-09-2026 tarixləri, sənəd № yoxdur). 50: bank pəncərəsində yuxarıda «✕ Bağla» + Esc. 49: dövr daxilində səhv tarixlər, hissələrə bölünmüş ödənişlər; «geri al» yalnız yeni əlavə ediləndə. 48: səhv hesab qoruması + «↶ Bank idxalını geri al». 47: «🏦 Bank çıxarışı» (bkParse/bkMatch/bkApply).  30: «Bir neçə ay» bölgüsü (x.pms=[{m,s}]). 29: üzvlük haqqında «Hansı ay üçün» (x.pm) — gecikən ödəniş 40% cədvəlində aid olduğu aya düşür */
 /* =================================================================
    MİHİ RK-maliyyə (AzerSoft LLC) — yalnız maliyyə: Bank, Biznes kart, Kassa,
    rəsmi hesabat (Cədvəl №1, №2), əlavə cədvəllər, Birlik hesabatı,
@@ -948,20 +949,75 @@ function aidParams(r){const g=gfC(),m0=memById(r.mid);const m=m0||{birth:r.birth
   const P=[[1939611843,g.kom],[1574752793,g.status],[1620127740,r.basis||"HİT təşəbbüsü"],[857251659,r.name],[1758916841,genderOf(r.name)],[499566886,m.birth],[634560310,m.fin],[1737834263,m0?(isOut(m0)?"Üzv deyil":"Üzvdür"):(r.member||"Üzvdür")],
     [1821568140,m.unit],[1520630494,m.pos],[8382289,r.date],[756085820,r.appNo||"Yoxdur"],[2059320186,r.reason||reasonOf(r.note)],[2024510151,r.note],[616281675,r.docs||"Yoxdur"],[1874737903,r2(r.amount)],[1899185917,GFO.AID_FUND[0]],[654176471,aidQd(r)],[1723986893,r.date],[471159671,g.pay],[564085939,g.body]];
   return P}
+/* Maddi yardım süzgəci (UI 70): ay, ilk təşkilat, üzv */
+let aidF={mon:"",org:"",who:""};try{aidF={...aidF,...JSON.parse(localStorage.getItem("hm_aidf")||"{}")}}catch(e){}
+const aidFsave=()=>{try{localStorage.setItem("hm_aidf",JSON.stringify(aidF))}catch(e){}};
+const AID_NOORG="İş yeri göstərilməyib";
+const aidUnitRaw=r=>{const m=memById(r.mid)||{};return String(m.unit||r.unit||"").replace(/\s+/g," ").trim()};
+/* İş yerini ilk təşkilata qruplaşdırmaq: «… Mədəniyyət Mərkəzinin X» → «… Mədəniyyət Mərkəzi», «… Kitabxana Sistemi, X filialı» → «… Kitabxana Sistemi»,
+   qısa ad (MKS, «Uşaq Musiqi Məktəbi») — üzv siyahısındakı tam ada */
+function aidGroupName(u){if(!u)return"";let m=u.match(/^(.*?Mədəniyyət Mərkəzi)(nin\b.*)?$/i);if(m)return m[1].trim();
+  m=u.match(/^(.*?Mərkəzləşdirilmiş Kitabxana Sistemi)\b.*$/i);if(m)return m[1].trim();return u}
+let AID_GMAP=null;
+function aidGroupMap(){if(AID_GMAP&&AID_GMAP.n===db.mem.length)return AID_GMAP;const full=[...new Set(db.mem.map(m=>aidGroupName(String(m.unit||"").replace(/\s+/g," ").trim())).filter(Boolean))];
+  const lc=x=>x.toLocaleLowerCase("az");const short=new Map();
+  const mks=full.find(x=>/Mərkəzləşdirilmiş Kitabxana Sistemi$/i.test(x));if(mks)short.set("mks",mks);
+  AID_GMAP={n:db.mem.length,full,short,lc};return AID_GMAP}
+function aidOrgOf(u){if(!u)return AID_NOORG;let g=aidGroupName(u);const G=aidGroupMap(),k=G.lc(g);
+  if(G.short.has(k))return G.short.get(k);
+  if(!G.full.includes(g)){const c=G.full.filter(f=>G.lc(f).endsWith(" "+k));if(c.length===1)return c[0]}
+  return g}
+/* İlk təşkilat: 1) əsas proqramın verdiyi (üzv kartı / struktur — app.js 112+, m.org); 2) yoxdursa iş yerindən qrup, əsas proqramın ilk təşkilatları ilə tutuşdurulur */
+const aidHtOrgs=()=>{try{return(JSON.parse(localStorage.getItem("ht_orgs")||"{}").list||[]).map(o=>o.name).filter(Boolean)}catch(e){return[]}};
+const AID_DIGER="Digər (ilk təşkilata aid edilməyib)";
+function aidUnit(r){const m=memById(r.mid);if(m&&m.org)return m.org;const raw=aidUnitRaw(r);if(!raw)return AID_NOORG;const g=aidOrgOf(raw);
+  const L=aidHtOrgs();if(!L.length)return g;const f=x=>String(x).toLocaleLowerCase("az").replace(/\s+/g," ").trim(),fg=f(g);
+  const hit=L.find(n=>f(n)===fg)||L.find(n=>fg.includes(f(n))||f(n).includes(fg));if(hit)return hit;
+  return db.mem.some(x=>x.org)?AID_DIGER:g}
+const aidWho=r=>r.mid?"m:"+r.mid:"n:"+String(r.name||"").trim().toLowerCase();
+function aidFilter(R0){const byMon=aidF.mon?R0.filter(r=>r.date.slice(5,7)===aidF.mon):R0;
+  const LAST=x=>x===AID_NOORG||x===AID_DIGER?1:0;const orgs=[...new Set(byMon.map(aidUnit))].sort((a,b)=>LAST(a)-LAST(b)||a.localeCompare(b,"az"));
+  if(aidF.org&&!orgs.includes(aidF.org))aidF.org="";
+  const byOrg=aidF.org?byMon.filter(r=>aidUnit(r)===aidF.org):byMon;
+  const who=new Map();byOrg.forEach(r=>{const k=aidWho(r);if(!who.has(k))who.set(k,r.name)});
+  if(aidF.who&&!who.has(aidF.who))aidF.who="";
+  const R=aidF.who?byOrg.filter(r=>aidWho(r)===aidF.who):byOrg;
+  return{R,byMon,orgs,who:[...who].sort((a,b)=>String(a[1]).localeCompare(String(b[1]),"az"))}}
+const aidFon=()=>!!(aidF.mon||aidF.org||aidF.who);
+function aidFText(){const t=[];if(aidF.mon)t.push(MONTHS[+aidF.mon-1]);if(aidF.org)t.push("İlk təşkilat: "+aidF.org);if(aidF.who)t.push("Üzv: "+(aidF.whoName||""));return t.join(" · ")}
+function aidOrgSum(L){const M=new Map();L.forEach(r=>{const u=aidUnit(r);const o=M.get(u)||{u,n:new Set(),c:0,a:0};o.n.add(aidWho(r));o.c++;o.a=r2(o.a+num(r.amount));M.set(u,o)});
+  return[...M.values()].sort((a,b)=>b.a-a.a||a.u.localeCompare(b.u,"az"))}
+function aidFBar(F){const sel=(id,opts,v,all)=>`<select id="${id}" style="min-width:160px;max-width:340px"><option value="">${all}</option>${opts.map(([k,t])=>`<option value="${esc(k)}"${k===v?" selected":""}>${esc(t)}</option>`).join("")}</select>`;
+  return`<div class="row noprint" style="gap:10px;align-items:center;margin:8px 0 10px;flex-wrap:wrap"><b>Süzgəc:</b>
+   ${sel("afMon",MONTHS.map((m,i)=>[String(i+1).padStart(2,"0"),m]),aidF.mon,"Bütün aylar")}
+   ${sel("afOrg",F.orgs.map(o=>[o,o]),aidF.org,"Bütün ilk təşkilatlar")}
+   ${sel("afWho",F.who.map(([k,n])=>[k,n]),aidF.who,"Bütün üzvlər")}
+   ${aidFon()?`<button class="btn sm" id="afClr">✕ Süzgəci sıfırla</button>`:""}</div>`}
+function bindAidF(){const g=id=>document.getElementById(id);
+  if(g("afMon"))g("afMon").onchange=e=>{aidF.mon=e.target.value;aidFsave();render()};
+  if(g("afOrg"))g("afOrg").onchange=e=>{aidF.org=e.target.value;aidF.who="";aidFsave();render()};
+  if(g("afWho"))g("afWho").onchange=e=>{aidF.who=e.target.value;aidF.whoName=e.target.selectedOptions[0]?e.target.selectedOptions[0].textContent:"";aidFsave();render()};
+  if(g("afClr"))g("afClr").onclick=()=>{aidF={mon:"",org:"",who:""};aidFsave();render()};
+  document.querySelectorAll("[data-aforg]").forEach(t=>t.onclick=()=>{aidF.org=t.dataset.aforg;aidF.who="";aidFsave();render()})}
 function pAid(V){$("#ttl").textContent="Maddi yardım";topBtns([["⤓ Alanları Excel-dən idxal",aidImportExcel,"pri"],["⤒ Excel-ə çıxar",aidExport],["🖨 Çap",()=>doPrint("Maddi yardım siyahısı")]]);
-  const s=perStart(),e=perEnd(aidPer),R=aidRecs(s,e);const noRec=db.tx.filter(x=>x.cat==="2.4.1"&&inRange(x.date,s,e)&&!(x.aid&&x.aid.length));
+  const s=perStart(),e=perEnd(aidPer),R0=aidRecs(s,e),F=aidFilter(R0),R=F.R;if(aidF.who){const w=F.who.find(x=>x[0]===aidF.who);aidF.whoName=w?w[1]:""}const OS=aidOrgSum(F.byMon);const noRec=db.tx.filter(x=>x.cat==="2.4.1"&&inRange(x.date,s,e)&&!(x.aid&&x.aid.length));
   const tot=r2(R.reduce((a,r)=>a+num(r.amount),0)),txTot=cash("2.4.1","exp",s,e);
-  V.innerHTML=`${aidTabs()}${qBar("aid")}${rbHint("aid")}${noRec.length?`<div class="warn noprint">⚠ ${noRec.length} maddi yardım əməliyyatında (${fmt0(noRec.reduce((a,x)=>a+num(x.exp),0))} AZN) alan göstərilməyib. Əməliyyata klikləyib «Kimə verilib» hissəsində üzvü seçin.
+  V.innerHTML=`${aidTabs()}${aidFBar(F)}${qBar("aid")}${rbHint("aid")}${noRec.length?`<div class="warn noprint">⚠ ${noRec.length} maddi yardım əməliyyatında (${fmt0(noRec.reduce((a,x)=>a+num(x.exp),0))} AZN) alan göstərilməyib. Əməliyyata klikləyib «Kimə verilib» hissəsində üzvü seçin.
     <div class="tbl" style="margin-top:6px;max-height:200px;background:#fff">${txTable(noRec,false,true)}</div></div>`:""}
-  <div class="doc"><h3>Maddi yardım alanların siyahısı — ${esc(perText(aidPer))}</h3><div class="meta"><span>Təşkilatın adı:</span><b>${esc(db.settings.org||"—")}</b></div>
+  <div class="doc"><h3>Maddi yardım alanların siyahısı — ${esc(perText(aidPer))}${aidFon()?`<br><span style="font-size:.85em;font-weight:600">${esc(aidFText())}</span>`:""}</h3><div class="meta"><span>Təşkilatın adı:</span><b>${esc(db.settings.org||"—")}</b></div>
   <table><thead><tr><th class="c">№</th><th>Tarix</th><th>Soyadı, adı, atasının adı</th><th>İş yeri</th><th>Səbəb</th><th class="n">Məbləğ</th><th class="noprint">RB</th></tr></thead><tbody>
   ${R.map((r,i)=>{const m=memById(r.mid)||{};return`<tr><td class="c">${i+1}</td><td>${dmy(r.date)}</td><td>${esc(r.name)}${r.mid?"":` <span class="pill noprint" style="background:#fff4e5;color:#8a5300">siyahıda yoxdur</span> <button class="btn sm noprint" data-re="${r.txId}|${r.idx}" title="Məlumatlarını yaz">✎</button>`}</td><td class="small">${esc(m.unit||r.unit||"")}</td><td class="small">${esc(r.reason)}</td><td class="n">${fmt0(r.amount)}</td>
-   <td class="noprint" style="white-space:nowrap">${rbMark("gs",r.txId+"|"+r.idx,r.gfSent)}</td></tr>`}).join("")||`<tr><td colspan="7" class="empty">Bu dövrdə alan göstərilmiş maddi yardım yoxdur</td></tr>`}
-  <tr class="tot"><td></td><td></td><td>${R.length} nəfər</td><td></td><td></td><td class="n">${fmt0(tot)}</td><td class="noprint"></td></tr></tbody></table>
-  <p class="noprint small ${tot===txTot?"ok":"bad"}" style="margin-top:8px">${tot===txTot?"✔":"✖"} Cədvəl №2, 2.4.1 maddəsi (bank/kart/kassa): ${fmt0(txTot)} AZN</p>
+   <td class="noprint" style="white-space:nowrap">${rbMark("gs",r.txId+"|"+r.idx,r.gfSent)}</td></tr>`}).join("")||`<tr><td colspan="7" class="empty">${aidFon()?"Seçilmiş süzgəcə uyğun maddi yardım yoxdur":"Bu dövrdə alan göstərilmiş maddi yardım yoxdur"}</td></tr>`}
+  <tr class="tot"><td></td><td></td><td>${aidFon()?`${new Set(R.map(aidWho)).size} nəfər · ${R.length} dəfə`:`${R.length} nəfər`}</td><td></td><td></td><td class="n">${fmt0(tot)}</td><td class="noprint"></td></tr></tbody></table>
+  ${aidFon()?`<p class="noprint small muted" style="margin-top:8px">Süzgəc aktivdir — Cədvəl №2 ilə yoxlama yalnız süzgəcsiz görünür.</p>`:`<p class="noprint small ${tot===txTot?"ok":"bad"}" style="margin-top:8px">${tot===txTot?"✔":"✖"} Cədvəl №2, 2.4.1 maddəsi (bank/kart/kassa): ${fmt0(txTot)} AZN</p>`}
   <div class="sign"><span>${esc(db.settings.chair||"Təşkilatın sədri:")} ____________________</span><span>M.Y.</span></div></div>
+  ${!aidF.org&&!aidF.who&&OS.length?`<div class="doc" style="margin-top:14px"><h3>İlk təşkilatlar üzrə maddi yardım — ${esc(perText(aidPer))}${aidF.mon?" · "+MONTHS[+aidF.mon-1]:""}</h3>
+  <table><thead><tr><th class="c">№</th><th>İlk təşkilat (iş yeri)</th><th class="n">Nəfər</th><th class="n">Dəfə</th><th class="n">Məbləğ</th></tr></thead><tbody>
+  ${OS.map((o,i)=>`<tr><td class="c">${i+1}</td><td><span class="aforg" data-aforg="${esc(o.u)}" title="Bu təşkilatı seç">${esc(o.u)}</span></td><td class="n">${o.n.size}</td><td class="n">${o.c}</td><td class="n">${fmt0(o.a)}</td></tr>`).join("")}
+  <tr class="tot"><td></td><td>${OS.length} təşkilat</td><td class="n">${new Set(F.byMon.map(aidWho)).size}</td><td class="n">${F.byMon.length}</td><td class="n">${fmt0(r2(OS.reduce((a,o)=>a+o.a,0)))}</td></tr></tbody></table>
+  <p class="hint noprint">Təşkilatın adına klikləyin — yalnız onun üzvlərinə verilən yardımlar görünəcək.</p></div>`:""}
   <p class="hint noprint">RB-yə göndərmək: əsas proqram → «📤 RB formaları» → «▶ Göndər». Forma seçilmiş üzvün adı, FİN, doğum tarixi, iş yeri, vəzifəsi, cinsi, məbləğ və tarixlə doldurulmuş açılır; «Göndər»dən sonra «RB ✓» özü işarələnir.</p>`;
-  bindPer();
+  bindPer();bindAidF();
   const rec=k=>{const[t,i]=k.split("|");const x=db.tx.find(z=>z.id===t);return x&&x.aid?x.aid[+i]:null};
   V.querySelectorAll("[data-re]").forEach(b=>b.onclick=()=>{const r=rec(b.dataset.re);if(r)recModal(r,()=>{save();render()})});
   V.querySelectorAll("[data-gs]").forEach(c=>c.onchange=()=>{const r=rec(c.dataset.gs);if(!r)return;r.gfSent=c.checked?todayISO():"";if(c.checked)delete r.gfNo;else r.gfNo=1;save();render()})}
@@ -1006,9 +1062,13 @@ async function aidImportExcel(){if(!guard())return;const f=HM&&HM.openExcel?awai
     for(const p of plan)p.x.aid=p.rs.map(r=>({mid:r.m?r.m.id:"",name:r.m?r.m.name:titleAz(r.n.replace(/\([^)]*\)/g,"")),amount:r.a,reason:reasonOf(p.x.note),src:"excel",...(r.m?{}:{unit:(r.n.match(/\(([^)]*)\)/)||[])[1]||""})}));
     save();md.remove();render();toast(`${nAssigned} alan ${plan.length} əməliyyata bağlandı`)}}
 
-function aidExport(){const R=aidRecs(perStart(),perEnd(aidPer));const A=[[`Maddi yardım alanlar — ${perText(aidPer)}`],[],["№","Tarix","Soyadı, adı, atasının adı","İş yeri","Vəzifə","FİN","Səbəb","Məbləğ","RB-yə göndərilib"]];
+function aidExport(){const F=aidFilter(aidRecs(perStart(),perEnd(aidPer))),R=F.R;const A=[[`Maddi yardım alanlar — ${perText(aidPer)}${aidFon()?" — "+aidFText():""}`],[],["№","Tarix","Soyadı, adı, atasının adı","İş yeri","Vəzifə","FİN","Səbəb","Məbləğ","RB-yə göndərilib"]];
   R.forEach((r,i)=>{const m=memById(r.mid)||{};A.push([i+1,dmyY(r.date),r.name,m.unit||r.unit||"",m.pos||r.pos||"",m.fin||r.fin||"",r.reason,num(r.amount),r.gfSent?dmyY(r.gfSent):""])});
-  const ws=XLSX.utils.aoa_to_sheet(A);ws["!cols"]=[{wch:5},{wch:11},{wch:32},{wch:36},{wch:24},{wch:10},{wch:26},{wch:10},{wch:14}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Maddi yardım");saveXlsx(wb,`Maddi_yardim_${per}_${db.year}.xlsx`)}
+  const ws=XLSX.utils.aoa_to_sheet(A);ws["!cols"]=[{wch:5},{wch:11},{wch:32},{wch:36},{wch:24},{wch:10},{wch:26},{wch:10},{wch:14}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Maddi yardım");
+  if(!aidF.org&&!aidF.who){const OS=aidOrgSum(F.byMon);const B=[[`İlk təşkilatlar üzrə maddi yardım — ${perText(aidPer)}${aidF.mon?" · "+MONTHS[+aidF.mon-1]:""}`],[],["№","İlk təşkilat (iş yeri)","Nəfər","Dəfə","Məbləğ"]];
+   OS.forEach((o,i)=>B.push([i+1,o.u,o.n.size,o.c,o.a]));B.push(["","Cəmi",new Set(F.byMon.map(aidWho)).size,F.byMon.length,r2(OS.reduce((a,o)=>a+o.a,0))]);
+   const ws2=XLSX.utils.aoa_to_sheet(B);ws2["!cols"]=[{wch:5},{wch:44},{wch:8},{wch:8},{wch:12}];XLSX.utils.book_append_sheet(wb,ws2,"Təşkilatlar üzrə")}
+  saveXlsx(wb,`Maddi_yardim_${per}_${db.year}.xlsx`)}
 
 /* ================= Parametrlər ================= */
 function pSet(V){$("#ttl").textContent="Parametrlər";const S=db.settings,g=S.gf;
@@ -1307,7 +1367,7 @@ const memMain=()=>db.memSrc==="main";
 function memSync(){if(ARCV)return false;let S=null;try{S=JSON.parse(localStorage.getItem("ht_mem")||"null")}catch(e){}
   if(!S||!Array.isArray(S.list)||!S.list.length)return false;
   const NL=S.list.map((x,i)=>({id:String(x.id),no:i+1,name:normName(x.name||""),unit:x.unit||"",pos:x.pos||"",fin:String(x.fin||"").trim().toUpperCase(),birth:x.birth||"",hired:x.hired||"",
-    edu:x.edu||"",status:x.out?"Üzvlükdən xaric":"Üzv",sst:x.st||"",exitDate:x.od||"",note:""}));
+    edu:x.edu||"",status:x.out?"Üzvlükdən xaric":"Üzv",sst:x.st||"",exitDate:x.od||"",note:"",org:x.org||""}));
   const nIds=new Set(NL.map(x=>x.id)),byFin=new Map(),byKey=new Map();
   for(const x of NL){if(x.fin&&!byFin.has(x.fin))byFin.set(x.fin,x);const k=key3(x.name);if(k)byKey.set(k,byKey.has(k)?null:x)}
   const old=new Map((db.mem||[]).map(x=>[x.id,x]));let MM={};try{MM=JSON.parse(localStorage.getItem("hm_midmap")||"{}")||{}}catch(e){MM={}}
