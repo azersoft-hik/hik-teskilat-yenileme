@@ -1,6 +1,6 @@
 {
  "product": "hik-teskilat",
- "ui": 102,
+ "ui": 110,
  "minMain": 5,
  "files": [
   {
@@ -10,8 +10,8 @@
   },
   {
    "path": "app.js",
-   "size": 354017,
-   "sha256": "75042f306d988b178016eae5c702c2541203800d255747f83dcb163496a754d4"
+   "size": 360453,
+   "sha256": "44c46fa82b8fad6e4635ef40f63b20bd909d78f10aa0a93d739dc67aaeb41b79"
   },
   {
    "path": "autofill.js",
