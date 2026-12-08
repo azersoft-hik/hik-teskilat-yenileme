@@ -1,5 +1,15 @@
 "use strict";
-const UI_VER=102; /* 101: TELEFON BAXIŞ REJİMİ (?baxis=1, mobil/ qabığından): yazma bağlı, formalar/düymələr gizli, RB formaları və Parametrlər tabı yoxdur, lisenziya zolağı yoxdur. Kompüterdə dəyişiklik yoxdur.  ekran hissəsinin versiyası — hər yeniləmədə artırılır */
+const UI_VER=110; /* 110: iki qol birləşdirildi — iş kompüterinin 101–109-u + evin telefon baxış rejimi (VIEW, ?baxis=1) və PT_RED təmizliyi (GitHub 101–102). Telefon: yazma bağlı, formalar/düymələr gizli, RB formaları və Parametrlər tabı yoxdur. 109: üzv xaric əsası «öz ərizəsi» → ƏM 68.2 «a» (RB «İşdən azad» formasında 68.2 a). 108: ekranda rəngli fonlar Maliyyədəki kimi (açıq rejimdə; çap və tünd rejim dəyişmir). 107: «Üzvlük haqqı 2%» ilk açılışda məlumatı olan son ayı göstərir (cari ay boşdursa). 106: alt düymə «Maaş və 2%» → «Üzvlük haqqı 2%». 105: «RK-da qalan» orta faizlərlə — RK-ya ödəyəndən 100%−p40 (60%), birbaşa RB-yə ödəyəndən DB.duesRbPct (standart 50%, səhifədə dəyişir). 104: «Maaş və 2%» — «RK-da qalan» sütunu (RK-ya ödəyən: 100%−p40; birbaşa RB-yə: RB-dən mədaxil ÷ köçürülən, yazılmayıbsa ≈ p60). 103: «Maaş və 2%» — bir məbləğ sütunu (Hara ödənilib və RB-yə çatan götürüldü). 102: «Maaş və 2%»dən maaş fondu sütunu götürüldü. 101: «Maaş və 2%» — üzvlük haqqı Hesabatdan (hm_dues), təşkilatlar üzrə aylıq; maaş fondu hesablanır. ekran hissəsinin versiyası — hər yeniləmədə artırılır */
+
+/* 108: rəngli fonlar — Maliyyədəki kimi (yalnız ekranda, açıq rejimdə) */
+try{if(!document.getElementById("colCss")){const st=document.createElement("style");st.id="colCss";st.textContent=`@media screen and (prefers-color-scheme:light){
+body{background:#cfe0e4!important}
+.card{background:#f6fafb}
+table.reg thead th{background:#c6dde2;color:#12464f}
+table.reg tbody tr:nth-child(even):not(.sel):not(.ret){background:#eaf3f5}
+table.reg tbody tr:hover:not(.sel){background:#dcecef}
+.dues-t td{background:#e3eef0}
+}`;document.head.appendChild(st)}}catch(e){}
 /* ================= MİHİ RK-idarəetmə — Həmkarlar İttifaqı rayon komitəsinin təşkilati işi ================= */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -205,7 +215,7 @@ function eduLevel(e){const t=lc(e);if(!t)return"Qeyd olunmayıb";if(/^ali|^magis
   /* səviyyə yazılmayıb, ali məktəbin adı yazılıb («Naxçıvan Dövlət Universiteti») */
   if(!/natamam/.test(t)&&/universitet|institut|akademiya|konservatoriya/.test(t))return"Ali";if(/ümumi|orta|natamam/.test(t))return"Ümumi orta";return"Digər"}
 const EXIT_BASIS=[
-  "Əmək Məcəlləsi, maddə 69 — işçinin təşəbbüsü ilə (öz ərizəsi)",
+  "Əmək Məcəlləsi, maddə 68.2, «a» bəndi — işçinin təşəbbüsü ilə (öz ərizəsi)",
   "Əmək Məcəlləsi, maddə 70 — işəgötürənin təşəbbüsü ilə",
   "Əmək Məcəlləsi, maddə 70, «a» bəndi — müəssisənin ləğvi",
   "Əmək Məcəlləsi, maddə 70, «b» bəndi — işçilərin sayının və ya ştatın ixtisarı",
@@ -216,6 +226,8 @@ const EXIT_BASIS=[
   "Həmkarlar ittifaqı üzvlüyündən öz ərizəsi ilə çıxma",
   "Pensiyaya çıxma",
   "Vəfat"];
+/* 109: öz ərizəsi ilə çıxma — RB formasındakı kimi ƏM 68.2 «a» (əvvəl «maddə 69» yazılırdı; köhnə qeydlər memDerive-də çevrilir) */
+const EXIT_OLD69="Əmək Məcəlləsi, maddə 69 — işçinin təşəbbüsü ilə (öz ərizəsi)";
 const STATUSES=["Veteran","Qazi","Şəhid ailəsi","Əlil","Müharibə iştirakçısı","Çoxuşaqlı ana"];
 /* «Statusu» xanasında bir neçə status ola bilər: «Qazi, ilk HİT Sədri» */
 const stLow=s=>String(s||"").trim().toLocaleLowerCase("az");
@@ -250,7 +262,7 @@ function readWb(file){return file.arrayBuffer().then(b=>XLSX.read(b,{type:"array
 const MEM_YN=[["dis","Əlillik"],["war","Müharibə əlilliyi"],["shehid","Şəhid ailəsi"],["vet","Veteran"],["poor","Aztəminatlı ailə"],["aid","Ünvanlı sosial yardım"],["pens","Yaşa görə pensiya"]];
 /* «Statusu» sütunundan reyestr xanaları: Şəhid ailəsi, Veteran (Qazi, müharibə iştirakçısı daxil), Əlil. Ayrıca yazılmış cavab dəyişdirilmir */
 const MEM_ST=[["shehid",/şəhid/],["vet",/veteran|qazi|müharibə iştirak/],["war",/müharibə əlil/],["dis",/əlil/]];
-function memDerive(m){const s=lc(m.status);for(const[k,re]of MEM_ST)if(!m[k])m[k]=re.test(s)?"Bəli":"Xeyr";return m}
+function memDerive(m){if(m.outBasis===EXIT_OLD69)m.outBasis=EXIT_BASIS[0];const s=lc(m.status);for(const[k,re]of MEM_ST)if(!m[k])m[k]=re.test(s)?"Bəli":"Xeyr";return m}
 const ynVal=v=>{const s=lc(v).replace(/[.!]+$/,"");if(/^(bəli|beli|hə|he|var|yes|\+|1)$/.test(s))return"Bəli";if(/^(xeyr|xeir|yox|no|-|–|—|0)$/.test(s))return"Xeyr";return""};
 function parseMembers(wb){const out=[];
   for(const sn of wb.SheetNames){const rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:true,defval:""});
@@ -406,7 +418,7 @@ function bindCal(){const y=calYear();
     dlg.showModal()})}
 
 /* ================= Maaş və 2% (İlk təşkilatlar bölməsi) =================
-   Hər təşkilat və ay üçün maaşa köçürülən cəmi məbləğ yazılır, həmkarlara köçürülən 2% avtomatik hesablanır.
+   (101-dən: rəqəmlər Hesabatdan gəlir — aşağıya bax.) Əvvəl: hər təşkilat və ay üçün maaş məbləği yazılırdı.
    Saxlanılan yalnız maaş məbləğidir: DB.dues["YYYY-MM"][orgId]. Hesablama qəpiklə aparılır, cəm yuvarlaqlaşdırılmış 2%-lərin cəmidir. */
 const DUES_RATE=2;
 const duesPct=v=>Math.round(Math.round(v*100)*DUES_RATE/100)/100;
@@ -416,34 +428,61 @@ function duesParse(s){let t=String(s??"").replace(/[\s ]/g,"");if(!t)return nul
   if(c>=0&&d>=0)t=c>d?t.replace(/\./g,"").replace(",","."):t.replace(/,/g,"");else t=t.replace(",",".");
   if(!/^\d+(\.\d+)?$/.test(t))return NaN;return Math.round(+t*100)/100}
 const duesCap=s=>s[0].toLocaleUpperCase("az")+s.slice(1);
-const duesState=()=>{UI.dues=UI.dues||{m:todayISO().slice(0,7),view:"m"};return UI.dues};
-/* fəal təşkilatlar, rayon komitəsi və məbləği yazılmış digər (o cümlədən silinmiş) təşkilatlar */
-function duesRows(years){const D=DB.dues||{},used=new Set();
-  for(const[k,o]of Object.entries(D))if(years.some(y=>k.startsWith(y)))Object.keys(o).forEach(id=>used.add(id));
-  const rows=DB.orgs.filter(o=>orgActive(o)||isRK(o)||used.has(o.id)).map(o=>({id:o.id,name:o.name,num:!isRK(o)}));
-  for(const id of used)if(!rows.some(r=>r.id===id))rows.push({id,name:"(silinmiş təşkilat)",num:false});
-  return rows}
-const duesGet=(m,id)=>{const v=(DB.dues||{})[m]?.[id];return v==null?null:v};
-function duesHTML(){const S=duesState(),y=S.m.slice(0,4),mi=+S.m.slice(5)-1,now=+todayISO().slice(0,4);
-  const yrs=[...new Set([now-1,now,now+1,+y,...Object.keys(DB.dues||{}).map(k=>+k.slice(0,4))])].sort((a,b)=>a-b);
+/* 107: ilk açılışda — Hesabatda məlumatı olan son ay (cari aydan sonra deyil) */
+const duesState=()=>{if(!UI.dues){const now=todayISO().slice(0,7);let m=now;try{const S=JSON.parse(localStorage.getItem("hm_dues")||"null");const ks=Object.keys((S&&S.m)||{}).filter(k=>k<=now&&(S.m[k]||[]).length).sort();if(ks.length&&!ks.includes(now))m=ks[ks.length-1]}catch(e){}UI.dues={m,view:"m"}}return UI.dues};
+/* 101: rəqəmlər Hesabatdan gəlir (localStorage «hm_dues»): hər ay hansı ilk HİT-dan nə qədər üzvlük haqqı (maaşdan tutulan 2%) gəlib.
+   k:"rb" — birbaşa RB-yə (Hesabat → RB-yə ayırmalar → 100% cədvəli), k:"rk" — RK-ya (1.1B mədaxili; RB-yə 40%). 
+   Hesabatdakı ad təşkilata özü bağlanır (duesMatch); bağlanmayanlar üçün seçim — DB.duesMap {ad: orgId}. Köhnə əl ilə yazılmış DB.dues istifadə olunmur (silinmir). */
+function duesSrc(){try{return JSON.parse(localStorage.getItem("hm_dues")||"null")}catch(e){return null}}
+const duesFold=s=>String(s||"").toLocaleLowerCase("az").replace(/[«»"“”'().,+\-–]/g," ").replace(/\s+/g," ").trim();
+function duesMatch(n){const M=DB.duesMap||{};if(M[n]&&DB.orgs.some(o=>o.id===M[n]))return M[n];
+  const f=duesFold(n);if(!f||f==="—")return null;const toks=f.split(" ").filter(Boolean),raw=String(n).split(/[\s.]+/).filter(Boolean);
+  const cand=DB.orgs.filter(o=>!/qoşulacaq/i.test(o.status||"")).map(o=>{const nf=duesFold(o.name),W=nf.split(" ");
+    if(nf===f)return{o,s:3};
+    const par=(String(o.name).match(/\(([^)]*)\)/)||[])[1];if(par&&duesFold(par).split(" ").includes(f))return{o,s:3};
+    const acr=t=>{for(let i=0;i<W.length;i++){let k=0,j=i;while(j<W.length&&k<t.length&&W[j][0]===t[k]){k++;j++}if(k===t.length)return 2}
+      const cat=W.join(" ");let p=cat.indexOf(" "+t[0]);if(cat.startsWith(t[0]))p=0;if(p<0)return 0;let q=p;for(const ch of t){q=cat.indexOf(ch,q);if(q<0)return 0;q++}return 1};
+    let sc=2;for(let i=0;i<toks.length;i++){const t=toks[i],isA=raw[i]&&raw[i].length<=5&&raw[i]===raw[i].toLocaleUpperCase("az")&&/\p{Lu}/u.test(raw[i]);
+      const pre=W.some(w=>w.startsWith(t.slice(0,Math.max(1,Math.min(5,t.length)))));if(pre&&!isA)continue;const a=isA?acr(t):0;if(a){sc=Math.min(sc,a);continue}if(pre)continue;return null}
+    return{o,s:sc}}).filter(Boolean).sort((a,b)=>b.s-a.s);
+  if(!cand.length)return null;if(cand[1]&&cand[1].s===cand[0].s)return null;return cand[0].o.id}
+/* il üçün: {mk:{orgId:{a,k}}}, bağlanmayan adlar */
+function duesData(y){const S=duesSrc(),out={},un=new Map();if(!S||!S.m)return{S,out,un,p40:0.4};
+  for(const[mk,L]of Object.entries(S.m)){if(!mk.startsWith(String(y)))continue;for(const r of L){const id=duesMatch(r.n);
+    if(!id){un.set(r.n,(un.get(r.n)||0)+num(r.a));continue}const o=(out[mk]=out[mk]||{})[id]=(out[mk]||{})[id]||{a:0,k:r.k,ks:new Set(),rk:0,rb:0};o.a=Math.round((o.a+num(r.a))*100)/100;o[r.k==="rb"?"rb":"rk"]+=num(r.a);o.ks.add(r.k)}}
+  return{S,out,un,p40:num(S.p40)||0.4,p60:num(S.p60)||0.6,mi:S.mi||{}}}
+/* 104: RK-da qalan — RK-ya ödəyəndən (1−p40); birbaşa RB-yə ödəyəndən RB-nin qaytardığı pay: 100% cədvəlində «RB-dən mədaxil» yazılıbsa i÷o, yoxsa təxmini p60 */
+/* 105: istifadəçi — orta hesabla: RK-ya birbaşa köçürüləndən 60% (=100%−p40), RB-yə köçürülənlərdən 50% (DB.duesRbPct) */
+const duesRbPct=()=>{const v=Number(DB.duesRbPct);return isFinite(v)&&v>=0&&v<=100&&DB.duesRbPct!==""&&DB.duesRbPct!=null?v:50};
+function duesKeep(D,mk,v){if(!v)return{k:0,ap:false};const k=v.rk*(1-D.p40)+v.rb*duesRbPct()/100;return{k:Math.round(k*100)/100,ap:false}}
+function duesRows(D){const used=new Set();for(const o of Object.values(D.out))Object.keys(o).forEach(id=>used.add(id));
+  return DB.orgs.filter(o=>(orgActive(o)&&!isRK(o))||used.has(o.id)).map(o=>({id:o.id,name:o.name,num:!isRK(o)}))}
+const duesKind=v=>!v?"":v.ks.size>1?"qarışıq":v.ks.has("rb")?"birbaşa RB-yə":"RK-ya";
+const duesRB=(v,p40)=>!v?0:v.ks.size>1||v.ks.has("rb")?v.a:Math.round(v.a*p40*100)/100;
+const duesSum=L=>L.reduce((s,v)=>s+Math.round((v||0)*100),0)/100;
+function duesHTML(){const S=duesState(),y=S.m.slice(0,4),mi=+S.m.slice(5)-1,D=duesData(y);
+  const yrs=[...new Set([+todayISO().slice(0,4),+y,D.S&&D.S.year].filter(Boolean))].sort((a,b)=>a-b);
   const tools=`<div class="reg-tools dues-tools">${S.view==="m"?`<button class="btn" type="button" id="dPrev" aria-label="Əvvəlki ay">‹</button><label>Ay <select id="dMon">${MONTHS.map((n,i)=>`<option value="${i}"${i===mi?" selected":""}>${duesCap(n)}</option>`).join("")}</select></label>`:""}
     <label>İl <select id="dYear">${yrs.map(v=>`<option${v===+y?" selected":""}>${v}</option>`).join("")}</select></label>${S.view==="m"?`<button class="btn" type="button" id="dNext" aria-label="Növbəti ay">›</button>`:""}
-    <button class="btn" type="button" id="dView">${S.view==="m"?"İl üzrə cədvəl":"Ay üzrə daxil et"}</button><button class="btn" type="button" id="dXl">Excel-ə çıxar</button></div>`;
-  if(S.view==="y"){const rows=duesRows([y]),ms=MONTHS.map((_,i)=>`${y}-${String(i+1).padStart(2,"0")}`);let n=0;
-    const cell=(v,c="")=>`<td class="n${c}">${v==null?"":duesMoney(v)}</td>`;
-    const tot=ms.map(m=>rows.reduce((s,r)=>{const v=duesGet(m,r.id);return v==null?s:s+Math.round(duesPct(v)*100)},0)/100);
-    return`<section class="card printable" data-ptitle="Həmkarlara 2% — ${y}"><h2>${y}-ci il: həmkarlara köçürülən ${DUES_RATE}%</h2>${tools}
+    <button class="btn" type="button" id="dView">${S.view==="m"?"İl üzrə cədvəl":"Ay üzrə"}</button><button class="btn" type="button" id="dXl">Excel-ə çıxar</button></div>`;
+  const P=Math.round(D.p40*100);
+  const noSrc=!D.S?`<div class="warn">Rəqəmlər Hesabatdan gəlir — Hesabatı (📊) bir dəfə açın.</div>`:"";
+  const unH=D.un.size?`<div class="warn">Hesabatdakı bu adlar heç bir ilk təşkilata bağlanmadı — seçin: ${[...D.un.keys()].map(n=>`<div style="margin-top:6px">«${esc(n)}» → <select class="dues-map" data-n="${esc(n)}"><option value="">— seçin —</option>${DB.orgs.filter(o=>!isRK(o)).map(o=>`<option value="${o.id}">${esc(o.name)}</option>`).join("")}</select></div>`).join("")}</div>`:"";
+  const hint=`<p class="hint"><b>RK-da qalan</b> (orta hesabla): RK-ya birbaşa ödəyən təşkilatdan — ${100-P}% (${P}% RB-yə köçürülür); birbaşa RB-yə ödəyəndən — <label style="display:inline">${"<"}input id="dRbPct" class="num" inputmode="decimal" style="width:52px;text-align:right;padding:2px 4px" value="${duesRbPct()}">%</label> (RB-nin geri qaytardığı orta pay; dəyişib Enter basın). Üzvlük haqqı — maaşdan tutulan ${DUES_RATE}%. Rəqəmlər <b>Hesabatdan</b> gəlir, burada dəyişdirilmir: birbaşa RB-yə ödəyənlər — Hesabat → RB-yə ayırmalar → «2. Respublika Birliyi ilə 100% hesablaşma»; RK-ya ödəyənlər — «Üzvlük haqqı — birbaşa (ilk HİT-lardan)» mədaxilləri.</p>`;
+  if(S.view==="y"){const rows=duesRows(D),ms=MONTHS.map((_,i)=>`${y}-${String(i+1).padStart(2,"0")}`);let n=0;const YK=S.yk!=="a";
+    const val=(m,id)=>{const v=D.out[m]?.[id];return!v?{x:0,ap:false}:YK?(q=>({x:q.k,ap:q.ap}))(duesKeep(D,m,v)):{x:v.a,ap:false}};
+    const cell=(v,c="",ap=false)=>`<td class="n${c}"${ap?` style="font-style:italic;color:#777" title="təxmini — RB-dən mədaxil hələ yazılmayıb"`:""}>${v?(ap?"≈":"")+duesMoney(v):""}</td>`;
+    const tot=ms.map(m=>duesSum(rows.map(r=>val(m,r.id).x)));
+    return`<section class="card printable" data-ptitle="Üzvlük haqqı (maaşdan ${DUES_RATE}%) — ${y}"><h2>${y}-ci il: ${YK?"hər təşkilatdan RK-da qalan":`ilk təşkilatlardan üzvlük haqqı (maaşdan ${DUES_RATE}%)`}</h2>${tools}<div class="reg-tools"><button class="btn${YK?" primary":""}" type="button" id="dYk" data-v="k">RK-da qalan</button><button class="btn${YK?"":" primary"}" type="button" id="dYa" data-v="a">Üzvlük haqqı (${DUES_RATE}%)</button></div>${noSrc}${unH}
       <div class="dues-wrap"><table class="reg dues-y"><thead><tr><th>Təşkilat</th>${MONTHS.map((m,i)=>`<th class="n"><button type="button" class="dues-m" data-m="${ms[i]}" title="${duesCap(m)} ayını aç">${duesCap(m).slice(0,3)}</button></th>`).join("")}<th class="n">Cəmi</th></tr></thead>
-      <tbody>${rows.map(r=>{const vals=ms.map(m=>{const v=duesGet(m,r.id);return v==null?null:duesPct(v)});const sum=vals.reduce((s,v)=>s+Math.round((v||0)*100),0)/100;return`<tr><td>${r.num?++n+". ":""}${esc(r.name)}</td>${vals.map(v=>cell(v)).join("")}${cell(sum,"  b")}</tr>`}).join("")}
-      <tr class="dues-t"><td>Cəmi</td>${tot.map(v=>cell(v)).join("")}${cell(tot.reduce((s,v)=>s+Math.round(v*100),0)/100)}</tr></tbody></table></div>
-      <p class="hint">Məbləğlər ${DUES_RATE}%-dir. Maaş məbləğini yazmaq üçün ayın adına klikləyin.</p></section>`}
-  const rows=duesRows([S.m]);let n=0,tS=0,tP=0;
-  const body=rows.map(r=>{const v=duesGet(S.m,r.id),p=v==null?null:duesPct(v);if(v!=null){tS+=Math.round(v*100);tP+=Math.round(p*100)}
-    return`<tr data-org="${r.id}"><td>${r.num?++n:""}</td><td>${esc(r.name)}</td><td class="n"><input class="dues-in" inputmode="decimal" autocomplete="off" aria-label="${esc(r.name)}: maaş üçün köçürülən cəmi" value="${v==null?"":duesMoney(v)}" placeholder="0,00"></td><td class="n dues-p">${p==null?"":duesMoney(p)}</td></tr>`}).join("");
-  return`<section class="card printable" data-ptitle="Maaş və ${DUES_RATE}% — ${duesCap(MONTHS[mi])} ${y}"><h2>${duesCap(MONTHS[mi])} ${y}: maaş və həmkarlara ${DUES_RATE}%</h2>${tools}
-    <div class="dues-wrap"><table class="reg dues-m-t"><thead><tr><th>№</th><th>Təşkilat</th><th class="n">Maaş üçün köçürülən cəmi, ₼</th><th class="n">Həmkarlara ${DUES_RATE}%, ₼</th></tr></thead>
-    <tbody>${body}<tr class="dues-t"><td></td><td>Cəmi</td><td class="n" id="dTS">${duesMoney(tS/100)}</td><td class="n" id="dTP">${duesMoney(tP/100)}</td></tr></tbody></table></div>
-    <p class="hint">Məbləği yazıb Enter basın: ${DUES_RATE}% özü hesablanır və yadda qalır. Xananı boşaltsanız, qeyd silinir.</p></section>`}
+      <tbody>${rows.map(r=>{const V=ms.map(m=>val(m,r.id)),vals=V.map(q=>q.x);return`<tr><td>${r.num?++n+". ":""}${esc(r.name)}</td>${V.map(q=>cell(q.x,"",q.ap)).join("")}${cell(duesSum(vals)," b",V.some(q=>q.ap))}</tr>`}).join("")}
+      <tr class="dues-t"><td>Cəmi</td>${tot.map(v=>cell(v)).join("")}${cell(duesSum(tot))}</tr></tbody></table></div>${hint}</section>`}
+  const rows=duesRows(D),M=D.out[S.m]||{};let n=0,anyAp=false;const T={a:[],k:[]};
+  const body=rows.map(r=>{const v=M[r.id],a=v?v.a:0,q=duesKeep(D,S.m,v);T.a.push(a);T.k.push(q.k);if(q.ap&&q.k)anyAp=true;
+    return`<tr><td>${r.num?++n:""}</td><td>${esc(r.name)}</td><td class="n">${a?duesMoney(a):"—"}</td><td class="n"${q.ap?` style="font-style:italic;color:#777" title="təxmini — RB-dən mədaxil hələ yazılmayıb"`:""}><b>${q.k?(q.ap?"≈":"")+duesMoney(q.k):""}</b></td></tr>`}).join("");
+  return`<section class="card printable" data-ptitle="Üzvlük haqqı — ${duesCap(MONTHS[mi])} ${y}"><h2>${duesCap(MONTHS[mi])} ${y}: ilk təşkilatlardan üzvlük haqqı (maaşdan ${DUES_RATE}%)</h2>${tools}${noSrc}${unH}
+    <div class="dues-wrap"><table class="reg dues-m-t"><thead><tr><th>№</th><th>Təşkilat</th><th class="n">Üzvlük haqqı (${DUES_RATE}%), ₼</th><th class="n">RK-da qalan, ₼</th></tr></thead>
+    <tbody>${body}<tr class="dues-t"><td></td><td>Cəmi</td><td class="n">${duesMoney(duesSum(T.a))}</td><td class="n">${anyAp?"≈":""}${duesMoney(duesSum(T.k))}</td></tr></tbody></table></div>${hint}</section>`}
 function bindDues(){const S=duesState(),go=m=>{S.m=m;render()};
   const shift=d=>{const dt=new Date(Date.UTC(+S.m.slice(0,4),+S.m.slice(5)-1+d,1));go(dt.toISOString().slice(0,7))};
   $("#dPrev")?.addEventListener("click",()=>shift(-1));$("#dNext")?.addEventListener("click",()=>shift(1));
@@ -451,20 +490,14 @@ function bindDues(){const S=duesState(),go=m=>{S.m=m;render()};
   $("#dYear").onchange=e=>go(`${e.target.value}-${S.m.slice(5)}`);
   $("#dView").onclick=()=>{S.view=S.view==="m"?"y":"m";render()};
   $$("#view .dues-m").forEach(b=>b.onclick=()=>{S.view="m";go(b.dataset.m)});
-  $("#dXl").onclick=()=>{const y=S.m.slice(0,4),rows=duesRows([y]),ms=MONTHS.map((_,i)=>`${y}-${String(i+1).padStart(2,"0")}`),hd=["Təşkilat",...MONTHS.map(duesCap),"Cəmi"];
-    const sheet=(name,title,f)=>{const R=rows.map(r=>{const a=ms.map(m=>{const v=duesGet(m,r.id);return v==null?"":f(v)});return[r.name,...a,a.reduce((s,v)=>s+Math.round((v||0)*100),0)/100]});
-      const T=["Cəmi",...hd.slice(1).map((_,i)=>R.reduce((s,x)=>s+Math.round((x[i+1]||0)*100),0)/100)];return{name,title,head:hd,rows:[...R,T],w:[40,...hd.slice(1).map(()=>11)]}};
-    exportSheets([sheet(`${DUES_RATE}% həmkarlara`,`${y}: həmkarlara köçürülən ${DUES_RATE}%, manat`,duesPct),sheet("Maaş",`${y}: maaş üçün köçürülən cəmi, manat`,v=>v)],`Maaş və ${DUES_RATE}% ${y}`)};
-  const totals=()=>{let a=0,b=0;$$("#view .dues-in").forEach(i=>{const v=duesParse(i.value);if(v!=null&&!isNaN(v)){a+=Math.round(v*100);b+=Math.round(duesPct(v)*100)}});$("#dTS").textContent=duesMoney(a/100);$("#dTP").textContent=duesMoney(b/100)};
-  $$("#view .dues-in").forEach((inp,idx,all)=>{const tr=inp.closest("tr"),id=tr.dataset.org,pc=tr.querySelector(".dues-p");
-    inp.oninput=()=>{const v=duesParse(inp.value),bad=v!==null&&isNaN(v);inp.classList.toggle("bad",bad);pc.textContent=v==null||bad?"":duesMoney(duesPct(v));totals()};
-    inp.onchange=()=>{const v=duesParse(inp.value),old=duesGet(S.m,id);
-      if(v!==null&&isNaN(v)){toast("Məbləği rəqəmlə yazın, məsələn: 12 345,67");inp.classList.add("bad");return}
-      const back=()=>{inp.value=old==null?"":duesMoney(old);inp.oninput()};
-      if(!guard()){back();return}
-      DB.dues=DB.dues||{};if(v==null){if(DB.dues[S.m]){delete DB.dues[S.m][id];if(!Object.keys(DB.dues[S.m]).length)delete DB.dues[S.m]}}else(DB.dues[S.m]=DB.dues[S.m]||{})[id]=v;
-      if(!persist())return;inp.value=v==null?"":duesMoney(v);toast(v==null?"Qeyd silindi":`Yadda saxlandı: ${DUES_RATE}% = ${duesMoney(duesPct(v))} ₼`)};
-    inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();inp.blur();all[idx+1]?.focus();all[idx+1]?.select()}}})}
+  [$("#dYk"),$("#dYa")].forEach(b=>b&&(b.onclick=()=>{S.yk=b.dataset.v;render()}));
+  const rp=$("#dRbPct");if(rp){rp.onchange=()=>{const v=Number(String(rp.value).replace(",","."));if(!isFinite(v)||v<0||v>100){toast("0–100 arası faiz yazın");rp.value=duesRbPct();return}if(!guard())return;DB.duesRbPct=v;if(persist()){toast(`Birbaşa RB-yə ödəyənlərdən RK-da qalan: ${v}%`);render()}};rp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();rp.blur()}}}
+  $$("#view .dues-map").forEach(sel=>sel.onchange=()=>{if(!sel.value||!guard())return;DB.duesMap=DB.duesMap||{};DB.duesMap[sel.dataset.n]=sel.value;if(persist()){toast("Bağlandı");render()}});
+  $("#dXl").onclick=()=>{const y=S.m.slice(0,4),D=duesData(y),rows=duesRows(D),ms=MONTHS.map((_,i)=>`${y}-${String(i+1).padStart(2,"0")}`),hd=["Təşkilat",...MONTHS.map(duesCap),"Cəmi"];
+    const sheet=(name,title,f)=>{const R=rows.map(r=>{const a=ms.map(m=>{const v=D.out[m]?.[r.id];return v?f(Object.assign({},v,{_m:m})):""});return[r.name,...a,duesSum(a)]});
+      const T=["Cəmi",...hd.slice(1).map((_,i)=>duesSum(R.map(x=>x[i+1])))];return{name,title,head:hd,rows:[...R,T],w:[40,...hd.slice(1).map(()=>11)]}};
+    exportSheets([sheet("RK-da qalan",`${y}: hər təşkilatdan RK-da qalan (orta hesabla: RK-ya ödəyəndən ${Math.round((1-D.p40)*100)}%, RB-yə ödəyəndən ${duesRbPct()}%), manat`,v=>duesKeep(D,v._m,v).k),sheet("Üzvlük haqqı",`${y}: ilk təşkilatlardan üzvlük haqqı (maaşdan ${DUES_RATE}%), manat`,v=>v.a)],`Üzvlük haqqı ${y}`)}}
+window.addEventListener("storage",e=>{if(e.key==="hm_dues"&&document.querySelector("#view .dues-wrap"))render()});
 
 /* ================= render ================= */
 
@@ -1018,7 +1051,7 @@ function bindLetters(){const f=$("#lentry");gfToggle(f);
   $$("#view tr[data-let]").forEach(t=>{const open=()=>{LS.edit=t.dataset.let;LS.confirm=null;LS.pend=false;render();if(innerWidth<860)$("#lentry").scrollIntoView({behavior:"smooth"})};t.addEventListener("click",open);t.addEventListener("keydown",e=>{if(e.key==="Enter")open()})})}
 const TABS=[["home","Ümumi"],["mem","Üzvlər"],["bodies","Komitə və komissiyalar"],["orgs","İlk təşkilatlar"],["events","Tədbirlər planı"],["prots","Sənədlər"],["letters","Ərizə və məktublar"],["rbf","📤 RB formaları"],["settings","Parametrlər"]];
 /* Alt bölmələr: səhifənin yuxarısında düymə kimi */
-const SUB={orgs:[["orgs","İlk təşkilatlar"],["chairs","İlk təşkilat sədrləri"],["dues","Maaş və 2%"]],mem:[["mem","Üzvlər"],["vet","Veteran, Qazi, Şəhid ailəsi"]],prots:[["prots","Protokollar"],["plens","Plenumlar"],["acts","Aktlar"],["contracts","Müqavilələr"]],events:[["events","Tədbirlər planı"],["trainings","Təlimlər"],["cal","İstehsalat təqvimi"]]};
+const SUB={orgs:[["orgs","İlk təşkilatlar"],["chairs","İlk təşkilat sədrləri"],["dues","Üzvlük haqqı 2%"]],mem:[["mem","Üzvlər"],["vet","Veteran, Qazi, Şəhid ailəsi"]],prots:[["prots","Protokollar"],["plens","Plenumlar"],["acts","Aktlar"],["contracts","Müqavilələr"]],events:[["events","Tədbirlər planı"],["trainings","Təlimlər"],["cal","İstehsalat təqvimi"]]};
 const PARENT={chairs:"orgs",dues:"orgs",vet:"mem",plens:"prots",acts:"prots",contracts:"prots",cal:"events",trainings:"events"};
 function subNav(cnt){const g=SUB[PARENT[UI.tab]||UI.tab];if(!g)return"";
   return`<div class="subnav" role="tablist">${g.map(([k,l])=>`<button class="subtab" role="tab" data-tab="${k}" aria-selected="${UI.tab===k}">${l}${cnt[k]?` <span class="n">${cnt[k]}</span>`:""}</button>`).join("")}</div>`}
@@ -2174,7 +2207,7 @@ const outList=()=>DB.mem.filter(m=>m.out&&m.outDate&&String(m.outDate).slice(0,4
 const outNoDate=()=>DB.mem.filter(m=>m.out&&!m.outDate).length;
 const OUT_EM=["68.2 a","68.2 b","68.2 c","68.2 ç","68.2 d","68.2 e","69.3","69.3 -1","69.6","70.a","70.b","70.c","70.ç","70.d","70.e","73.1","73.2","74.1 a","74.1 b","74.1 c","74.1 ç","74.1 d","74.1 e","74.1 ə","74.1 f","75.2 b","75.2 c","75.2 ç","75.2 d"];
 /* ƏM bəndi: yalnız mətndən birmənalı tanınanda (məs. «maddə 70, «b» bəndi» → 70.b); qalanını istifadəçi formada seçir */
-function outEm(b){const t=lc(b);if(!t)return"";const dir=OUT_EM.slice().sort((x,y)=>y.length-x.length).find(o=>t.replace(/\s+/g," ").includes(o));if(dir)return dir;const m=t.match(/(?:maddə\s*)?(6[89]|7[0-5])(?:[.\s]*(\d))?\b[^«a-zəçğıöşü]*(?:«\s*([a-zəçğıöşü])\s*»|\b([a-zəçğıöşü])\s*bənd)?/);if(!m)return"";
+function outEm(b){const t=lc(b);if(!t)return"";if(/işçinin təşəbbüsü|öz ərizəsi\)/.test(t)&&!/üzvlüyündən/.test(t))return"68.2 a";const dir=OUT_EM.slice().sort((x,y)=>y.length-x.length).find(o=>t.replace(/\s+/g," ").includes(o));if(dir)return dir;const m=t.match(/(?:maddə\s*)?(6[89]|7[0-5])(?:[.\s]*(\d))?\b[^«a-zəçğıöşü]*(?:«\s*([a-zəçğıöşü])\s*»|\b([a-zəçğıöşü])\s*bənd)?/);if(!m)return"";
   const n=m[1],sub=m[2],L=m[3]||m[4]||"";const C=[];
   if(n==="70"&&L)C.push("70."+L);if(sub&&L)C.push(`${n}.${sub} ${L}`);if(sub&&!L)C.push(`${n}.${sub}`);
   const f=C.find(c=>OUT_EM.includes(c));return f||""}
