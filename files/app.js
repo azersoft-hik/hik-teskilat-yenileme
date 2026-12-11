@@ -1,5 +1,5 @@
 "use strict";
-const UI_VER=112; /* 111: reyestrlərin yuxarı panelindən təkrar «📎 Fayl əlavə et» düyməsi götürüldü (formadakı «+ Fayl əlavə et» və sürüşdürmə qalır). 110: 110: iki qol birləşdirildi — iş kompüterinin 101–109-u + evin telefon baxış rejimi (VIEW, ?baxis=1) və PT_RED təmizliyi (GitHub 101–102). Telefon: yazma bağlı, formalar/düymələr gizli, RB formaları və Parametrlər tabı yoxdur. 109: üzv xaric əsası «öz ərizəsi» → ƏM 68.2 «a» (RB «İşdən azad» formasında 68.2 a). 108: ekranda rəngli fonlar Maliyyədəki kimi (açıq rejimdə; çap və tünd rejim dəyişmir). 107: «Üzvlük haqqı 2%» ilk açılışda məlumatı olan son ayı göstərir (cari ay boşdursa). 106: alt düymə «Maaş və 2%» → «Üzvlük haqqı 2%». 105: «RK-da qalan» orta faizlərlə — RK-ya ödəyəndən 100%−p40 (60%), birbaşa RB-yə ödəyəndən DB.duesRbPct (standart 50%, səhifədə dəyişir). 104: «Maaş və 2%» — «RK-da qalan» sütunu (RK-ya ödəyən: 100%−p40; birbaşa RB-yə: RB-dən mədaxil ÷ köçürülən, yazılmayıbsa ≈ p60). 103: «Maaş və 2%» — bir məbləğ sütunu (Hara ödənilib və RB-yə çatan götürüldü). 102: «Maaş və 2%»dən maaş fondu sütunu götürüldü. 101: «Maaş və 2%» — üzvlük haqqı Hesabatdan (hm_dues), təşkilatlar üzrə aylıq; maaş fondu hesablanır. ekran hissəsinin versiyası — hər yeniləmədə artırılır */
+const UI_VER=113; /* 111: reyestrlərin yuxarı panelindən təkrar «📎 Fayl əlavə et» düyməsi götürüldü (formadakı «+ Fayl əlavə et» və sürüşdürmə qalır). 110: 110: iki qol birləşdirildi — iş kompüterinin 101–109-u + evin telefon baxış rejimi (VIEW, ?baxis=1) və PT_RED təmizliyi (GitHub 101–102). Telefon: yazma bağlı, formalar/düymələr gizli, RB formaları və Parametrlər tabı yoxdur. 109: üzv xaric əsası «öz ərizəsi» → ƏM 68.2 «a» (RB «İşdən azad» formasında 68.2 a). 108: ekranda rəngli fonlar Maliyyədəki kimi (açıq rejimdə; çap və tünd rejim dəyişmir). 107: «Üzvlük haqqı 2%» ilk açılışda məlumatı olan son ayı göstərir (cari ay boşdursa). 106: alt düymə «Maaş və 2%» → «Üzvlük haqqı 2%». 105: «RK-da qalan» orta faizlərlə — RK-ya ödəyəndən 100%−p40 (60%), birbaşa RB-yə ödəyəndən DB.duesRbPct (standart 50%, səhifədə dəyişir). 104: «Maaş və 2%» — «RK-da qalan» sütunu (RK-ya ödəyən: 100%−p40; birbaşa RB-yə: RB-dən mədaxil ÷ köçürülən, yazılmayıbsa ≈ p60). 103: «Maaş və 2%» — bir məbləğ sütunu (Hara ödənilib və RB-yə çatan götürüldü). 102: «Maaş və 2%»dən maaş fondu sütunu götürüldü. 101: «Maaş və 2%» — üzvlük haqqı Hesabatdan (hm_dues), təşkilatlar üzrə aylıq; maaş fondu hesablanır. ekran hissəsinin versiyası — hər yeniləmədə artırılır */
 
 /* 108: rəngli fonlar — Maliyyədəki kimi (yalnız ekranda, açıq rejimdə) */
 try{if(!document.getElementById("colCss")){const st=document.createElement("style");st.id="colCss";st.textContent=`@media screen and (prefers-color-scheme:light){
@@ -262,7 +262,12 @@ function readWb(file){return file.arrayBuffer().then(b=>XLSX.read(b,{type:"array
 const MEM_YN=[["dis","Əlillik"],["war","Müharibə əlilliyi"],["shehid","Şəhid ailəsi"],["vet","Veteran"],["poor","Aztəminatlı ailə"],["aid","Ünvanlı sosial yardım"],["pens","Yaşa görə pensiya"]];
 /* «Statusu» sütunundan reyestr xanaları: Şəhid ailəsi, Veteran (Qazi, müharibə iştirakçısı daxil), Əlil. Ayrıca yazılmış cavab dəyişdirilmir */
 const MEM_ST=[["shehid",/şəhid/],["vet",/veteran|qazi|müharibə iştirak/],["war",/müharibə əlil/],["dis",/əlil/]];
-function memDerive(m){if(m.outBasis===EXIT_OLD69)m.outBasis=EXIT_BASIS[0];const s=lc(m.status);for(const[k,re]of MEM_ST)if(!m[k])m[k]=re.test(s)?"Bəli":"Xeyr";return m}
+/* yeniləmə 113: «Yaşa görə pensiya» təvəllüddən özü dolur — 65 yaş (RET_AGE) tamamdırsa «Bəli», deyilsə «Xeyr»; 65-dən kiçik əlil/müharibə əlilində boş (əlilliyə görə pensiya ola bilər — əl ilə).
+   Xaric olunanda yaş xaric tarixinə görə. Avtomatik dəyər m.pensAuto=1 ilə işarələnir və yaş dəyişdikcə yenilənir; əl ilə seçilmiş (və ya Excel-dən gələn) dəyərə toxunulmur */
+function pensAutoVal(m){if(!m||!m.birth)return"";const ref=m.out&&m.outDate?m.outDate:todayISO();const a=yearsBetween(m.birth,ref);if(a==null||isNaN(a))return"";
+  if(a>=RET_AGE)return"Bəli";if(m.dis==="Bəli"||m.war==="Bəli")return"";return"Xeyr"}
+function memDerive(m){if(m.outBasis===EXIT_OLD69)m.outBasis=EXIT_BASIS[0];const s=lc(m.status);for(const[k,re]of MEM_ST)if(!m[k])m[k]=re.test(s)?"Bəli":"Xeyr";
+  if(!m.pens||m.pensAuto){const v=pensAutoVal(m);if(v){m.pens=v;m.pensAuto=1}else if(m.pensAuto){m.pens="";delete m.pensAuto}}return m}
 const ynVal=v=>{const s=lc(v).replace(/[.!]+$/,"");if(/^(bəli|beli|hə|he|var|yes|\+|1)$/.test(s))return"Bəli";if(/^(xeyr|xeir|yox|no|-|–|—|0)$/.test(s))return"Xeyr";return""};
 function parseMembers(wb){const out=[];
   for(const sn of wb.SheetNames){const rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:true,defval:""});
@@ -1211,8 +1216,8 @@ function memHTML(){
     <div class="tbl-wrap"><table class="reg"><thead><tr><th class="num">№</th><th>S.A.A.</th><th>Struktur bölmə / vəzifə</th><th class="num">Təyinat</th></tr></thead><tbody>
     ${rows||`<tr><td colspan="4"><div class="empty"><b>${DB.mem.length?"Uyğun qeyd yoxdur":"Siyahı boşdur"}</b>${DB.mem.length?"":"«Excel-dən yüklə» ilə üzvlərin siyahısını yükləyin."}</div></td></tr>`}</tbody></table></div></section></div>`}
 function readMemForm(){const f=new FormData($("#mForm"));const g=k=>String(f.get(k)??"").trim();
-  return rbStFix({name:normName(g("name")),fin:normFin(g("fin")),gender:g("gender"),birth:g("birth"),hired:g("hired"),unit:normName(g("unit")),pos:normName(g("pos")),edu:normName(g("edu")),status:normName(g("status")),orgId:g("orgId"),phone:normName(g("phone")),dis:g("dis"),war:g("war"),shehid:g("shehid"),vet:g("vet"),poor:g("poor"),aid:g("aid"),pens:g("pens"),out:!!f.get("out"),outDate:g("outDate"),outNote:g("outNote"),
-    outBasis:g("outBasisSel")==="__other"?normName(g("outBasisOther")):g("outBasisSel")})}
+  const r={name:normName(g("name")),fin:normFin(g("fin")),gender:g("gender"),birth:g("birth"),hired:g("hired"),unit:normName(g("unit")),pos:normName(g("pos")),edu:normName(g("edu")),status:normName(g("status")),orgId:g("orgId"),phone:normName(g("phone")),dis:g("dis"),war:g("war"),shehid:g("shehid"),vet:g("vet"),poor:g("poor"),aid:g("aid"),pens:g("pens"),out:!!f.get("out"),outDate:g("outDate"),outNote:g("outNote"),
+    outBasis:g("outBasisSel")==="__other"?normName(g("outBasisOther")):g("outBasisSel")};r.pensAuto=(!r.pens||r.pens===pensAutoVal(r))?1:0;return rbStFix(r)}
 /* Kartda status yazılanda uyğun xana «Bəli» olur */
 function rbStFix(m){const s=lc(m.status);for(const[k,re]of MEM_ST)if(re.test(s))m[k]="Bəli";return memDerive(m)}
 function bindMem(){const S=UI.mem;const f=$("#mForm");
@@ -1224,6 +1229,12 @@ function bindMem(){const S=UI.mem;const f=$("#mForm");
       if(is&&!was&&el.value!=="Bəli"){el.value="Bəli";ch.push(k)}else if(was&&!is&&el.value==="Bəli"){el.value="Xeyr";ch.push(k)}}
     stPrev=now;if(ch.length){const d=f.querySelector("details.m-rb");if(d)d.open=true;ch.forEach(k=>{const el=$("#m-"+k);el.style.outline="2px solid #d9822b";setTimeout(()=>el.style.outline="",1600)})}};
   $("#m-status")?.addEventListener("input",stSync);
+  /* yeniləmə 113: təvəllüd / xaric / əlillik dəyişəndə «Yaşa görə pensiya» (əl ilə dəyişdirilməyibsə) özü yenilənir */
+  const pensCur=()=>pensAutoVal({birth:$("#m-birth")?.value||"",out:!!$("#m-out")?.checked,outDate:$("#m-outDate")?.value||"",dis:$("#m-dis")?.value||"",war:$("#m-war")?.value||""});
+  let pensPrev=pensCur();
+  const pensSync=()=>{const el=$("#m-pens");if(!el)return;const v=pensCur();if((el.value===""||el.value===pensPrev)&&el.value!==v){el.value=v;el.style.outline="2px solid #d9822b";setTimeout(()=>el.style.outline="",1600)}pensPrev=v};
+  for(const id of["m-birth","m-out","m-outDate","m-dis","m-war"])$("#"+id)?.addEventListener("change",pensSync);
+  $("#m-status")?.addEventListener("input",()=>setTimeout(pensSync,0));
   f.oninput=e=>{if(!S.sel)S.draft=readMemForm();if(e.target.name==="out"){$("#m-outBox").hidden=!e.target.checked;if(e.target.checked&&!$("#m-outDate").value)$("#m-outDate").value=todayISO()}
     if(e.target.name==="outBasisSel"){const x=e.target.value==="__other";$("#m-outOther").hidden=!x;if(x)$("#m-outOther").focus()}if(e.target.name==="fin")e.target.value=normFin(e.target.value)};
   f.onsubmit=e=>{e.preventDefault();const o=readMemForm(),msg=$("#mMsg");
@@ -1250,8 +1261,8 @@ function bindMem(){const S=UI.mem;const f=$("#mForm");
     /* yeniləmə 85: Excel-dəki BOŞ xana proqramdakı məlumatı silmir — yalnız doldurulmuş xanalar yenilənir. «Bəli/Xeyr» xanaları yalnız Excel-də açıq yazılıbsa dəyişir */
     const YNK=new Set(MEM_YN.map(x=>x[0]));
     const next=L.map(r0=>{const{_yn,...r}=r0;const ex=old.get(memKey(r));if(!ex)return{...r,id:newId()};same++;
-      const put=Object.fromEntries(Object.entries(r).filter(([k,v])=>!YNK.has(k)&&k!=="out"&&k!=="outDate"&&k!=="outNote"&&v!==""&&v!=null));
-      for(const k of _yn||[])put[k]=r[k];
+      const put=Object.fromEntries(Object.entries(r).filter(([k,v])=>!YNK.has(k)&&k!=="pensAuto"&&k!=="out"&&k!=="outDate"&&k!=="outNote"&&v!==""&&v!=null));
+      for(const k of _yn||[])put[k]=r[k];if((_yn||[]).includes("pens"))put.pensAuto=0;
       return rbStFix({...ex,...put,id:ex.id,out:r.out||ex.out,outDate:r.out?ex.outDate:(ex.out?ex.outDate:""),outNote:r.out?(ex.outNote||r.outNote):(ex.out?ex.outNote:"")})});
     const inFile=new Set(next.map(m=>m.id));const kept=DB.mem.filter(m=>!inFile.has(m.id)&&(m.orgId||m.ptRed));next.push(...kept);
     const inN=next.filter(m=>!m.out).length-kept.filter(m=>!m.out).length,outN=next.length-kept.length-inN,gone=DB.mem.length-same-kept.length;
