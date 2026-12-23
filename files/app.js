@@ -1,5 +1,5 @@
 "use strict";
-const UI_VER=115; /* 115: «Xaric olunanlar»da sağ sütun «Xaric tarixi» (təyinat altında kiçik). 114: «Üzvlər → Xaric olunanlar» xaric tarixinə görə (yenilər yuxarıda, tarixsizlər sonda). 111: reyestrlərin yuxarı panelindən təkrar «📎 Fayl əlavə et» düyməsi götürüldü (formadakı «+ Fayl əlavə et» və sürüşdürmə qalır). 110: 110: iki qol birləşdirildi — iş kompüterinin 101–109-u + evin telefon baxış rejimi (VIEW, ?baxis=1) və PT_RED təmizliyi (GitHub 101–102). Telefon: yazma bağlı, formalar/düymələr gizli, RB formaları və Parametrlər tabı yoxdur. 109: üzv xaric əsası «öz ərizəsi» → ƏM 68.2 «a» (RB «İşdən azad» formasında 68.2 a). 108: ekranda rəngli fonlar Maliyyədəki kimi (açıq rejimdə; çap və tünd rejim dəyişmir). 107: «Üzvlük haqqı 2%» ilk açılışda məlumatı olan son ayı göstərir (cari ay boşdursa). 106: alt düymə «Maaş və 2%» → «Üzvlük haqqı 2%». 105: «RK-da qalan» orta faizlərlə — RK-ya ödəyəndən 100%−p40 (60%), birbaşa RB-yə ödəyəndən DB.duesRbPct (standart 50%, səhifədə dəyişir). 104: «Maaş və 2%» — «RK-da qalan» sütunu (RK-ya ödəyən: 100%−p40; birbaşa RB-yə: RB-dən mədaxil ÷ köçürülən, yazılmayıbsa ≈ p60). 103: «Maaş və 2%» — bir məbləğ sütunu (Hara ödənilib və RB-yə çatan götürüldü). 102: «Maaş və 2%»dən maaş fondu sütunu götürüldü. 101: «Maaş və 2%» — üzvlük haqqı Hesabatdan (hm_dues), təşkilatlar üzrə aylıq; maaş fondu hesablanır. ekran hissəsinin versiyası — hər yeniləmədə artırılır */
+const UI_VER=116; /* 116: «Ərizə və məktublar»da «+ Fayl əlavə et» (qeydin faylları, jurnalda 📎, Excel-də «Fayllar»). 115: «Xaric olunanlar»da sağ sütun «Xaric tarixi» (təyinat altında kiçik). 114: «Üzvlər → Xaric olunanlar» xaric tarixinə görə (yenilər yuxarıda, tarixsizlər sonda). 111: reyestrlərin yuxarı panelindən təkrar «📎 Fayl əlavə et» düyməsi götürüldü (formadakı «+ Fayl əlavə et» və sürüşdürmə qalır). 110: 110: iki qol birləşdirildi — iş kompüterinin 101–109-u + evin telefon baxış rejimi (VIEW, ?baxis=1) və PT_RED təmizliyi (GitHub 101–102). Telefon: yazma bağlı, formalar/düymələr gizli, RB formaları və Parametrlər tabı yoxdur. 109: üzv xaric əsası «öz ərizəsi» → ƏM 68.2 «a» (RB «İşdən azad» formasında 68.2 a). 108: ekranda rəngli fonlar Maliyyədəki kimi (açıq rejimdə; çap və tünd rejim dəyişmir). 107: «Üzvlük haqqı 2%» ilk açılışda məlumatı olan son ayı göstərir (cari ay boşdursa). 106: alt düymə «Maaş və 2%» → «Üzvlük haqqı 2%». 105: «RK-da qalan» orta faizlərlə — RK-ya ödəyəndən 100%−p40 (60%), birbaşa RB-yə ödəyəndən DB.duesRbPct (standart 50%, səhifədə dəyişir). 104: «Maaş və 2%» — «RK-da qalan» sütunu (RK-ya ödəyən: 100%−p40; birbaşa RB-yə: RB-dən mədaxil ÷ köçürülən, yazılmayıbsa ≈ p60). 103: «Maaş və 2%» — bir məbləğ sütunu (Hara ödənilib və RB-yə çatan götürüldü). 102: «Maaş və 2%»dən maaş fondu sütunu götürüldü. 101: «Maaş və 2%» — üzvlük haqqı Hesabatdan (hm_dues), təşkilatlar üzrə aylıq; maaş fondu hesablanır. ekran hissəsinin versiyası — hər yeniləmədə artırılır */
 
 /* 108: rəngli fonlar — Maliyyədəki kimi (yalnız ekranda, açıq rejimdə) */
 try{if(!document.getElementById("colCss")){const st=document.createElement("style");st.id="colCss";st.textContent=`@media screen and (prefers-color-scheme:light){
@@ -924,7 +924,7 @@ function lettersHTML(){const all=letAll();const ed=LS.edit&&all.find(x=>x.id===L
   const pend=all.filter(x=>x.status==="Baxılır").length;
   const opt=(arr,v)=>arr.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("");
   const body=list.length?list.map(x=>`<tr tabindex="0" data-let="${x.id}" class="${x.id===LS.edit?"sel":""}">
-      <td class="num"><b>${esc(x.no||"—")}</b><div class="mut">${dmy(x.date)}</div></td>
+      <td class="num"><b>${esc(x.no||"—")}</b><div class="mut">${dmy(x.date)}</div>${fileBadge(x)}</td>
       <td>${esc(x.name||x.from||"—")}<div class="mut">${esc(x.type||"")}${x.work?" · "+esc(x.work):""}${x.pos?" · "+esc(x.pos):""}${x.from&&x.name?" · göndərən: "+esc(x.from):""}</div>${x.summary?`<div class="mut">${esc(x.summary.length>90?x.summary.slice(0,90)+"…":x.summary)}</div>`:""}${aidLine(x)}</td>
       <td><span class="st ${statCls(x.status)}">${esc(lStatLbl(x.status||""))}</span>${x.answerDate&&x.status!=="Baxılır"?`<div class="mut">${dmy(x.answerDate)}</div>`:""}<div style="margin-top:4px">${gfBadge(x)}</div></td></tr>`).join("")
     :`<tr><td colspan="3"><div class="empty"><b>${LS.q||LS.st||LS.rb?"Uyğun sənəd yoxdur":"Hələ qeydə alınmış sənəd yoxdur"}</b>${LS.q||LS.st||LS.rb?"":"Soldakı formu doldurub «Qeydə al» düyməsini basın."}</div></td></tr>`;
@@ -932,6 +932,7 @@ function lettersHTML(){const all=letAll();const ed=LS.edit&&all.find(x=>x.id===L
   return`<datalist id="memList">${active().map(m=>`<option value="${esc(m.name)}">`).join("")}</datalist><div class="split">
   <section class="card"><h2>${ed?"Sənədi düzəlt":"Daxil olan sənəd"}${ed?'<span class="badge">redaktə</span>':""}</h2>
     <p class="hint">Hər şeyi bir dəfə yazın — RB «Müraciətlərin reyestri» xanaları buradan özü dolur.</p>
+    <div class="fld top-files"><label>Fayllar${ed&&(ed.files||[]).length?` (${ed.files.length})`:""}</label>${filesHTML("letters",ed)}</div>
     <form class="entry" id="lentry" novalidate>
       <div class="row2"><div class="fld"><label for="l-date">Daxil olma tarixi *</label><input id="l-date" name="date" type="date" value="${esc(o.date)}"></div>
         <div class="fld"><label for="l-no">Sənədin № *</label><input id="l-no" name="no" value="${esc(o.no)}" autocomplete="off" placeholder="Məs.: V/43/9/26"></div></div>
@@ -956,7 +957,7 @@ function lettersHTML(){const all=letAll();const ed=LS.edit&&all.find(x=>x.id===L
       <div class="form-msg" id="lmsg"></div>
       <div class="form-actions"><button class="btn primary" type="submit">${ed?"Yadda saxla":"Qeydə al"}</button>
         ${ed&&canHes&&ed.status==="Baxılır"?`<button class="btn" type="button" id="lAid" title="Hesabatı açır. Maddi yardımı orada həmin şəxsə yazın — ərizə özü «Maddi yardım verildi» olacaq.">📊 Hesabatda maddi yardım yaz</button>`:""}
-        ${ed?`<button class="btn" type="button" id="lCancel">Bağla</button><button class="btn ${LS.confirm===LS.edit?"danger":"ghost"}" type="button" id="lDel">${LS.confirm===LS.edit?"Silinsin? Təsdiqlə":"Sil"}</button>`:""}</div>
+        ${ed?`<button class="btn" type="button" id="lCancel">Bağla</button><button class="btn ${LS.confirm===LS.edit?"danger":"ghost"}" type="button" id="lDel">${LS.confirm===LS.edit?"Silinsin?"+((ed.files||[]).length?` (${ed.files.length} fayl da silinəcək)`:"")+" Təsdiqlə":"Sil"}</button>`:""}</div>
     </form>${ed?letBar(ed):'<div class="gf-bar"><span class="mut">Qeydi yadda saxladıqdan sonra onu RB formasında aça biləcəksiniz.</span></div>'}</section>
   <section class="card printable" data-ptitle="Ərizə və məktubların qeydiyyat jurnalı"><h2>Qeydiyyat jurnalı</h2>
     <div class="reg-tools" style="margin-top:10px"><input id="lq" class="srch" type="search" placeholder="Ad, FİN, № və ya iş yeri…" value="${esc(LS.q)}" aria-label="Axtar">
@@ -986,9 +987,9 @@ const letSig=o=>JSON.stringify([["date","no","type","fromKind","from","name","fi
   Object.keys(o.gfo||{}).sort().map(k=>[k,o.gfo[k]])]);
 function letPut(rec){const A=letAll(),i=A.findIndex(x=>x.id===rec.id);i>=0?A[i]=rec:A.push(rec)}
 const letSheet=()=>{const L=letAll().slice().sort(letCmp("dateA"));
-  return{name:"Ərizə və məktublar",title:"Daxil olan ərizə və məktubların qeydiyyat jurnalı",head:["№","Daxil olma tarixi","Sənədin №","Növü","Kimdən","Soyadı, adı, ata adı","FİN","Doğum tarixi","İş yeri","Vəzifəsi","Qısa məzmun","Mövzu","Nəticə","Cavab tarixi","Maddi yardım (AZN)","RB-yə göndərilib"],
-    rows:L.map((x,i)=>{const a=letAuto(x);return[i+1,dmy(x.date),x.no||"",x.type||"",a.fromKind==="Təşkilat"?x.from||"":"Vətəndaş",x.name||"",x.fin||"",dmy(x.birth),x.work||"",x.pos||"",x.summary||"",(a.topic||"").replace(/_/g," "),lStatLbl(x.status||""),dmy(x.answerDate),x.aidKey?x.aidAmt:"",dmy(x.gfSent)]}),
-    text:[2,6],w:[5,12,12,10,22,30,9,12,28,20,40,24,22,12,12,12]}};
+  return{name:"Ərizə və məktublar",title:"Daxil olan ərizə və məktubların qeydiyyat jurnalı",head:["№","Daxil olma tarixi","Sənədin №","Növü","Kimdən","Soyadı, adı, ata adı","FİN","Doğum tarixi","İş yeri","Vəzifəsi","Qısa məzmun","Mövzu","Nəticə","Cavab tarixi","Maddi yardım (AZN)","RB-yə göndərilib","Fayllar"],
+    rows:L.map((x,i)=>{const a=letAuto(x);return[i+1,dmy(x.date),x.no||"",x.type||"",a.fromKind==="Təşkilat"?x.from||"":"Vətəndaş",x.name||"",x.fin||"",dmy(x.birth),x.work||"",x.pos||"",x.summary||"",(a.topic||"").replace(/_/g," "),lStatLbl(x.status||""),dmy(x.answerDate),x.aidKey?x.aidAmt:"",dmy(x.gfSent),(x.files||[]).map(f=>f.name).join("; ")]}),
+    text:[2,6],w:[5,12,12,10,22,30,9,12,28,20,40,24,22,12,12,12,30]}};
 /* Köhnə HİK-hesabatın ehtiyat faylından: sənədlər id-yə görə birləşir, təkrar köçürmə ikiqat yazmır */
 async function letImport(){if(!guard())return;if(!HAS_API){toast("Bu imkan yalnız kompüter proqramında işləyir");return}
   const t=await window.api.openFile();if(!t)return;let d;try{d=JSON.parse(t)}catch(e){toast("Fayl oxunmadı");return}
@@ -999,6 +1000,23 @@ async function letImport(){if(!guard())return;if(!HAS_API){toast("Bu imkan yaln�
   const g=d.form.gf||{};if(!DB.gf){DB.gf={};for(const k of["kom","iqt","ray","resp"])if(g[k])DB.gf[k]=g[k]}
   DB.letMig46=0;letMigrate46();letAidSync();
   commit(`${neu.length} sənəd köçürüldü`)}
+/* yeniləmə 116: ərizə/məktubun faylları. Fayl seçiləndən sonra qeyd yenidən tapılır (arada RB növbəsi onu yeni obyektlə əvəz edə bilər) */
+function bindLetFiles(letSave){const id=()=>LS.edit,rec=i=>letAll().find(x=>x.id===i);
+  const add=async getP=>{if(!guard())return;const wasNew=!LS.edit,r=letSave(true);if(!r)return;let got=null;try{got=await getP(r.id)}catch(e){}
+    const x=rec(r.id);if(!got||!got.length||!x){if(wasNew)toast(`№ ${r.no} qeydə alındı, fayl əlavə edilmədi`);render();return}
+    x.files=[...(x.files||[]),...got];commit(wasNew?`№ ${x.no} qeydə alındı, ${got.length} fayl əlavə edildi`:`${got.length} fayl əlavə edildi`)};
+  const pick=()=>add(i=>window.api.filesAdd(fSec("letters"),i));
+  $("#fAddNew")?.addEventListener("click",pick);$("#fAdd")?.addEventListener("click",pick);
+  const dz=$("#dropZone");if(dz&&HAS_API){dz.ondragover=e=>{e.preventDefault();dz.classList.add("over")};dz.ondragleave=()=>dz.classList.remove("over");
+    dz.ondrop=e=>{e.preventDefault();dz.classList.remove("over");if(e.dataTransfer.files.length){const fl=e.dataTransfer.files;add(i=>window.api.filesAddDropped(fSec("letters"),i,fl))}}}
+  const on=(k,fn)=>$$(`[data-${k}]`).forEach(b=>b.onclick=()=>{const r=rec(id()),fl=r&&(r.files||[])[+b.getAttribute("data-"+k)];if(fl)fn(r,fl)});
+  on("fopen",async(r,fl)=>{const t=await window.api?.fileOpen(fl.rel);if(t)toast(t)});
+  on("fshow",(r,fl)=>window.api?.fileShow(fl.rel));
+  /* əvvəlcə formada yazılanlar saxlanılır ki, ekran yenilənəndə itməsin */
+  on("frep",async(r0,fl)=>{if(!guard())return;const r=letSave(true);if(!r)return;const nf=await window.api.fileReplace(fSec("letters"),r.id,fl.rel);const x=rec(r.id);
+    if(!nf||!x){render();return}x.files=(x.files||[]).map(q=>q.rel===fl.rel?nf:q);commit(`«${fl.name}» → «${nf.name}» ilə əvəz edildi`)});
+  on("fdel",async(r0,fl)=>{if(!confirm(`«${fl.name}» faylı kompüterdən silinsin?`)||!guard())return;const r=letSave(true);if(!r)return;if(HAS_API)await window.api.fileDel(fl.rel);const x=rec(r.id);
+    if(x)x.files=(x.files||[]).filter(q=>q.rel!==fl.rel);commit("Fayl silindi")})}
 function bindLetters(){const f=$("#lentry");gfToggle(f);
   /* yeni sənəddə №: tarix və ya «Kimdən» dəyişəndə özü yenilənir — № əl ilə yazılana qədər */
   if(LS.edit)LS.noAuto=false;
@@ -1014,24 +1032,30 @@ function bindLetters(){const f=$("#lentry");gfToggle(f);
     if(!LS.edit)LS.draft=readLetter();if(e.target.name==="birth")$("#l-age").textContent=lAge(e.target.value);if(e.target.name==="fin"){const p=e.target.selectionStart;e.target.value=e.target.value.toUpperCase();try{e.target.setSelectionRange(p,p)}catch(x){}}});
   /* nəticə «Baxılır»dan başqa seçiləndə cavab tarixi boşdursa — bu gün */
   $("#l-status").addEventListener("change",e=>{const a=$("#l-ans");if(a.readOnly){a.readOnly=false;a.style.background=""}if(e.target.value!=="Baxılır"&&!a.value)a.value=todayISO();if(e.target.value==="Baxılır")a.value="";letAutoRefresh()});
-  f.addEventListener("submit",e=>{e.preventDefault();const o=readLetter(),m=$("#lmsg");const err=t=>{m.className="form-msg err";m.textContent=t};
+  /* quiet: fayl əlavə edilməzdən əvvəl formanı yadda saxlayır (ekranı yeniləmir); qeydi qaytarır, alınmasa null */
+  const letSave=quiet=>{const o=readLetter(),m=$("#lmsg");const err=t=>{m.className="form-msg err";m.textContent=t;if(quiet)m.scrollIntoView({block:"center"});return null};
     const miss=[];if(!o.date)miss.push("daxil olma tarixi");if(!o.no)miss.push("sənədin №");
     if(o.fromKind==="Təşkilat"&&!o.from)miss.push("təşkilatın adı");if(o.fromKind==="Vətəndaş"&&!o.name)miss.push("soyadı, adı, ata adı");
-    if(miss.length){err("Doldurun: "+miss.join(", "));return}
-    if(o.fin&&!/^[0-9A-Z]{7}$/.test(o.fin)){err("FİN 7 hərf və rəqəmdən ibarət olmalıdır.");return}
-    if(o.birth&&o.birth>todayISO()){err("Doğum tarixi gələcəkdə ola bilməz.");return}
-    if(o.answerDate&&o.answerDate<o.date){err("Cavab tarixi daxil olma tarixindən əvvəl ola bilməz.");return}
+    if(miss.length)return err((quiet?"Fayl əlavə etmək üçün əvvəlcə doldurun: ":"Doldurun: ")+miss.join(", "));
+    if(o.fin&&!/^[0-9A-Z]{7}$/.test(o.fin))return err("FİN 7 hərf və rəqəmdən ibarət olmalıdır.");
+    if(o.birth&&o.birth>todayISO())return err("Doğum tarixi gələcəkdə ola bilməz.");
+    if(o.answerDate&&o.answerDate<o.date)return err("Cavab tarixi daxil olma tarixindən əvvəl ola bilməz.");
     const dup=letAll().find(x=>x.id!==LS.edit&&x.no===o.no&&letYear(x)===o.date.slice(0,4));
-    if(dup&&f.dataset.dupOk!==o.no){f.dataset.dupOk=o.no;err(`№ ${o.no} bu il artıq istifadə olunub. Yenə də saxlamaq üçün düyməni bir daha basın.`);return}
+    if(dup&&f.dataset.dupOk!==o.no){f.dataset.dupOk=o.no;return err(`№ ${o.no} bu il artıq istifadə olunub. Yenə də saxlamaq üçün düyməni bir daha basın.`)}
     const prev=LS.edit&&letAll().find(x=>x.id===LS.edit);const rec={...(prev||{}),...o,id:LS.edit||newId(),updatedAt:new Date().toISOString()};
     if(!prev)rec.createdAt=rec.updatedAt;
     /* nəticəni əl ilə dəyişən — avtomatik bağlantı artıq onu geri qaytarmır */
     if(prev&&prev.aidAuto&&o.status!==prev.status){delete rec.aidAuto;delete rec.aidAns;delete rec.aidAns0;delete rec.aidSt0}
     for(const k of LET_OLD)if(!(k in o))delete rec[k];
-    if(!guard())return;letPut(rec);const was=!!LS.edit;LS.edit=rec.id;LS.confirm=null;LS.draft=null;LS.noAuto=true;letAidSync();commit(was?"Dəyişiklik yadda saxlandı":`№ ${rec.no} qeydə alındı`);
-    if(letSyncMsg){const t=letSyncMsg;letSyncMsg="";setTimeout(()=>toast(t),3300)}});
+    if(!guard())return null;letPut(rec);const was=!!LS.edit;LS.edit=rec.id;LS.confirm=null;LS.draft=null;LS.noAuto=true;letAidSync();
+    if(quiet){if(!persist())return null}else commit(was?"Dəyişiklik yadda saxlandı":`№ ${rec.no} qeydə alındı`);
+    if(letSyncMsg){const t=letSyncMsg;letSyncMsg="";setTimeout(()=>toast(t),3300)}
+    return letAll().find(x=>x.id===rec.id)||null};
+  f.addEventListener("submit",e=>{e.preventDefault();letSave(false)});
+  bindLetFiles(letSave);
   $("#lCancel")?.addEventListener("click",()=>{LS.edit=null;LS.noAuto=true;LS.draft=null;LS.confirm=null;LS.pend=false;render()});
-  $("#lDel")?.addEventListener("click",()=>{if(LS.confirm!==LS.edit){LS.confirm=LS.edit;render();return}DB.letters=letAll().filter(x=>x.id!==LS.edit);LS.edit=null;LS.confirm=null;LS.pend=false;commit("Sənəd silindi")});
+  $("#lDel")?.addEventListener("click",()=>{if(LS.confirm!==LS.edit){LS.confirm=LS.edit;render();return}if(!guard())return;const del=letAll().find(x=>x.id===LS.edit);
+    if(HAS_API)for(const fl of(del&&del.files)||[])window.api.fileDel(fl.rel);DB.letters=letAll().filter(x=>x.id!==LS.edit);LS.edit=null;LS.confirm=null;LS.pend=false;commit("Sənəd silindi")});
   $("#lAid")?.addEventListener("click",()=>{const v=id=>(($("#"+id)||{}).value||"").trim();
     /* yeniləmə 60: Hesabat «Əməliyyatlar → Yeni əməliyyat» formasını 2.4.1 və bu şəxslə dolu açır (ümumi localStorage «ht_aidreq») */
     try{localStorage.setItem("ht_aidreq",JSON.stringify({ts:Date.now(),name:v("l-name"),fin:v("l-fin").toUpperCase(),birth:v("l-birth"),unit:v("l-work"),pos:v("l-pos"),no:v("l-no"),date:v("l-date"),sum:v("l-summary")}))}catch(e){}
@@ -1703,7 +1727,8 @@ function orgStat(o){if(_osv!==memVer+DB.orgs.length*1000+DB.orgs.map(x=>x.keys).
   return _os.get(o.id)}
 /* yeniləmə 66: köhnə EXE-də (main.js < 5) fayl qovluğu siyahısında «acts» yoxdur — aktların faylları «prots» qovluğunda saxlanır
    (qovluqda qeydin öz id-si ilə; rel yolu qeyddə yazılır, ona görə sonra yeni EXE-də də açılır) */
-const fSec=k=>{if(k==="trainings")return"events";if(k!=="acts")return k;try{return HAS_API&&window.api.uiInfo&&(window.api.uiInfo().main||0)>=5?"acts":"prots"}catch(e){return"prots"}};
+/* letters (116): main.js bölmə siyahısında yoxdur — faylları «prots» qovluğunda, qeydin öz id-si ilə (EXE lazım olmasın) */
+const fSec=k=>{if(k==="trainings")return"events";if(k==="letters")return"prots";if(k!=="acts")return k;try{return HAS_API&&window.api.uiInfo&&(window.api.uiInfo().main||0)>=5?"acts":"prots"}catch(e){return"prots"}};
 const DOCK={prots:1,plens:1,acts:1,contracts:1,events:1,orgs:1};
 /* əl ilə sıralama (sürüşdürməklə): qeydlərdə «ord» saxlanılır; sırası verilməmiş (yeni) qeydlər yuxarıda */
 const DRAGK={prots:1,plens:1};
@@ -1753,7 +1778,7 @@ function filesHTML(kind,rec){
   if(!rec)return`<div class="files empty-f">${HAS_API?`<button class="btn" type="button" id="fAddNew">+ Fayl əlavə et</button> <span class="mut">— qeyd avtomatik yadda saxlanılacaq</span>`:"Fayl əlavə etmək yalnız proqramda (EXE) işləyir."}</div>`;
   const F=rec.files||[];
   return`<div class="files" id="dropZone">${F.map((f,i)=>`<div class="file"><span class="fn" title="${esc(f.name)}">${esc(f.name)}</span><span class="mut">${fmtSize(f.size||0)} · ${dmy((f.added||"").slice(0,10))}</span>
-    <span class="fa"><button class="btn ghost sm" type="button" data-fopen="${i}">Aç</button><button class="btn ghost sm" type="button" data-fshow="${i}" title="Qovluqda göstər">Qovluq</button><button class="btn ghost sm" type="button" data-frep="${i}" title="Yeni fayl seçin — köhnəsi silinəcək">Əvəz et</button><button class="btn ghost sm" type="button" data-fmove="${i}" title="Faylı başqa qeydə köçür">Köçür</button><button class="btn ghost sm" type="button" data-fdel="${i}" title="Sil">Sil</button></span></div>`).join("")}
+    <span class="fa"><button class="btn ghost sm" type="button" data-fopen="${i}">Aç</button><button class="btn ghost sm" type="button" data-fshow="${i}" title="Qovluqda göstər">Qovluq</button><button class="btn ghost sm" type="button" data-frep="${i}" title="Yeni fayl seçin — köhnəsi silinəcək">Əvəz et</button>${kind==="letters"?"":`<button class="btn ghost sm" type="button" data-fmove="${i}" title="Faylı başqa qeydə köçür">Köçür</button>`}<button class="btn ghost sm" type="button" data-fdel="${i}" title="Sil">Sil</button></span></div>`).join("")}
     <div class="drop">${HAS_API?`<button class="btn" type="button" id="fAdd">+ Fayl əlavə et</button> <span class="mut">və ya faylları bura sürüşdürün</span>`:`<span class="mut">Fayl əlavə etmək yalnız proqramda (EXE) işləyir.</span>`}</div></div>`}
 function readReg(kind){const f=new FormData($("#rForm"));const o={};for(const[k,,t]of REG[kind].fields){const v=f.get(k);o[k]=t==="area"?String(v??"").trim():normName(v)}return o}
 /* sətirləri tutub sürüşdürmək (siçan və barmaqla) */
