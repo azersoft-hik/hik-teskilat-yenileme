@@ -1,5 +1,5 @@
 "use strict";
-const UI_VER=116; /* 116: «Ərizə və məktublar»da «+ Fayl əlavə et» (qeydin faylları, jurnalda 📎, Excel-də «Fayllar»). 115: «Xaric olunanlar»da sağ sütun «Xaric tarixi» (təyinat altında kiçik). 114: «Üzvlər → Xaric olunanlar» xaric tarixinə görə (yenilər yuxarıda, tarixsizlər sonda). 111: reyestrlərin yuxarı panelindən təkrar «📎 Fayl əlavə et» düyməsi götürüldü (formadakı «+ Fayl əlavə et» və sürüşdürmə qalır). 110: 110: iki qol birləşdirildi — iş kompüterinin 101–109-u + evin telefon baxış rejimi (VIEW, ?baxis=1) və PT_RED təmizliyi (GitHub 101–102). Telefon: yazma bağlı, formalar/düymələr gizli, RB formaları və Parametrlər tabı yoxdur. 109: üzv xaric əsası «öz ərizəsi» → ƏM 68.2 «a» (RB «İşdən azad» formasında 68.2 a). 108: ekranda rəngli fonlar Maliyyədəki kimi (açıq rejimdə; çap və tünd rejim dəyişmir). 107: «Üzvlük haqqı 2%» ilk açılışda məlumatı olan son ayı göstərir (cari ay boşdursa). 106: alt düymə «Maaş və 2%» → «Üzvlük haqqı 2%». 105: «RK-da qalan» orta faizlərlə — RK-ya ödəyəndən 100%−p40 (60%), birbaşa RB-yə ödəyəndən DB.duesRbPct (standart 50%, səhifədə dəyişir). 104: «Maaş və 2%» — «RK-da qalan» sütunu (RK-ya ödəyən: 100%−p40; birbaşa RB-yə: RB-dən mədaxil ÷ köçürülən, yazılmayıbsa ≈ p60). 103: «Maaş və 2%» — bir məbləğ sütunu (Hara ödənilib və RB-yə çatan götürüldü). 102: «Maaş və 2%»dən maaş fondu sütunu götürüldü. 101: «Maaş və 2%» — üzvlük haqqı Hesabatdan (hm_dues), təşkilatlar üzrə aylıq; maaş fondu hesablanır. ekran hissəsinin versiyası — hər yeniləmədə artırılır */
+const UI_VER=117; /* 117: istehsalat təqvimi — 2027 rəsmi (NK 16.12.2026, № 418); 2028 və sonrakı illər özü qurulur (layihə) + «Rəsmi təsdiqlə». 116: «Ərizə və məktublar»da «+ Fayl əlavə et» (qeydin faylları, jurnalda 📎, Excel-də «Fayllar»). 115: «Xaric olunanlar»da sağ sütun «Xaric tarixi» (təyinat altında kiçik). 114: «Üzvlər → Xaric olunanlar» xaric tarixinə görə (yenilər yuxarıda, tarixsizlər sonda). 111: reyestrlərin yuxarı panelindən təkrar «📎 Fayl əlavə et» düyməsi götürüldü (formadakı «+ Fayl əlavə et» və sürüşdürmə qalır). 110: 110: iki qol birləşdirildi — iş kompüterinin 101–109-u + evin telefon baxış rejimi (VIEW, ?baxis=1) və PT_RED təmizliyi (GitHub 101–102). Telefon: yazma bağlı, formalar/düymələr gizli, RB formaları və Parametrlər tabı yoxdur. 109: üzv xaric əsası «öz ərizəsi» → ƏM 68.2 «a» (RB «İşdən azad» formasında 68.2 a). 108: ekranda rəngli fonlar Maliyyədəki kimi (açıq rejimdə; çap və tünd rejim dəyişmir). 107: «Üzvlük haqqı 2%» ilk açılışda məlumatı olan son ayı göstərir (cari ay boşdursa). 106: alt düymə «Maaş və 2%» → «Üzvlük haqqı 2%». 105: «RK-da qalan» orta faizlərlə — RK-ya ödəyəndən 100%−p40 (60%), birbaşa RB-yə ödəyəndən DB.duesRbPct (standart 50%, səhifədə dəyişir). 104: «Maaş və 2%» — «RK-da qalan» sütunu (RK-ya ödəyən: 100%−p40; birbaşa RB-yə: RB-dən mədaxil ÷ köçürülən, yazılmayıbsa ≈ p60). 103: «Maaş və 2%» — bir məbləğ sütunu (Hara ödənilib və RB-yə çatan götürüldü). 102: «Maaş və 2%»dən maaş fondu sütunu götürüldü. 101: «Maaş və 2%» — üzvlük haqqı Hesabatdan (hm_dues), təşkilatlar üzrə aylıq; maaş fondu hesablanır. ekran hissəsinin versiyası — hər yeniləmədə artırılır */
 
 /* 108: rəngli fonlar — Maliyyədəki kimi (yalnız ekranda, açıq rejimdə) */
 try{if(!document.getElementById("colCss")){const st=document.createElement("style");st.id="colCss";st.textContent=`@media screen and (prefers-color-scheme:light){
@@ -330,19 +330,41 @@ function parseBodies(wb){const res=[];
 
 /* ================= İstehsalat təqvimi (5 günlük iş həftəsi) =================
    2026 — rəsmi (Əmək Nazirliyi Kollegiyasının qərarı, Nazirlər Kabinetinin 02.12.2025 tarixli 362 nömrəli qərarı).
-   2027 — LAYİHƏ: Nazirlər Kabinetinin qərarı dərc olunana qədər Ramazan, Qurban və köçürmələr hesablanmış tarixlərdir.
-   Yeni il əlavə etmək üçün CAL_YEARS-a bir sətir yazılır. İstifadəçi düzəlişləri DB.calEdits-də saxlanılır. */
+   2027 — rəsmi (Nazirlər Kabinetinin 16.12.2026 tarixli 418 nömrəli qərarı).
+   2028 və sonrası — calCfg özü qurur (LAYİHƏ): Ramazan/Qurban hicri təqvimlə (Umm əl-Qura), köçürmələr calMoved ilə (ƏM 105).
+   «Rəsmi təsdiqlə» → DB.calOff[il]={no,date,at,ramazan,qurban,off}. İstifadəçi düzəlişləri DB.calEdits-də saxlanılır. */
 const CAL_FIXED=[["01-01","Yeni il bayramı"],["01-02","Yeni il bayramı"],["01-20","Ümumxalq Hüzn Günü"],["03-08","Beynəlxalq Qadınlar Günü"],["03-20","Novruz bayramı"],["03-21","Novruz bayramı"],["03-22","Novruz bayramı"],["03-23","Novruz bayramı"],["03-24","Novruz bayramı"],["05-09","Faşizm üzərində Qələbə Günü"],["05-28","Müstəqillik Günü"],["06-15","Azərbaycan Xalqının Milli Qurtuluş Günü"],["06-26","Silahlı Qüvvələr Günü"],["11-08","Zəfər Günü"],["11-09","Dövlət Bayrağı Günü"],["12-31","Dünya Azərbaycanlılarının Həmrəyliyi Günü"]];
 const CAL_YEARS={
-  2026:{official:true,src:"Əmək və Əhalinin Sosial Müdafiəsi Nazirliyi Kollegiyasının qərarı; Nazirlər Kabinetinin 02.12.2025 tarixli 362 nömrəli qərarı",ramazan:["03-20","03-21"],qurban:["05-27","05-28"],off:["03-09","03-25","03-26","03-27","03-30","05-11","05-29","11-10"]},
-  2027:{official:false,ramazan:["03-09","03-10"],qurban:["05-16","05-17"],off:["01-04","03-25","03-26","05-10","05-18","06-28"]}};
+  2026:{official:true,src:"Əmək və Əhalinin Sosial Müdafiəsi Nazirliyi Kollegiyasının qərarı; Nazirlər Kabinetinin 02.12.2025 tarixli 362 nömrəli qərarı",ramazan:["03-20","03-21"],qurban:["05-27","05-28"],off:["03-09","03-25","03-26","03-27","03-30","05-11","05-29","11-10"],six:"25, 26 mart, 29 may, 10 noyabr"},
+  2027:{official:true,src:"Əmək və Əhalinin Sosial Müdafiəsi Nazirliyi Kollegiyasının qərarı; Nazirlər Kabinetinin 16.12.2026 tarixli 418 nömrəli qərarı",ramazan:["03-09","03-10"],qurban:["05-16","05-17"],off:["01-04","03-25","03-26","05-10","05-18","06-28"],six:"25 mart, 10, 18 may"}};
+const CAL_MIN=2026,CAL_HC={};
+const calMd=t=>new Date(t).toISOString().slice(5,10);
+/* hicri 1–2 şəvval (Ramazan) və 10–11 zilhiccə (Qurban); bir ildə iki dəfə də düşə bilər */
+function calHicri(y){if(CAL_HC[y])return CAL_HC[y];const r={ramazan:[],qurban:[]};
+  try{const f=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{month:"numeric",day:"numeric",timeZone:"UTC"});
+    if(f.resolvedOptions().calendar==="islamic-umalqura")for(let t=Date.UTC(y,0,1);t<Date.UTC(y+1,0,1);t+=864e5){
+      const p=f.formatToParts(t),g=k=>+p.find(x=>x.type===k).value,m=g("month"),d=g("day");
+      if(m===10&&d<3)r.ramazan.push(calMd(t));else if(m===12&&(d===10||d===11))r.qurban.push(calMd(t))}}catch(e){}
+  return CAL_HC[y]=r}
+/* köçürülən istirahət günləri: bayram şənbə/bazara və ya başqa bayrama düşəndə növbəti iş gününə; ilin sonunda yer qalmasa növbəti ilə keçir (over) */
+function calMoved(y,ramazan,qurban,carry){const s=Date.UTC(y,0,1),e=Date.UTC(y+1,0,1),all=[...CAL_FIXED.map(x=>x[0]),...ramazan,...qurban],H=new Set(all),off=new Set();let over=0;
+  const we=t=>new Date(t).getUTCDay()%6===0;
+  const put=t=>{while(t<e&&(we(t)||H.has(calMd(t))||off.has(calMd(t))))t+=864e5;if(t<e)off.add(calMd(t));else over++};
+  for(let i=0;i<carry;i++)put(s);
+  for(const md of [...H].sort()){if(md==="01-20")continue;const t=Date.parse(y+"-"+md);let n=all.filter(x=>x===md).length-1+(we(t)?1:0);while(n-->0)put(t+864e5)}
+  return{off:[...off].sort(),over}}
+function calCarry(y){const p=y-1,c=CAL_YEARS[p]||(DB.calOff||{})[p]||calHicri(p);return calMoved(p,c.ramazan,c.qurban,0).over}
+function calCfg(y){y=+y;if(CAL_YEARS[y])return CAL_YEARS[y];if(!(y>=CAL_MIN&&y<2170))return null;
+  const o=(DB.calOff||{})[y];if(o)return{official:true,user:true,src:`Nazirlər Kabinetinin ${o.date?dmy(o.date)+" tarixli ":""}${o.no?o.no+" nömrəli ":""}qərarı (proqramda təsdiqlənib: ${dmy(o.at)})`,ramazan:o.ramazan,qurban:o.qurban,off:o.off};
+  const h=calHicri(y);return{official:false,ramazan:h.ramazan,qurban:h.qurban,off:calMoved(y,h.ramazan,h.qurban,calCarry(y)).off}}
+const calList=()=>{const to=Math.max(2032,+todayISO().slice(0,4)+5),a=[];for(let i=CAL_MIN;i<=to;i++)a.push(i);return a};
 const CAL_TYPES={work:"İş günü",short:"Qısaldılmış iş günü",hol:"Bayram (qeyri-iş günü)",off:"İstirahət günü"};
 const CAL_WD=["B.e.","Ç.a.","Ç.","C.a.","C.","Ş.","B."];
 const CAL_NORMS=[40,36,24];
 const pad2=n=>String(n).padStart(2,"0");
 const calIl=y=>`${y}-${{0:"cu",1:"ci",2:"ci",3:"cü",4:"cü",5:"ci",6:"cı",7:"ci",8:"ci",9:"cu"}[y%10]}`;
 const calQ=q=>`${q}-${q>2?"cü":"ci"} rüb`;
-function calDays(y){const c=CAL_YEARS[y],edits=DB.calEdits||{},map=new Map(),hol=new Map();
+function calDays(y){const c=calCfg(y),edits=DB.calEdits||{},map=new Map(),hol=new Map();
   const add=(md,n)=>{hol.set(md,[...(hol.get(md)||[]),n])};
   CAL_FIXED.forEach(([md,n])=>add(md,n));c.ramazan.forEach(md=>add(md,"Ramazan bayramı"));c.qurban.forEach(md=>add(md,"Qurban bayramı"));
   for(let d=new Date(Date.UTC(y,0,1));d.getUTCFullYear()===y;d=new Date(d.getTime()+864e5)){
@@ -362,7 +384,7 @@ function calStats(map){const rows=MONTHS.map(()=>({cal:0,work:0,rest:0,short:0})
   const hrs=(r,w)=>(r.work*w*2-r.short*10)/10;
   const sum=a=>a.reduce((s,r)=>({cal:s.cal+r.cal,work:s.work+r.work,rest:s.rest+r.rest,short:s.short+r.short}),{cal:0,work:0,rest:0,short:0});
   return{rows,sum,hrs}}
-const calYear=()=>{const y=UI.cal&&UI.cal.y;if(CAL_YEARS[y])return y;const n=+todayISO().slice(0,4);return CAL_YEARS[n]?n:+Object.keys(CAL_YEARS).at(-1)};
+const calYear=()=>{const y=UI.cal&&UI.cal.y;if(calCfg(y))return y;const n=+todayISO().slice(0,4);return calCfg(n)?n:CAL_MIN};
 const calNum=v=>String(Math.round(v*10)/10).replace(".",",");
 const calWhen=iso=>{const[,m,d]=iso.split("-");return`${+d} ${MONTHS[+m-1]}`};
 function calHolidayList(map){const g=[];g.moved=[];
@@ -371,7 +393,7 @@ function calHolidayList(map){const g=[];g.moved=[];
     for(const n of x.names){if(n==="Köçürülmüş istirahət günü"){g.moved.push(x.iso);continue}
       const ex=g.find(q=>q.n===n&&q.to===prev);if(ex)ex.to=x.iso;else g.push({n,from:x.iso,to:x.iso})}}
   return g}
-function calHTML(){const y=calYear(),c=CAL_YEARS[y],map=calDays(y),{rows,sum,hrs}=calStats(map),T=sum(rows),today=todayISO(),ed=DB.calEdits||{};
+function calHTML(){const y=calYear(),c=calCfg(y),map=calDays(y),{rows,sum,hrs}=calStats(map),T=sum(rows),today=todayISO(),ed=DB.calEdits||{};
   const edN=Object.keys(ed).filter(k=>k.startsWith(y+"-")).length;
   const next=[...map.values()].find(x=>x.iso>=today&&x.t==="hol");
   const mt=(l,v,s)=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
@@ -388,10 +410,10 @@ function calHTML(){const y=calYear(),c=CAL_YEARS[y],map=calDays(y),{rows,sum,hrs
   const moved=G.moved.map(calWhen);
   const shorts=[...map.values()].filter(x=>x.t==="short").map(x=>calWhen(x.iso));
   return`<div class="kpis">${mt("İş günü",T.work,`${calIl(y)} il, 5 günlük həftə`)}${mt("Qeyri-iş günü",T.rest,"istirahət və bayram günləri")}${mt("İllik norma",calNum(hrs(T,40))+" saat",`orta ayda ${calNum(Math.round(hrs(T,40)/12*100)/100)} saat`)}${mt("Növbəti bayram",next?calWhen(next.iso):"—",next?esc(next.names.join(", ")):"bu il qalmayıb")}</div>
-  ${c.official?"":`<div class="notice"><b>${calIl(y)} il layihədir, rəsmi deyil.</b> Nazirlər Kabinetinin ${calIl(y)} il qərarı hələ dərc olunmayıb. Ramazan, Qurban və köçürülmüş günlər hesablanıb, dəyişə bilər. Qərar çıxanda günün üstünə klikləyib düzəldin.</div>`}
+  ${c.official?"":`<div class="notice"><b>${calIl(y)} il layihədir, rəsmi deyil.</b> Nazirlər Kabinetinin ${calIl(y)} il qərarı adətən əvvəlki ilin dekabrında çıxır. Ramazan, Qurban və köçürülmüş günləri proqram hesablayıb, dəyişə bilər. Qərar çıxanda «Rəsmi təsdiqlə» düyməsini basın.</div>`}
   <section class="card printable cal-card" data-ptitle="İstehsalat təqvimi ${y}">
     <h2>${calIl(y)} ilin istehsalat təqvimi${c.official?"":" (layihə)"}</h2>
-    <div class="reg-tools cal-tools"><label>İl <select id="calY">${Object.keys(CAL_YEARS).map(k=>`<option value="${k}"${+k===y?" selected":""}>${k}${CAL_YEARS[k].official?"":" (layihə)"}</option>`).join("")}</select></label><button class="btn" type="button" id="calXl">Excel-ə çıxar</button>${edN?`<button class="btn ghost" type="button" id="calReset">Düzəlişləri sil (${edN})</button>`:""}</div>
+    <div class="reg-tools cal-tools"><label>İl <select id="calY">${calList().map(k=>`<option value="${k}"${k===y?" selected":""}>${k}${calCfg(k).official?"":" (layihə)"}</option>`).join("")}</select></label><button class="btn" type="button" id="calXl">Excel-ə çıxar</button>${c.official?"":`<button class="btn primary" type="button" id="calOff">Rəsmi təsdiqlə</button>`}${c.user?`<button class="btn ghost" type="button" id="calUnoff">Təsdiqi götür</button>`:""}${edN?`<button class="btn ghost" type="button" id="calReset">Düzəlişləri sil (${edN})</button>`:""}</div>
     <div class="cal-leg"><span><i class="work"></i>İş günü</span><span><i class="short"></i>Qısaldılmış (1 saat az)</span><span><i class="off"></i>İstirahət</span><span><i class="hol"></i>Bayram</span></div>
     <div class="cal-grid">${MONTHS.map((_,i)=>month(i)).join("")}</div>
     <p class="hint cal-hint">Günü dəyişmək üçün üstünə klikləyin.</p>
@@ -399,7 +421,7 @@ function calHTML(){const y=calYear(),c=CAL_YEARS[y],map=calDays(y),{rows,sum,hrs
     <div><h3>Bayram və qeyri-iş günləri</h3><ul class="cal-hl">${G.map(g=>`<li><b>${range(g)}</b> — ${esc(g.n)}</li>`).join("")}</ul>
       ${moved.length?`<p><b>Köçürülmüş istirahət günləri:</b> ${moved.join(", ")}.</p>`:""}
       ${shorts.length?`<p><b>1 saat qısaldılmış iş günləri:</b> ${shorts.join(", ")}.</p>`:""}
-      <p class="hint">Səsvermə günü qabağı iş günü də 1 saat qısaldılır: belə gün elan olunsa, əl ilə qeyd edin.${c.official?` 6 günlük iş həftəsində köçürülmüş günlər azdır (25, 26 mart, 29 may, 10 noyabr), illik norma eynidir. Mənbə: ${esc(c.src)}.`:""}</p></div></div>
+      <p class="hint">Səsvermə günü qabağı iş günü də 1 saat qısaldılır: belə gün elan olunsa, əl ilə qeyd edin.${c.six?` 6 günlük iş həftəsində köçürülmüş günlər azdır: ${c.six}.`:""}${c.official?` Mənbə: ${esc(c.src)}.`:""}</p></div></div>
   </section>
   <dialog id="calDlg" class="cal-dlg"></dialog>`}
 function bindCal(){const y=calYear();
@@ -408,8 +430,27 @@ function bindCal(){const y=calYear();
     const line=(l,r)=>[l,r.cal,r.work,r.rest,...CAL_NORMS.map(w=>hrs(r,w))];
     const R=[];for(let q=0;q<4;q++){for(let i=0;i<3;i++)R.push(line(nm(q*3+i),rows[q*3+i]));R.push(line(calQ(q+1),sum(rows.slice(q*3,q*3+3))))}R.push(line("İl üzrə",sum(rows)));
     const days=[...map.values()].filter(x=>x.t!=="work"&&!(x.t==="off"&&!x.names.length)).map(x=>[dmy(x.iso),CAL_WD[x.wd],CAL_TYPES[x.t],x.names.join(", ")]);
-    const tag=CAL_YEARS[y].official?"":" (layihə)";
+    const tag=calCfg(y).official?"":" (layihə)";
     exportSheets([{name:"Norma",title:`${calIl(y)} ilin istehsalat təqvimi${tag}`,head:["Dövr","Təqvim günü","İş günü","Qeyri-iş günü",...CAL_NORMS.map(w=>`${w} saatlıq həftə`)],rows:R,w:[14,12,10,14,18,18,18]},{name:"Xüsusi günlər",title:`${y}: bayram, köçürülmüş və qısaldılmış günlər${tag}`,head:["Tarix","Gün","Növü","Qeyd"],rows:days,w:[12,6,24,44]}],`İstehsalat təqvimi ${y}`)};
+  $("#calUnoff")?.addEventListener("click",()=>{if(!guard()||!confirm(`${calIl(y)} ilin rəsmi təsdiqi götürülsün? Təqvim yenə «layihə» olacaq.`))return;delete DB.calOff[y];commit("Təsdiq götürüldü")});
+  $("#calOff")?.addEventListener("click",()=>{const c=calCfg(y),dlg=$("#calDlg"),st=a=>a.filter((_,i)=>i%2===0);
+    const f=(k,l,a)=>(a.length?a:[""]).map((md,i)=>`<div class="fld"><label for="${k}${i}">${l} — 1-ci gün</label><input type="date" id="${k}${i}" class="${k}" min="${y}-01-01" max="${y}-12-30" value="${md?y+"-"+md:""}"></div>`).join("");
+    dlg.innerHTML=`<form method="dialog" id="calF"><h3>${calIl(y)} il — rəsmi qərarla təsdiq</h3>
+      <p class="hint">Bayram tarixlərini qərarla tutuşdurun. Köçürülən günləri proqram bu tarixlərə görə yenidən hesablayır.</p>
+      ${f("calRm","Ramazan bayramı",st(c.ramazan))}${f("calQb","Qurban bayramı",st(c.qurban))}
+      <div class="fld"><label for="calNo2">Qərarın nömrəsi</label><input id="calNo2" placeholder="məs. 418"></div>
+      <div class="fld"><label for="calDt">Qərarın tarixi</label><input type="date" id="calDt"></div>
+      <p class="hint" id="calMv"></p>
+      <div class="form-actions"><button class="btn primary" type="button" id="calOk2">Təsdiqlə</button><button class="btn ghost" type="button" id="calNo">Bağla</button></div></form>`;
+    const rd=k=>{const v=[...dlg.querySelectorAll("."+k)].map(i=>i.value);if(v.some(x=>!x||+x.slice(0,4)!==y))return null;return v.flatMap(x=>[x.slice(5),calMd(Date.parse(x)+864e5)])};
+    const get=()=>{const r=rd("calRm"),q=rd("calQb");return r&&q?{ramazan:r,qurban:q,off:calMoved(y,r,q,calCarry(y)).off}:null};
+    const sh=()=>{const g=get();$("#calMv").textContent=g?"Köçürülən istirahət günləri: "+(g.off.map(m=>calWhen(y+"-"+m)).join(", ")||"yoxdur")+". Qərarda fərqlidirsə, təsdiqdən sonra təqvimdə günün üstünə klikləyib düzəldin.":"Bayram tarixlərini yazın."};
+    dlg.querySelectorAll(".calRm,.calQb").forEach(i=>i.oninput=sh);sh();
+    $("#calNo").onclick=()=>dlg.close();
+    $("#calOk2").onclick=()=>{if(!guard())return;const g=get();if(!g){toast("Ramazan və Qurban bayramının tarixini yazın");return}
+      const no=$("#calNo2").value.replace(/^\s*№\s*/,"").trim();if(!no){toast("Qərarın nömrəsini yazın");$("#calNo2").focus();return}
+      DB.calOff=DB.calOff||{};DB.calOff[y]={no,date:$("#calDt").value,at:todayISO(),...g};dlg.close();commit(`${calIl(y)} ilin təqvimi təsdiqləndi`)};
+    dlg.showModal()});
   $("#calReset")?.addEventListener("click",()=>{if(!confirm(`${calIl(y)} il üzrə əl ilə edilmiş bütün düzəlişlər silinsin?`))return;for(const k of Object.keys(DB.calEdits||{}))if(k.startsWith(y+"-"))delete DB.calEdits[k];commit("Düzəlişlər silindi")});
   $$("#view .cal-d").forEach(b=>b.onclick=()=>{const iso=b.dataset.day,x=calDays(y).get(iso),e=(DB.calEdits||{})[iso],dlg=$("#calDlg");
     dlg.innerHTML=`<form method="dialog" id="calF"><h3>${dmy(iso)}, ${CAL_WD[x.wd]}</h3>
@@ -2101,7 +2142,7 @@ const evLateBadge=o=>evLate(o)?` <span class="st rej">Gecikib</span>`:"";
 function evWhen(o){const t=todayISO();if(evLate(o))return"gecikib";if(o.date<=t&&t<=evEnd(o))return o.date===t?"bu gün":"davam edir";const n=evDiff(o.date,t);return n===1?"sabah":`${n} gün sonra`}
 const evDay=(y,m,d)=>`${y}-${pad2(m+1)}-${pad2(d)}`;
 const evLast=(y,m)=>new Date(Date.UTC(y,m+1,0)).toISOString().slice(0,10);
-function evFirstWork(y,m){const map=CAL_YEARS[y]?calDays(y):null;
+function evFirstWork(y,m){const map=calCfg(y)?calDays(y):null;
   for(let d=1;d<=28;d++){const iso=evDay(y,m,d),x=map&&map.get(iso);if(x?(x.t==="work"||x.t==="short"):((new Date(Date.UTC(y,m,d)).getUTCDay()+6)%7<5))return iso}
   return evDay(y,m,1)}
 /* vaxt yazısını tarixə çevirir: bir sətirdən bir neçə tədbir də yarana bilər (məs. «Rübdə bir dəfə») */
