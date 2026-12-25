@@ -1,5 +1,5 @@
 "use strict";
-const UI_VER=117; /* 117: istehsalat təqvimi — 2027 rəsmi (NK 16.12.2026, № 418); 2028 və sonrakı illər özü qurulur (layihə) + «Rəsmi təsdiqlə». 116: «Ərizə və məktublar»da «+ Fayl əlavə et» (qeydin faylları, jurnalda 📎, Excel-də «Fayllar»). 115: «Xaric olunanlar»da sağ sütun «Xaric tarixi» (təyinat altında kiçik). 114: «Üzvlər → Xaric olunanlar» xaric tarixinə görə (yenilər yuxarıda, tarixsizlər sonda). 111: reyestrlərin yuxarı panelindən təkrar «📎 Fayl əlavə et» düyməsi götürüldü (formadakı «+ Fayl əlavə et» və sürüşdürmə qalır). 110: 110: iki qol birləşdirildi — iş kompüterinin 101–109-u + evin telefon baxış rejimi (VIEW, ?baxis=1) və PT_RED təmizliyi (GitHub 101–102). Telefon: yazma bağlı, formalar/düymələr gizli, RB formaları və Parametrlər tabı yoxdur. 109: üzv xaric əsası «öz ərizəsi» → ƏM 68.2 «a» (RB «İşdən azad» formasında 68.2 a). 108: ekranda rəngli fonlar Maliyyədəki kimi (açıq rejimdə; çap və tünd rejim dəyişmir). 107: «Üzvlük haqqı 2%» ilk açılışda məlumatı olan son ayı göstərir (cari ay boşdursa). 106: alt düymə «Maaş və 2%» → «Üzvlük haqqı 2%». 105: «RK-da qalan» orta faizlərlə — RK-ya ödəyəndən 100%−p40 (60%), birbaşa RB-yə ödəyəndən DB.duesRbPct (standart 50%, səhifədə dəyişir). 104: «Maaş və 2%» — «RK-da qalan» sütunu (RK-ya ödəyən: 100%−p40; birbaşa RB-yə: RB-dən mədaxil ÷ köçürülən, yazılmayıbsa ≈ p60). 103: «Maaş və 2%» — bir məbləğ sütunu (Hara ödənilib və RB-yə çatan götürüldü). 102: «Maaş və 2%»dən maaş fondu sütunu götürüldü. 101: «Maaş və 2%» — üzvlük haqqı Hesabatdan (hm_dues), təşkilatlar üzrə aylıq; maaş fondu hesablanır. ekran hissəsinin versiyası — hər yeniləmədə artırılır */
+const UI_VER=118; /* 118: Üzvlər siyahısında «Yaş üzrə» süzgəci. 117: istehsalat təqvimi — 2027 rəsmi (NK 16.12.2026, № 418); 2028 və sonrakı illər özü qurulur (layihə) + «Rəsmi təsdiqlə». 116: «Ərizə və məktublar»da «+ Fayl əlavə et» (qeydin faylları, jurnalda 📎, Excel-də «Fayllar»). 115: «Xaric olunanlar»da sağ sütun «Xaric tarixi» (təyinat altında kiçik). 114: «Üzvlər → Xaric olunanlar» xaric tarixinə görə (yenilər yuxarıda, tarixsizlər sonda). 111: reyestrlərin yuxarı panelindən təkrar «📎 Fayl əlavə et» düyməsi götürüldü (formadakı «+ Fayl əlavə et» və sürüşdürmə qalır). 110: 110: iki qol birləşdirildi — iş kompüterinin 101–109-u + evin telefon baxış rejimi (VIEW, ?baxis=1) və PT_RED təmizliyi (GitHub 101–102). Telefon: yazma bağlı, formalar/düymələr gizli, RB formaları və Parametrlər tabı yoxdur. 109: üzv xaric əsası «öz ərizəsi» → ƏM 68.2 «a» (RB «İşdən azad» formasında 68.2 a). 108: ekranda rəngli fonlar Maliyyədəki kimi (açıq rejimdə; çap və tünd rejim dəyişmir). 107: «Üzvlük haqqı 2%» ilk açılışda məlumatı olan son ayı göstərir (cari ay boşdursa). 106: alt düymə «Maaş və 2%» → «Üzvlük haqqı 2%». 105: «RK-da qalan» orta faizlərlə — RK-ya ödəyəndən 100%−p40 (60%), birbaşa RB-yə ödəyəndən DB.duesRbPct (standart 50%, səhifədə dəyişir). 104: «Maaş və 2%» — «RK-da qalan» sütunu (RK-ya ödəyən: 100%−p40; birbaşa RB-yə: RB-dən mədaxil ÷ köçürülən, yazılmayıbsa ≈ p60). 103: «Maaş və 2%» — bir məbləğ sütunu (Hara ödənilib və RB-yə çatan götürüldü). 102: «Maaş və 2%»dən maaş fondu sütunu götürüldü. 101: «Maaş və 2%» — üzvlük haqqı Hesabatdan (hm_dues), təşkilatlar üzrə aylıq; maaş fondu hesablanır. ekran hissəsinin versiyası — hər yeniləmədə artırılır */
 
 /* 108: rəngli fonlar — Maliyyədəki kimi (yalnız ekranda, açıq rejimdə) */
 try{if(!document.getElementById("colCss")){const st=document.createElement("style");st.id="colCss";st.textContent=`@media screen and (prefers-color-scheme:light){
@@ -60,7 +60,7 @@ const isRK=o=>o.state==="Rayon komitəsi";
 const orgActive=o=>!isRK(o)&&(o.state||"Fəaliyyətdədir")!=="Qoşulacaq";
 const BODY_ORDER=["Rayon komitəsinin üzvləri","Rəyasət Heyəti (İcrayə komitəsi)","Təftiş komissiyası","Maddi yardım üzrə komissiya","Gender bərabərliyi komissiyası","Əməyin mühafizəsi komissiyası","Gənclərlə iş üzrə komissiya","Fərdi əmək mübahisələri üzrə komissiya","Mədəni-kütləvi işlər üzrə komissiya","Hüquq məsələləri üzrə komissiya"];
 let DB={v:1,org:DEF_ORG,chair:"",mem:[],bodies:[],orgs:[],events:[],evPlans:[],prots:[],plens:[],acts:[],contracts:[],letters:[]};
-const UI={tab:"home",mem:{view:"in",org:"",st:"",g:"",q:"",sel:null,draft:null},body:{sel:null,person:null},vet:{},
+const UI={tab:"home",mem:{view:"in",org:"",st:"",g:"",age:"",q:"",sel:null,draft:null},body:{sel:null,person:null},vet:{},
   orgs:{sel:null,q:""},events:{sel:null,q:"",y:""},prots:{sel:null,q:"",y:""},plens:{sel:null,q:"",y:""},acts:{sel:null,q:"",y:""},contracts:{sel:null,q:"",y:""},trainings:{sel:null,q:"",y:""}};
 const HAS_API=!!window.api;
 /* yeniləmə 101: telefon baxış rejimi — mobil/index.html bu səhifəni «?baxis=1» ilə açır. Yalnız oxumaq; məlumat telefonun brauzerindədir */
@@ -1172,6 +1172,9 @@ function licBar(){let b=$("#licBar");if(VIEW){b&&b.remove();$("#licModal")?.remo
     $("#licModalLater").onclick=()=>{licDismissed=true;md.remove()}}}
 
 /* ---------- Ümumi ---------- */
+/* yaş qrupları — «Yaş üzrə» cədvəli və üzvlər siyahısının süzgəci üçün eyni */
+const AGE_GR=[["30 yaşadək",0,29],["30–39",30,39],["40–49",40,49],["50–59",50,59],["60 və yuxarı",60,200]],NO_AGE="Təvəllüd yoxdur";
+const inAge=(m,l)=>{const x=ageOf(m.birth);if(l===NO_AGE)return x==null;const g=AGE_GR.find(g=>g[0]===l);return !!g&&x!=null&&x>=g[1]&&x<=g[2]};
 function barRows(list,total){const mx=Math.max(1,...list.map(x=>x[1]));
   return list.map(([l,n])=>`<tr><td>${esc(l)}</td><td class="num">${n}</td><td class="bar-c"><div class="hb"><i style="width:${(n/mx*100).toFixed(1)}%"></i></div></td><td class="num mut">${total?Math.round(n/total*100)+"%":""}</td></tr>`).join("")}
 function homeHTML(){
@@ -1181,7 +1184,7 @@ function homeHTML(){
   const q=A.filter(m=>m.gender==="qadın").length,k=A.filter(m=>m.gender==="kişi").length;
   const byOrg=new Map();for(const m of A){const n=orgName(m);byOrg.set(n,(byOrg.get(n)||0)+1)}
   const orgL=[...byOrg].sort((a,b)=>b[1]-a[1]);
-  const ages=[["30 yaşadək",0,29],["30–39",30,39],["40–49",40,49],["50–59",50,59],["60 və yuxarı",60,200]].map(([l,a,b])=>[l,A.filter(m=>{const x=ageOf(m.birth);return x!=null&&x>=a&&x<=b}).length]);
+  const ages=AGE_GR.map(([l])=>[l,A.filter(m=>inAge(m,l)).length]);
   const noAge=A.filter(m=>ageOf(m.birth)==null).length;if(noAge)ages.push(["Təvəllüd yoxdur",noAge]);
   const eduM=new Map();for(const m of A){const l=eduLevel(m.edu);eduM.set(l,(eduM.get(l)||0)+1)}
   const eduL=["Ali","Orta ixtisas","Peşə","Ümumi orta","Digər","Qeyd olunmayıb"].filter(l=>eduM.get(l)).map(l=>[l,eduM.get(l)]);
@@ -1224,7 +1227,7 @@ function homeHTML(){
   </div>`}
 function bindHome(){$$("[data-go]").forEach(b=>b.onclick=()=>{UI.tab=b.dataset.go;render()});
   $$("[data-goev]").forEach(r=>r.onclick=()=>{UI.tab="events";UI.events.sel=r.dataset.goev;render()});
-  $$("[data-gomem]").forEach(r=>r.onclick=()=>{UI.tab="mem";Object.assign(UI.mem,{view:"in",org:"",st:"",g:"",q:"",sel:r.dataset.gomem});render()});
+  $$("[data-gomem]").forEach(r=>r.onclick=()=>{UI.tab="mem";Object.assign(UI.mem,{view:"in",org:"",st:"",g:"",age:"",q:"",sel:r.dataset.gomem});render()});
   $$("[data-goct]").forEach(r=>r.onclick=()=>{UI.tab="contracts";UI.contracts.sel=r.dataset.goct;render()})}
 
 /* ---------- Üzvlər ---------- */
@@ -1232,7 +1235,7 @@ function memHTML(){
   const S=UI.mem,ed=S.sel&&DB.mem.find(m=>m.id===S.sel);
   const o=ed||S.draft||{name:"",gender:"",fin:"",birth:"",unit:"",pos:"",hired:"",edu:"",status:"",out:false,outDate:"",outNote:""};
   let L=DB.mem.filter(m=>S.view==="all"||(S.view==="out"?m.out:!m.out));
-  if(S.org)L=L.filter(m=>orgName(m)===S.org);if(S.st)L=L.filter(m=>S.st==="—"?!m.status:statusParts(m.status).some(p=>stLow(p)===stLow(S.st)));if(S.g)L=L.filter(m=>m.gender===S.g);
+  if(S.org)L=L.filter(m=>orgName(m)===S.org);if(S.st)L=L.filter(m=>S.st==="—"?!m.status:statusParts(m.status).some(p=>stLow(p)===stLow(S.st)));if(S.g)L=L.filter(m=>m.gender===S.g);if(S.age)L=L.filter(m=>inAge(m,S.age));
   const q=lc(S.q);if(q)L=L.filter(m=>lc([m.name,m.fin,m.unit,m.pos,m.status,m.edu].join(" ")).includes(q));
   /* yeniləmə 114: «Xaric olunanlar» — xaric tarixinə görə, yenilər yuxarıda, tarixsizlər sonda */
   if(S.view==="out")L.sort((a,b)=>(!a.outDate-!b.outDate)||String(b.outDate||"").localeCompare(String(a.outDate||""))||a.name.localeCompare(b.name,"az"));
@@ -1273,13 +1276,13 @@ function memHTML(){
   <section class="card printable" data-ptitle="Həmkarlar ittifaqı üzvlərinin siyahısı"><h2>Üzvlərin siyahısı</h2>
     <div class="reg-tools">
       <select id="mView"><option value="in"${S.view==="in"?" selected":""}>Üzvlər (${active().length})</option><option value="out"${S.view==="out"?" selected":""}>Xaric olunanlar (${DB.mem.length-active().length})</option><option value="all"${S.view==="all"?" selected":""}>Hamısı (${DB.mem.length})</option></select>
-      ${sel("mOrg",S.org,orgs,"Bütün ilk təşkilatlar")}${sel("mSt",S.st,["—",...sts],"Bütün statuslar")}${sel("mG",S.g,["qadın","kişi"],"Cinsi: hamısı")}
+      ${sel("mOrg",S.org,orgs,"Bütün ilk təşkilatlar")}${sel("mSt",S.st,["—",...sts],"Bütün statuslar")}${sel("mG",S.g,["qadın","kişi"],"Cinsi: hamısı")}${sel("mAge",S.age,[...AGE_GR.map(g=>g[0]),NO_AGE],"Yaş: hamısı")}
       <input id="mq" class="srch" type="search" placeholder="Axtar: ad, FİN, vəzifə…" value="${esc(S.q)}"></div>
     <div class="reg-tools"><button class="btn" id="mImp" title="Üzvlər Excel faylı. «Ləğv edilənlər» vərəqi yüklənmir">Excel-dən yüklə</button><input type="file" id="mFile" accept=".xlsx,.xls" hidden>${DB.mem.length?`<button class="btn danger" id="mClear" title="Bütün üzv siyahısını silir. Sonra yeni Excel faylını yükləyə bilərsiniz">Siyahını sil</button>`:""}
       ${HAS_API&&window.api.hikMembers?`<button class="btn" id="mHik" title="Bu kompüterdəki HİK-hesabat proqramının «Uçot kartı» siyahısından üzvləri götürür">HİK-hesabatdan götür</button>`:""}
       <button class="btn" id="mPT" title="«ÜMUMİ SİYAHI-PT» Excel faylı: qırmızı rəngli sətirlər (işdən azad olunanlar) xaric olunanlar siyahısına əlavə edilir">İşdən azad olunanlar (ümumi siyahı)</button><input type="file" id="mPTFile" accept=".xlsx,.xls" hidden>
       <button class="btn" id="mExp">Excel-ə çıxar</button></div>
-    <div class="sum"><b>${L.length}</b> nəfər${S.org?" · "+esc(S.org):""}${L.length>shown.length?` · ilk ${shown.length} göstərilir, axtarışla daraldın`:""}</div>
+    <div class="sum"><b>${L.length}</b> nəfər${S.org?" · "+esc(S.org):""}${S.age?" · Yaş: "+esc(S.age):""}${L.length>shown.length?` · ilk ${shown.length} göstərilir, axtarışla daraldın`:""}</div>
     <div class="tbl-wrap"><table class="reg"><thead><tr><th class="num">№</th><th>S.A.A.</th><th>Struktur bölmə / vəzifə</th><th class="num">${S.view==="out"?"Xaric tarixi":"Təyinat"}</th></tr></thead><tbody>
     ${rows||`<tr><td colspan="4"><div class="empty"><b>${DB.mem.length?"Uyğun qeyd yoxdur":"Siyahı boşdur"}</b>${DB.mem.length?"":"«Excel-dən yüklə» ilə üzvlərin siyahısını yükləyin."}</div></td></tr>`}</tbody></table></div></section></div>`}
 function readMemForm(){const f=new FormData($("#mForm"));const g=k=>String(f.get(k)??"").trim();
@@ -1315,7 +1318,7 @@ function bindMem(){const S=UI.mem;const f=$("#mForm");
   $("#mClose")?.addEventListener("click",()=>{S.sel=null;render()});
   $("#mDel")?.addEventListener("click",()=>{const m=DB.mem.find(x=>x.id===S.sel);if(!m||!confirm(`«${m.name}» siyahıdan silinsin?\n(Üzvlükdən xaric etmək üçün «Üzvlükdən xaric edilib» işarəsindən istifadə edin.)`))return;if(!guard())return;DB.mem=DB.mem.filter(x=>x.id!==S.sel);S.sel=null;memVer++;commit("Silindi")});
   $$("[data-body]").forEach(a=>a.onclick=e=>{e.preventDefault();UI.tab="bodies";UI.body.sel=a.dataset.body;UI.body.person=null;render()});
-  for(const[id,k]of[["mView","view"],["mOrg","org"],["mSt","st"],["mG","g"]])$("#"+id).onchange=e=>{S[k]=e.target.value;render()};
+  for(const[id,k]of[["mView","view"],["mOrg","org"],["mSt","st"],["mG","g"],["mAge","age"]])$("#"+id).onchange=e=>{S[k]=e.target.value;render()};
   searchBox("#mq",v=>S.q=v);
   $("#mImp").onclick=()=>$("#mFile").click();
   $("#mClear")?.addEventListener("click",()=>{const n=DB.mem.length,x=DB.mem.filter(m=>m.out).length;
@@ -1943,7 +1946,7 @@ async function importOrgFile(file,org){
   memVer++;UI.orgs.sel=org.id;UI.orgs.draft=null;
   commit(isNew?`«${org.name}» yaradıldı: ${L.length} üzv. İlk təşkilatlar: ${DB.orgs.filter(orgActive).length}`:`${org.name}: ${add} əlavə edildi, ${upd} yeniləndi`)}
 function bindOrgImport(org){
-  $("#oShow")?.addEventListener("click",()=>{UI.tab="mem";Object.assign(UI.mem,{view:"in",org:org.name,st:"",g:"",q:"",sel:null});render()});
+  $("#oShow")?.addEventListener("click",()=>{UI.tab="mem";Object.assign(UI.mem,{view:"in",org:org.name,st:"",g:"",age:"",q:"",sel:null});render()});
   $("#oImp")?.addEventListener("click",()=>$("#oFile").click());
   $("#oFile")?.addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";importOrgFile(f,org)})}
 
