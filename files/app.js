@@ -1,5 +1,5 @@
 "use strict";
-const UI_VER=119; /* 119: il arxivi — (1) Hesabatda il bağlananda keçmiş ilin maddi yardım bağlantıları pozulmur (ərizələr geri «Baxılır» olmur, ardıcıllıqdan asılı deyil); (2) «Üzvlük haqqı 2%» bağlanmış illərin rəqəmlərini də göstərir (il siyahısında); (3) «Arxivə köçür»də üzvlər, ilk təşkilatlar və komitələrin həmin günkü surəti arxivə yazılır (DB.arch[il].snap), arxiv baxışında o surət görünür; arxivdə «RB formaları» tabı gizlidir. 118: Üzvlər siyahısında «Yaş üzrə» süzgəci. 117: istehsalat təqvimi — 2027 rəsmi (NK 16.12.2026, № 418); 2028 və sonrakı illər özü qurulur (layihə) + «Rəsmi təsdiqlə». 116: «Ərizə və məktublar»da «+ Fayl əlavə et» (qeydin faylları, jurnalda 📎, Excel-də «Fayllar»). 115: «Xaric olunanlar»da sağ sütun «Xaric tarixi» (təyinat altında kiçik). 114: «Üzvlər → Xaric olunanlar» xaric tarixinə görə (yenilər yuxarıda, tarixsizlər sonda). 111: reyestrlərin yuxarı panelindən təkrar «📎 Fayl əlavə et» düyməsi götürüldü (formadakı «+ Fayl əlavə et» və sürüşdürmə qalır). 110: 110: iki qol birləşdirildi — iş kompüterinin 101–109-u + evin telefon baxış rejimi (VIEW, ?baxis=1) və PT_RED təmizliyi (GitHub 101–102). Telefon: yazma bağlı, formalar/düymələr gizli, RB formaları və Parametrlər tabı yoxdur. 109: üzv xaric əsası «öz ərizəsi» → ƏM 68.2 «a» (RB «İşdən azad» formasında 68.2 a). 108: ekranda rəngli fonlar Maliyyədəki kimi (açıq rejimdə; çap və tünd rejim dəyişmir). 107: «Üzvlük haqqı 2%» ilk açılışda məlumatı olan son ayı göstərir (cari ay boşdursa). 106: alt düymə «Maaş və 2%» → «Üzvlük haqqı 2%». 105: «RK-da qalan» orta faizlərlə — RK-ya ödəyəndən 100%−p40 (60%), birbaşa RB-yə ödəyəndən DB.duesRbPct (standart 50%, səhifədə dəyişir). 104: «Maaş və 2%» — «RK-da qalan» sütunu (RK-ya ödəyən: 100%−p40; birbaşa RB-yə: RB-dən mədaxil ÷ köçürülən, yazılmayıbsa ≈ p60). 103: «Maaş və 2%» — bir məbləğ sütunu (Hara ödənilib və RB-yə çatan götürüldü). 102: «Maaş və 2%»dən maaş fondu sütunu götürüldü. 101: «Maaş və 2%» — üzvlük haqqı Hesabatdan (hm_dues), təşkilatlar üzrə aylıq; maaş fondu hesablanır. ekran hissəsinin versiyası — hər yeniləmədə artırılır */
+const UI_VER=120; /* 120: ARXİVDƏ DÜZƏLİŞ — il arxivinə baxışda «✎ Düzəlişə icazə ver»: ərizə və məktublar, tədbirlər, təlimlər, protokollar, plenumlar, aktlar və müqavilələrdə dəyişiklik həmin ilin arxivinə yazılır (əvvəlcə ehtiyat nüsxə; hər düzəliş «İl arxivi» jurnalında); üzvlər, ilk təşkilatlar, komitələr surət kimi bağlı qalır. Ərizə №-si arxivdəki nömrələri də sayır (arxivdən sonra keçən ilin tarixi ilə yazılan ərizəyə təkrar № verilmir). 119: il arxivi — (1) Hesabatda il bağlananda keçmiş ilin maddi yardım bağlantıları pozulmur (ərizələr geri «Baxılır» olmur, ardıcıllıqdan asılı deyil); (2) «Üzvlük haqqı 2%» bağlanmış illərin rəqəmlərini də göstərir (il siyahısında); (3) «Arxivə köçür»də üzvlər, ilk təşkilatlar və komitələrin həmin günkü surəti arxivə yazılır (DB.arch[il].snap), arxiv baxışında o surət görünür; arxivdə «RB formaları» tabı gizlidir. 118: Üzvlər siyahısında «Yaş üzrə» süzgəci. 117: istehsalat təqvimi — 2027 rəsmi (NK 16.12.2026, № 418); 2028 və sonrakı illər özü qurulur (layihə) + «Rəsmi təsdiqlə». 116: «Ərizə və məktublar»da «+ Fayl əlavə et» (qeydin faylları, jurnalda 📎, Excel-də «Fayllar»). 115: «Xaric olunanlar»da sağ sütun «Xaric tarixi» (təyinat altında kiçik). 114: «Üzvlər → Xaric olunanlar» xaric tarixinə görə (yenilər yuxarıda, tarixsizlər sonda). 111: reyestrlərin yuxarı panelindən təkrar «📎 Fayl əlavə et» düyməsi götürüldü (formadakı «+ Fayl əlavə et» və sürüşdürmə qalır). 110: 110: iki qol birləşdirildi — iş kompüterinin 101–109-u + evin telefon baxış rejimi (VIEW, ?baxis=1) və PT_RED təmizliyi (GitHub 101–102). Telefon: yazma bağlı, formalar/düymələr gizli, RB formaları və Parametrlər tabı yoxdur. 109: üzv xaric əsası «öz ərizəsi» → ƏM 68.2 «a» (RB «İşdən azad» formasında 68.2 a). 108: ekranda rəngli fonlar Maliyyədəki kimi (açıq rejimdə; çap və tünd rejim dəyişmir). 107: «Üzvlük haqqı 2%» ilk açılışda məlumatı olan son ayı göstərir (cari ay boşdursa). 106: alt düymə «Maaş və 2%» → «Üzvlük haqqı 2%». 105: «RK-da qalan» orta faizlərlə — RK-ya ödəyəndən 100%−p40 (60%), birbaşa RB-yə ödəyəndən DB.duesRbPct (standart 50%, səhifədə dəyişir). 104: «Maaş və 2%» — «RK-da qalan» sütunu (RK-ya ödəyən: 100%−p40; birbaşa RB-yə: RB-dən mədaxil ÷ köçürülən, yazılmayıbsa ≈ p60). 103: «Maaş və 2%» — bir məbləğ sütunu (Hara ödənilib və RB-yə çatan götürüldü). 102: «Maaş və 2%»dən maaş fondu sütunu götürüldü. 101: «Maaş və 2%» — üzvlük haqqı Hesabatdan (hm_dues), təşkilatlar üzrə aylıq; maaş fondu hesablanır. ekran hissəsinin versiyası — hər yeniləmədə artırılır */
 
 /* 108: rəngli fonlar — Maliyyədəki kimi (yalnız ekranda, açıq rejimdə) */
 try{if(!document.getElementById("colCss")){const st=document.createElement("style");st.id="colCss";st.textContent=`@media screen and (prefers-color-scheme:light){
@@ -104,7 +104,7 @@ function parsePT(wb){const out=[];const yn=v=>/^b/i.test(String(v||"").trim())?"
         dis:yn(g("dis")),shehid:yn(g("shehid")),vet:yn(g("vet")),war:yn(g("war")),aid:yn(g("aid")),pens:yn(g("pens"))})}
     if(out.length)break}
   return out}
-function persist(){if(ARCV){toast("Arxivə yalnız baxılır — dəyişiklik yadda saxlanmır");return false}const j=JSON.stringify(DB);if(HAS_API){if(!window.api.save(j)){toast("Yadda saxlanmadı!");return false}}else{try{localStorage.setItem("hik-teskilat",j)}catch(e){}}letBridgeOut();return true}
+function persist(){if(ARCV){if(ARCE&&ARC_ETABS.includes(UI.tab))return arcPersist();toast("Arxivə yalnız baxılır — dəyişiklik yadda saxlanmır");return false}const j=JSON.stringify(DB);if(HAS_API){if(!window.api.save(j)){toast("Yadda saxlanmadı!");return false}}else{try{localStorage.setItem("hik-teskilat",j)}catch(e){}}letBridgeOut();return true}
 /* ===== yeniləmə 72: İL ARXİVİ — yeni ildə köhnə illərin BİTMİŞ qeydləri DB.arch[il]-ə köçür (eyni məlumat faylında, silinmir).
    Arxivə gedən: baxılıb qurtarmış ərizələr, icra olunmuş/ləğv edilmiş tədbirlər, protokollar, plenumlar, aktlar, müddəti bitmiş müqavilələr, köhnə plan faylları.
    Həmişə qalan: üzvlər, ilk təşkilatlar, komitələr, ayarlar, «Maaş və 2%», baxılan ərizələr, icra olunmamış tədbirlər, qüvvədə olan müqavilələr.
@@ -112,6 +112,38 @@ function persist(){if(ARCV){toast("Arxivə yalnız baxılır — dəyişiklik ya
 const ARC_KEYS=["letters","events","evPlans","prots","plens","acts","contracts","trainings"];
 const ARC_LBL={letters:"ərizə/məktub",events:"tədbir",evPlans:"plan faylı",prots:"protokol",plens:"plenum",acts:"akt",contracts:"müqavilə",trainings:"təlim"};
 let ARCV=null,ARC_REAL=null;
+/* ===== yeniləmə 120: ARXİVDƏ DÜZƏLİŞ =====
+   Arxiv baxışında «✎ Düzəlişə icazə ver» (təsdiq + ehtiyat nüsxə) → ARCE=true: guard() və persist() yalnız ARC_ETABS tablarında açılır;
+   persist() baxış surətindəki ARC_KEYS siyahılarını real faylın DB.arch[il]-inə yazır (arcPersist), fərq jurnala (arch[il].edits) düşür.
+   Üzvlər, ilk təşkilatlar, komitələr (surət) və digər tablar bağlı qalır; körpülər (letBridgeOut) arxivdən yazılmır. */
+let ARCE=false,ARC_BASE=null;const ARC_SNAPPED={};
+const ARC_ETABS=["letters","events","trainings","prots","plens","acts","contracts"];
+const arcStab=v=>JSON.stringify(v,(k,x)=>x&&typeof x==="object"&&!Array.isArray(x)?Object.keys(x).filter(q=>q[0]!=="_").sort().reduce((o,q)=>{o[q]=x[q];return o},{}):x); /* «_» ilə başlayan sahələr (məs. _bal — ekran üçün hesablanmış qalıq) müqayisəyə girmir */
+const arcLists=()=>{const o={};for(const k of ARC_KEYS)o[k]=JSON.parse(JSON.stringify(DB[k]||[]));return o};
+const arcYearOf=(k,x)=>String(k==="events"?(x.dateTo||x.date||""):k==="contracts"?(x.dateTo||""):k==="evPlans"?(x.year||""):(x.date||"")).slice(0,4);
+const arcStamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return`${todayISO()} ${p(d.getHours())}:${p(d.getMinutes())}`};
+function arcDiff(B,N){const P=[],L=[];let n=0,off=0;
+  const one=(k,x)=>`${ARC_LBL[k]} ${x.no?"№ "+x.no:String(x.title||x.name||x.subject||x.org||"").slice(0,50)}${x.date?" ("+dmy(x.date)+")":""}`.trim();
+  for(const k of ARC_KEYS){const bm=new Map((((B||{})[k])||[]).map(x=>[x.id,x])),nm=new Map((N[k]||[]).map(x=>[x.id,x]));let a=0,c=0,d=0;
+    for(const[id,x]of nm){const o=bm.get(id);if(!o){a++;L.push("＋ "+one(k,x))}else if(arcStab(o)!==arcStab(x)){c++;L.push("✎ "+one(k,o))}else continue;const y=arcYearOf(k,x);if(/^\d{4}$/.test(y)&&y!==String(ARCV))off++}
+    for(const[id,x]of bm)if(!nm.has(id)){d++;L.push("− "+one(k,x))}
+    if(a||c||d){n+=a+c+d;const q=[];if(a)q.push(a+" əlavə");if(c)q.push(c+" düzəliş");if(d)q.push(d+" silindi");P.push(`${ARC_LBL[k]}: ${q.join(", ")}`)}}
+  return{n,txt:P.join("; "),off,list:L.slice(0,8),more:Math.max(0,L.length-8)}}
+function arcPersist(){const R=ARC_REAL,y=ARCV,T=R&&R.arch&&R.arch[y];if(!T){toast("Arxiv tapılmadı — dəyişiklik yadda saxlanmadı");return false}
+  const N=arcLists(),d=arcDiff(ARC_BASE,N);if(!d.n)return true;
+  const old={},oE=T.edits,oA=T.editedAt;for(const k of ARC_KEYS)old[k]=T[k];
+  for(const k of ARC_KEYS)if(N[k].length||T[k])T[k]=N[k];
+  T.editedAt=todayISO();T.edits=[...(T.edits||[]),{at:arcStamp(),txt:d.txt,list:d.list,more:d.more}].slice(-80);
+  let ok=true;try{const j=JSON.stringify(R);if(HAS_API)ok=!!window.api.save(j);else localStorage.setItem("hik-teskilat",j)}catch(e){ok=false}
+  if(!ok){for(const k of ARC_KEYS){if(old[k]===undefined)delete T[k];else T[k]=old[k]}if(oE===undefined)delete T.edits;else T.edits=oE;if(oA===undefined)delete T.editedAt;else T.editedAt=oA;toast("Yadda saxlanmadı!");return false}
+  ARC_BASE=arcLists();
+  if(d.off)setTimeout(()=>toast(`Diqqət: ${d.off} qeydin tarixi ${y}-ci ilə aid deyil — o, ${y}-ci ilin arxivində qalır`),3400);
+  return true}
+function arcEditOn(){if(!ARCV||ARCE||VIEW)return;if(!licOk()){toast(licMsg());return}
+  if(!confirm(`${ARCV}-ci ilin arxivində düzəlişə icazə verilsin?\n\n• Ərizə və məktublar, tədbirlər, təlimlər, protokollar, plenumlar, aktlar və müqavilələrdə dəyişiklik BİRBAŞA ${ARCV}-ci ilin arxivinə yazılacaq. Əvvəlcə ehtiyat nüsxə çıxarılır, hər düzəliş «İl arxivi» jurnalında qalır.\n• Üzvlər, ilk təşkilatlar və komitələr burada dəyişdirilmir (onlar surətdir) — onları cari ildə düzəldin.\n• RB-yə artıq göndərilmiş məlumatı dəyişirsinizsə, RB-də də düzəltmək lazımdır.`))return;
+  if(HAS_API&&!ARC_SNAPPED[ARCV]){ARC_SNAPPED[ARCV]=1;try{window.api.snapshot("arxiv-"+ARCV+"-duzelisinden-once")}catch(e){}} /* proqramın bir açılışında hər il üçün bir nüsxə */
+  ARC_BASE=arcLists();ARCE=true;if(!ARC_ETABS.includes(UI.tab))UI.tab=(DB.letters||[]).length?"letters":"prots";render();toast(`${ARCV}-ci ilin arxivində düzəliş açıqdır`)}
+function arcEditOff(){if(!ARCE)return;ARCE=false;ARC_BASE=null;render();toast("Düzəliş bağlandı — arxivə yenə yalnız baxılır")}
 const arcCut=()=>`${new Date().getFullYear()}-01-01`;
 function arcPick(cut){const out={},put=(d,k,x)=>{const y=String(d).slice(0,4);if(!/^\d{4}$/.test(y))return;const Y=out[y]||(out[y]={});(Y[k]||(Y[k]=[])).push(x)};
   for(const x of DB.letters||[])if(x.date&&x.date<cut&&x.status!=="Baxılır")put(x.date,"letters",x);
@@ -147,12 +179,14 @@ function arcUndo(y){if(ARCV||!guard())return;const T=(DB.arch||{})[y];if(!T)retu
 function arcOpen(y){const T=(DB.arch||{})[y];if(!T||ARCV)return;ARC_REAL=DB;const V=JSON.parse(JSON.stringify(DB));delete V.arch;delete V.arcKeep;
   for(const k of ARC_KEYS)V[k]=JSON.parse(JSON.stringify(T[k]||[]));
   if(T.snap)for(const k of ARC_SNAP)if(Array.isArray(T.snap[k]))V[k]=JSON.parse(JSON.stringify(T.snap[k])); /* 119: üzvlər, ilk təşkilatlar, komitələr — arxivə köçürülən günün surəti */
-  DB=V;ARCV=y;memVer++;
+  DB=V;ARCV=y;ARCE=false;ARC_BASE=null;memVer++;
   for(const k of["events","prots","plens","acts","contracts"])if(UI[k]){UI[k].sel=null;UI[k].draft=null;UI[k].y=""}LS.edit=null;LS.draft=null;
   UI.tab=(T.letters||[]).length?"letters":"prots";render();window.scrollTo(0,0)}
-function arcClose(){if(!ARCV)return;DB=ARC_REAL;ARC_REAL=null;ARCV=null;memVer++;
+function arcClose(){if(!ARCV)return;DB=ARC_REAL;ARC_REAL=null;ARCV=null;ARCE=false;ARC_BASE=null;memVer++;
   for(const k of["events","prots","plens","acts","contracts"])if(UI[k]){UI[k].sel=null;UI[k].draft=null;UI[k].y=""}LS.edit=null;LS.draft=null;UI.tab="settings";render()}
-function arcBarHTML(){if(ARCV)return`<div class="notice" style="background:#fff4d6;border:2px solid #d99a00;margin-bottom:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><b style="font-size:1.05em">📁 ARXİV: ${esc(ARCV)}-ci il</b><span>Yalnız baxış — burada dəyişiklik yadda saxlanmır. Çap və Excel-ə çıxarmaq olar.<br>${(s=>s?`Üzvlər, ilk təşkilatlar və komitələr — <b>${esc(dmy(s.at))}</b> vəziyyəti.`:"Üzvlər, ilk təşkilatlar və komitələr — bu günkü vəziyyət (bu arxivdə onların surəti yoxdur).")(arcSnapOf(ARCV))}</span><span style="flex:1"></span><button class="btn primary" type="button" id="arcExit">← Cari ilə qayıt</button></div>`;
+function arcBarHTML(){if(ARCV){const snapTxt=(s=>s?`Üzvlər, ilk təşkilatlar və komitələr — <b>${esc(dmy(s.at))}</b> vəziyyəti.`:"Üzvlər, ilk təşkilatlar və komitələr — bu günkü vəziyyət (bu arxivdə onların surəti yoxdur).")(arcSnapOf(ARCV));
+    if(ARCE)return`<div class="notice" style="background:#fdecea;border:2px solid #c0392b;margin-bottom:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><b style="font-size:1.05em">✎ ARXİV: ${esc(ARCV)}-ci il — DÜZƏLİŞ AÇIQDIR</b><span>Ərizə və məktublar, tədbirlər, təlimlər və sənədlərdə dəyişiklik birbaşa ${esc(ARCV)}-ci ilin arxivinə yazılır və jurnalda qeyd olunur.<br>${snapTxt} Onlar burada dəyişdirilmir.</span><span style="flex:1"></span><button class="btn" type="button" id="arcLock">🔒 Düzəlişi bağla</button><button class="btn primary" type="button" id="arcExit">← Cari ilə qayıt</button></div>`;
+    return`<div class="notice" style="background:#fff4d6;border:2px solid #d99a00;margin-bottom:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><b style="font-size:1.05em">📁 ARXİV: ${esc(ARCV)}-ci il</b><span>Yalnız baxış — burada dəyişiklik yadda saxlanmır. Çap və Excel-ə çıxarmaq olar.<br>${snapTxt}</span><span style="flex:1"></span>${VIEW?"":`<button class="btn" type="button" id="arcEdit" title="Arxivdəki qeyddə lazım olan dəyişikliyi etmək üçün">✎ Düzəlişə icazə ver</button>`}<button class="btn primary" type="button" id="arcExit">← Cari ilə qayıt</button></div>`}
   if(UI.tab!=="home"||!licOk())return"";const now=todayISO();if(DB.arcSnooze&&DB.arcSnooze>now)return"";
   const P=arcPick(arcCut()),ys=Object.keys(P).sort();if(!ys.length)return"";
   return`<section class="card" style="border:2px solid #d99a00;background:#fffaf0"><h2>📁 Yeni il: ${new Date().getFullYear()}</h2>
@@ -160,11 +194,12 @@ function arcBarHTML(){if(ARCV)return`<div class="notice" style="background:#fff4
     <p class="hint">Heç nə silinmir: arxivə istənilən vaxt <b>Parametrlər → İl arxivi</b>ndən baxmaq, lazım olsa geri qaytarmaq olar. Üzvlər, ilk təşkilatlar, komitələr, baxılan ərizələr, icra olunmamış tədbirlər və qüvvədə olan müqavilələr yerində qalır.</p>
     ${ys.includes(arcPrevY())&&!arcSnapOf(arcPrevY())?`<p class="hint">Üzvlər, ilk təşkilatlar və komitələrin <b>bu günkü</b> siyahısının surəti də ${arcPrevY()}-ci ilin arxivinə yazılır (arxivə baxanda o görünəcək) — yeni ilə aid üzv dəyişikliklərini yazmazdan əvvəl köçürün.</p>`:""}
     <div class="form-actions"><button class="btn primary" type="button" id="arcDo">Arxivə köçür</button><button class="btn" type="button" id="arcLater">Sonra (7 gün)</button></div></section>`}
-function arcSetHTML(){const A=DB.arch||{},ys=Object.keys(A).sort().reverse(),P=ARCV?{}:arcPick(arcCut()),n=Object.values(P).reduce((a,Y)=>a+arcCount(Y),0);
-  return`<section class="card"><h2>📁 İl arxivi</h2><p class="hint">Yeni ildə köhnə illərin bitmiş qeydləri (ərizələr, tədbirlər, protokollar, plenumlar, aktlar, müddəti bitmiş müqavilələr) arxivə köçür və cari siyahılara qarışmır. Arxiv eyni məlumat faylında və ehtiyat nüsxələrdə saxlanır, fayllar yerində qalır.</p>
-    ${ys.length?`<table class="reg"><tbody>${ys.map(y=>`<tr><td><b>${esc(y)}</b></td><td>${esc(arcList(A[y]))}${A[y].snap?` · üzvlər, təşkilatlar, komitələr: ${esc(dmy(A[y].snap.at))} surəti`:""}</td><td class="nowrap"><button class="btn" type="button" data-arcv="${esc(y)}">Bax</button> <button class="btn ghost" type="button" data-arcu="${esc(y)}">Geri qaytar</button></td></tr>`).join("")}</tbody></table>`:'<p class="mut">Arxiv hələ boşdur.</p>'}
+function arcSetHTML(){const A=(ARC_REAL||DB).arch||{},ys=Object.keys(A).sort().reverse(),P=ARCV?{}:arcPick(arcCut()),n=Object.values(P).reduce((a,Y)=>a+arcCount(Y),0);
+  const J=ys.flatMap(y=>(A[y].edits||[]).map(e=>({y,...e}))).sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,40);
+  return`<section class="card"><h2>📁 İl arxivi</h2><p class="hint">Yeni ildə köhnə illərin bitmiş qeydləri (ərizələr, tədbirlər, protokollar, plenumlar, aktlar, müddəti bitmiş müqavilələr) arxivə köçür və cari siyahılara qarışmır. Arxiv eyni məlumat faylında və ehtiyat nüsxələrdə saxlanır, fayllar yerində qalır. Arxivdəki qeyddə dəyişiklik lazım olsa: «Bax» → yuxarıda «✎ Düzəlişə icazə ver».</p>
+    ${ys.length?`<table class="reg"><tbody>${ys.map(y=>`<tr><td><b>${esc(y)}</b></td><td>${esc(arcList(A[y]))}${A[y].snap?` · üzvlər, təşkilatlar, komitələr: ${esc(dmy(A[y].snap.at))} surəti`:""}${A[y].editedAt?` · <b style="color:#c0392b">düzəliş edilib ${esc(dmy(A[y].editedAt))}</b>`:""}</td><td class="nowrap">${ARCV?(String(y)===String(ARCV)?'<span class="mut">açıqdır</span>':""):`<button class="btn" type="button" data-arcv="${esc(y)}">Bax</button> <button class="btn ghost" type="button" data-arcu="${esc(y)}">Geri qaytar</button>`}</td></tr>`).join("")}</tbody></table>${J.length?`<details style="margin-top:8px"><summary style="cursor:pointer">Arxivdə düzəlişlər jurnalı (${J.length})</summary><table class="reg" style="margin-top:6px"><tbody>${J.map(e=>`<tr><td class="nowrap">${esc(e.y)} · ${esc(dmy(String(e.at).slice(0,10)))} ${esc(String(e.at).slice(11))}</td><td>${esc(e.txt||"")}${(e.list||[]).length?`<div class="mut" style="font-size:.9em">${e.list.map(esc).join("<br>")}${e.more?`<br>… və daha ${e.more}`:""}</div>`:""}</td></tr>`).join("")}</tbody></table></details>`:""}`:'<p class="mut">Arxiv hələ boşdur.</p>'}
     ${ARCV?"":`<div class="form-actions" style="margin-top:10px"><button class="btn${n?" primary":""}" type="button" id="arcDo2"${n?"":" disabled"}>${n?`Köhnə illərin bitmiş qeydlərini arxivə köçür (${n})`:"Arxivə köçürüləsi köhnə qeyd yoxdur"}</button></div>`}</section>`}
-function bindArc(){$("#arcExit")?.addEventListener("click",arcClose);$("#arcDo")?.addEventListener("click",arcRun);$("#arcDo2")?.addEventListener("click",arcRun);
+function bindArc(){$("#arcExit")?.addEventListener("click",arcClose);$("#arcEdit")?.addEventListener("click",arcEditOn);$("#arcLock")?.addEventListener("click",arcEditOff);$("#arcDo")?.addEventListener("click",arcRun);$("#arcDo2")?.addEventListener("click",arcRun);
   $("#arcLater")?.addEventListener("click",()=>{if(!guard())return;const d=new Date();d.setDate(d.getDate()+7);DB.arcSnooze=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;commit("7 gündən sonra yenə xatırladılacaq")});
   $$("[data-arcv]").forEach(b=>b.onclick=()=>arcOpen(b.dataset.arcv));$$("[data-arcu]").forEach(b=>b.onclick=()=>arcUndo(b.dataset.arcu))}
 /* Hesabata: maddi yardımla bağlı ərizələrin RB statusu («göndərildi» orada özü işarələnir) */
@@ -195,7 +230,9 @@ function askText(title,def,cb){const md=document.createElement("div");md.classNa
   md.querySelector("#askOk").onclick=()=>done(i.value);md.querySelector("#askNo").onclick=()=>done(null);i.onkeydown=e=>{if(e.key==="Enter")done(i.value);if(e.key==="Escape")done(null)}}
 const licOk=()=>LIC.status==="ok";
 const licMsg=()=>LIC.status==="notyet"?`Lisenziya hələ qüvvəyə minməyib — ${dmy(LIC.from)}-dən başlayır.`:LIC.status==="expired"&&LIC.demo?"Demo müddəti bitib — dəyişiklik etmək bağlıdır. Tam lisenziya üçün AzerSoft LLC ilə əlaqə saxlayın.":LIC.status==="expired"?"Lisenziyanın müddəti bitib — dəyişiklik etmək bağlıdır.":"Proqram lisenziyasızdır — dəyişiklik etmək bağlıdır. «Parametrlər» bölməsində açarı daxil edin.";
-function guard(){if(VIEW){toast("Telefon versiyası — yalnız baxış");return false}if(ARCV){toast("Arxivdə dəyişiklik etmək olmaz — «← Cari ilə qayıt» düyməsini basın");return false}if(licOk())return true;toast(licMsg());return false}
+function guard(){if(VIEW){toast("Telefon versiyası — yalnız baxış");return false}if(ARCV){if(!ARCE){toast("Arxivdə dəyişiklik üçün yuxarıdakı «✎ Düzəlişə icazə ver» düyməsini basın");return false}
+  if(!ARC_ETABS.includes(UI.tab)){toast("Arxivdə yalnız ərizə və məktublar, tədbirlər, təlimlər və sənədlər düzəldilir — üzvlər, ilk təşkilatlar və komitələr surətdir");return false}}
+  if(licOk())return true;toast(licMsg());return false}
 function commit(msg){if(!guard())return false;const ok=persist();if(ok&&msg)toast(msg);render();return ok}
 
 /* ---------- toast ---------- */
@@ -911,8 +948,11 @@ function letCmp(s){const byDate=(a,b)=>(a.date||"").localeCompare(b.date||"")||l
   return s==="dateA"?byDate:s==="noA"?byNo:s==="noD"?(a,b)=>byNo(b,a):(a,b)=>byDate(b,a)}
 /* növbəti nömrə: «V/52/11/26» = V (Vətəndaş) və ya T (Təşkilat) / ilin sıra nömrəsi / daxil olma ayı / ilin son 2 rəqəmi.
    Sıra nömrəsi il ərzində davam edir (hər ay sıfırlanmır, V və T üçün ümumi jurnal) */
+/* 120: nömrələmə və təkrar № yoxlaması üçün bütün ərizələr — cari siyahı + arxivlər (arxiv baxışında: arxivin özü + real cari siyahı + digər arxivlər) */
+function letPool(){const R=ARC_REAL||DB,out=letAll().slice();if(ARCV)out.push(...(R.letters||[]));
+  for(const[y,T]of Object.entries(R.arch||{}))if(!(ARCV&&String(y)===String(ARCV)))out.push(...((T&&T.letters)||[]));return out}
 function nextNo(date,fk,skipId){const d=date||todayISO(),y=d.slice(0,4);let max=0;
-  for(const x of letAll()){if(x.id===skipId)continue;const n=letNum(x.no);if(letYear(x)===y&&n>max)max=n}
+  for(const x of letPool()){if(x.id===skipId)continue;const n=letNum(x.no);if(letYear(x)===y&&n>max)max=n}
   return`${fk==="Təşkilat"?"T":"V"}/${max+1}/${+d.slice(5,7)}/${y.slice(2)}`}
 const lAge=b=>{const a=ageOf(b);return a!=null&&a>=0&&a<130?a+" yaş":""};
 const statCls=s=>s==="Baxılır"?"pend":s==="Rədd edildi"||s==="Baxılmamış saxlanılıb"?"rej":s==="Məlumat üçün"?"info":"done";
@@ -1099,7 +1139,7 @@ function bindLetters(){const f=$("#lentry");gfToggle(f);
     if(o.fin&&!/^[0-9A-Z]{7}$/.test(o.fin))return err("FİN 7 hərf və rəqəmdən ibarət olmalıdır.");
     if(o.birth&&o.birth>todayISO())return err("Doğum tarixi gələcəkdə ola bilməz.");
     if(o.answerDate&&o.answerDate<o.date)return err("Cavab tarixi daxil olma tarixindən əvvəl ola bilməz.");
-    const dup=letAll().find(x=>x.id!==LS.edit&&x.no===o.no&&letYear(x)===o.date.slice(0,4));
+    const dup=letPool().find(x=>x.id!==LS.edit&&x.no===o.no&&letYear(x)===o.date.slice(0,4));
     if(dup&&f.dataset.dupOk!==o.no){f.dataset.dupOk=o.no;return err(`№ ${o.no} bu il artıq istifadə olunub. Yenə də saxlamaq üçün düyməni bir daha basın.`)}
     const prev=LS.edit&&letAll().find(x=>x.id===LS.edit);const rec={...(prev||{}),...o,id:LS.edit||newId(),updatedAt:new Date().toISOString()};
     if(!prev)rec.createdAt=rec.updatedAt;
@@ -2001,7 +2041,7 @@ function bindSettings(){
     if(!d||!Array.isArray(d.mem)){toast("Bu MİHİ RK-idarəetmə ehtiyat nüsxəsi deyil");return}
     const box=$("#wbAsk");box.hidden=false;box.innerHTML=`<p>Faylda: <b>${d.mem.length}</b> üzv, <b>${(d.bodies||[]).length}</b> komissiya, <b>${(d.orgs||[]).length}</b> ilk təşkilat, <b>${(d.prots||[]).length}</b> protokol, <b>${(d.plens||[]).length}</b> plenum, <b>${(d.contracts||[]).length}</b> müqavilə, <b>${(d.events||[]).length}</b> tədbir.<br>Telefondakı hazırkı məlumatlar bu faylla əvəz olunacaq. Əlavə olunmuş fayllar (sənədlər) telefona köçmür, yalnız qeydlər köçür.</p>
       <div class="form-actions"><button class="btn primary" type="button" id="wbYes">Əvəz et</button><button class="btn" type="button" id="wbNo">Ləğv et</button></div>`;
-    $("#wbNo").onclick=()=>{box.hidden=true};$("#wbYes").onclick=()=>{DB={...DB,...d};memVer++;persist();toast("Məlumatlar yükləndi");render()}});
+    $("#wbNo").onclick=()=>{box.hidden=true};$("#wbYes").onclick=()=>{if(ARCV){toast("Arxivə baxarkən idxal etmək olmaz — «← Cari ilə qayıt»");return}DB={...DB,...d};memVer++;persist();toast("Məlumatlar yükləndi");render()}});
   $("#licSave").onclick=()=>{const k=$("#lic-key").value.trim();if(!k)return;const r=licActivate(k);const m=$("#licMsg");
     if(r.status==="invalid"){m.className="form-msg err";m.textContent=LIC_REASON[r.reason]||"Açar etibarsızdır.";return}toast(r.status==="ok"?"Lisenziya aktivləşdi":r.status==="expired"?"Bu açarın müddəti artıq bitib":"Açar qəbul edildi");render()};
   if(!HAS_API)return;
